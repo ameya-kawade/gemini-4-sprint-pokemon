@@ -1,0 +1,764 @@
+{
+  "next-env.d.ts": {
+    "mtime": 1797599442.0931427,
+    "seen": 1797652818.340554,
+    "ast_hash": "37f3fd4f68513d9bc36e96afede09648",
+    "semantic_hash": "37f3fd4f68513d9bc36e96afede09648"
+  },
+  "next.config.ts": {
+    "mtime": 1797535162.7812529,
+    "seen": 1797652818.3405561,
+    "ast_hash": "a08b347ca676f54aacccca2573ea6888",
+    "semantic_hash": "a08b347ca676f54aacccca2573ea6888"
+  },
+  "package.json": {
+    "mtime": 1797534189.878726,
+    "seen": 1797652818.340558,
+    "ast_hash": "2b8655a51176d959140ed60e96eccfdc",
+    "semantic_hash": "2b8655a51176d959140ed60e96eccfdc"
+  },
+  "postcss.config.mjs": {
+    "mtime": 1797534189.9103897,
+    "seen": 1797652818.340558,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": "239f3ebf717465dc636818a1a619398d"
+  },
+  "skills-lock.json": {
+    "mtime": 1797533515.9120674,
+    "seen": 1797652818.340559,
+    "ast_hash": "aba58da0b95dfe80931deeeeedd0b230",
+    "semantic_hash": "aba58da0b95dfe80931deeeeedd0b230"
+  },
+  "src/app/globals.css": {
+    "mtime": 1797537866.4516287,
+    "seen": 1797652818.340559,
+    "ast_hash": "a4cb8c7dc97a6eccfac090c4152721b7",
+    "semantic_hash": "a4cb8c7dc97a6eccfac090c4152721b7"
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1797534189.9190302,
+    "seen": 1797652818.34056,
+    "ast_hash": "8ebd87a0ec333338f33a9867d6965917",
+    "semantic_hash": "8ebd87a0ec333338f33a9867d6965917"
+  },
+  "src/app/page.tsx": {
+    "mtime": 1797536295.0613873,
+    "seen": 1797652818.34056,
+    "ast_hash": "8ac329dc7d05fb7fc7dcd8d724e2aa77",
+    "semantic_hash": "8ac329dc7d05fb7fc7dcd8d724e2aa77"
+  },
+  "src/components/DialogueBox.tsx": {
+    "mtime": 1797537960.7217321,
+    "seen": 1797652818.340561,
+    "ast_hash": "bb8aa5b6a9ff639412bd1f0fd701fd99",
+    "semantic_hash": "bb8aa5b6a9ff639412bd1f0fd701fd99"
+  },
+  "src/components/GymStubModal.tsx": {
+    "mtime": 1797536295.041459,
+    "seen": 1797652818.340561,
+    "ast_hash": "d9760e65e60635f95af73e3a54b4ec47",
+    "semantic_hash": "d9760e65e60635f95af73e3a54b4ec47"
+  },
+  "src/components/InspectorPanel.tsx": {
+    "mtime": 1797652194.3455825,
+    "seen": 1797652818.3405619,
+    "ast_hash": "ddb2b81878408bd5df9e6ba59c770bdc",
+    "semantic_hash": "ddb2b81878408bd5df9e6ba59c770bdc"
+  },
+  "src/components/PhaserTown.tsx": {
+    "mtime": 1797536224.1716948,
+    "seen": 1797652818.3405619,
+    "ast_hash": "41f0dede686706b9634b8f256f51e253",
+    "semantic_hash": "41f0dede686706b9634b8f256f51e253"
+  },
+  "src/components/SquadSwapModal.tsx": {
+    "mtime": 1797652194.337946,
+    "seen": 1797652818.340563,
+    "ast_hash": "d4d00d01bc472b0e0fd85aae7ec5a4fb",
+    "semantic_hash": "d4d00d01bc472b0e0fd85aae7ec5a4fb"
+  },
+  "src/components/SupplyMartModal.tsx": {
+    "mtime": 1797536295.0300305,
+    "seen": 1797652818.340563,
+    "ast_hash": "0fbfabe6cba2cbbddb1a20b35415d224",
+    "semantic_hash": "0fbfabe6cba2cbbddb1a20b35415d224"
+  },
+  "src/components/TopHudBar.tsx": {
+    "mtime": 1797536273.5248098,
+    "seen": 1797652818.340563,
+    "ast_hash": "fe5cf9823018542bbfe43fa448552a6b",
+    "semantic_hash": "fe5cf9823018542bbfe43fa448552a6b"
+  },
+  "src/data/catalog.ts": {
+    "mtime": 1797652194.3224492,
+    "seen": 1797652818.340564,
+    "ast_hash": "6341bc34894067877faec95a66f3c9e3",
+    "semantic_hash": "6341bc34894067877faec95a66f3c9e3"
+  },
+  "src/data/npcs.ts": {
+    "mtime": 1797535758.7486215,
+    "seen": 1797652818.340564,
+    "ast_hash": "3f140a917cbdc88e844a2db5e24ee052",
+    "semantic_hash": "3f140a917cbdc88e844a2db5e24ee052"
+  },
+  "src/game/EventBus.ts": {
+    "mtime": 1797536224.1618044,
+    "seen": 1797652818.340564,
+    "ast_hash": "166d35fd7580a3e724277639e7871b38",
+    "semantic_hash": "166d35fd7580a3e724277639e7871b38"
+  },
+  "src/game/assetKeys.ts": {
+    "mtime": 1797534261.608686,
+    "seen": 1797652818.340565,
+    "ast_hash": "8b98c1d97a078eee2472e0a6ce42dace",
+    "semantic_hash": "8b98c1d97a078eee2472e0a6ce42dace"
+  },
+  "src/game/config.ts": {
+    "mtime": 1797534303.5141628,
+    "seen": 1797652818.340565,
+    "ast_hash": "ee5dad381b765ba76b671763a94829a1",
+    "semantic_hash": "ee5dad381b765ba76b671763a94829a1"
+  },
+  "src/game/scenes/PreloadScene.ts": {
+    "mtime": 1797534394.4689965,
+    "seen": 1797652818.340566,
+    "ast_hash": "d02c181b098033c71129b8b7e0a5bc83",
+    "semantic_hash": "d02c181b098033c71129b8b7e0a5bc83"
+  },
+  "src/game/scenes/TownScene.ts": {
+    "mtime": 1797537179.7847447,
+    "seen": 1797652818.340566,
+    "ast_hash": "62f0cd8fec629bd53682c17a9a9a6b91",
+    "semantic_hash": "62f0cd8fec629bd53682c17a9a9a6b91"
+  },
+  "src/game/townMusic.ts": {
+    "mtime": 1797537179.7744093,
+    "seen": 1797652818.340567,
+    "ast_hash": "c2952ad8ce90477f00746e8f996ef71b",
+    "semantic_hash": "c2952ad8ce90477f00746e8f996ef71b"
+  },
+  "src/lib/guardrailValidator.ts": {
+    "mtime": 1797536351.3575938,
+    "seen": 1797652818.340567,
+    "ast_hash": "e479db4bb4b5e0a71e979ecb7651e11f",
+    "semantic_hash": "e479db4bb4b5e0a71e979ecb7651e11f"
+  },
+  "src/lib/mockGossipService.ts": {
+    "mtime": 1797536351.377637,
+    "seen": 1797652818.340567,
+    "ast_hash": "39c0bab3c8027197bd4217d224071f0f",
+    "semantic_hash": "39c0bab3c8027197bd4217d224071f0f"
+  },
+  "src/lib/mockTurnService.ts": {
+    "mtime": 1797537588.00299,
+    "seen": 1797652818.340568,
+    "ast_hash": "f98ce72887acd13851b9f5527f33b279",
+    "semantic_hash": "f98ce72887acd13851b9f5527f33b279"
+  },
+  "src/store/useGameStore.ts": {
+    "mtime": 1797652194.329846,
+    "seen": 1797652818.340568,
+    "ast_hash": "d582a94f4b88813499e6f04684c901ca",
+    "semantic_hash": "d582a94f4b88813499e6f04684c901ca"
+  },
+  "src/types/game.ts": {
+    "mtime": 1797652194.314328,
+    "seen": 1797652818.340569,
+    "ast_hash": "2ecd29fb8406c0ee1d1bdf5bcc1ca584",
+    "semantic_hash": "2ecd29fb8406c0ee1d1bdf5bcc1ca584"
+  },
+  "tsconfig.json": {
+    "mtime": 1797535166.7145808,
+    "seen": 1797652818.340569,
+    "ast_hash": "15e7a88cf04b305f1b295419704a5203",
+    "semantic_hash": "15e7a88cf04b305f1b295419704a5203"
+  },
+  ".agents/skills/animations/SKILL.md": {
+    "mtime": 1797533492.7143135,
+    "seen": 1797652818.340569,
+    "ast_hash": "65114c9d18b48a08b60cd872885656d8",
+    "semantic_hash": "65114c9d18b48a08b60cd872885656d8"
+  },
+  ".agents/skills/audio-and-sound/SKILL.md": {
+    "mtime": 1797533492.714242,
+    "seen": 1797652818.3405702,
+    "ast_hash": "b37e59d25565f5742059052bd8bf42f2",
+    "semantic_hash": "b37e59d25565f5742059052bd8bf42f2"
+  },
+  ".agents/skills/cameras/SKILL.md": {
+    "mtime": 1797533492.7144127,
+    "seen": 1797652818.3405702,
+    "ast_hash": "4cc71dbd3365244b2b6c430370e149e7",
+    "semantic_hash": "4cc71dbd3365244b2b6c430370e149e7"
+  },
+  ".agents/skills/events-system/SKILL.md": {
+    "mtime": 1797533492.714432,
+    "seen": 1797652818.340571,
+    "ast_hash": "223496979a8c7e10b28a8a86a9d794f9",
+    "semantic_hash": "223496979a8c7e10b28a8a86a9d794f9"
+  },
+  ".agents/skills/filters-and-postfx/SKILL.md": {
+    "mtime": 1797533492.7165673,
+    "seen": 1797652818.340571,
+    "ast_hash": "820b5287185073203377d7d837762afe",
+    "semantic_hash": "820b5287185073203377d7d837762afe"
+  },
+  ".agents/skills/game-setup-and-config/SKILL.md": {
+    "mtime": 1797533492.7143207,
+    "seen": 1797652818.340571,
+    "ast_hash": "fc67161ed17c1bf4891abef8d984205a",
+    "semantic_hash": "fc67161ed17c1bf4891abef8d984205a"
+  },
+  ".agents/skills/graphics-and-shapes/SKILL.md": {
+    "mtime": 1797533492.7143838,
+    "seen": 1797652818.3405719,
+    "ast_hash": "b6312a2e0da80b5d95abdacc6920fc58",
+    "semantic_hash": "b6312a2e0da80b5d95abdacc6920fc58"
+  },
+  ".agents/skills/input-keyboard-mouse-touch/SKILL.md": {
+    "mtime": 1797533492.7143283,
+    "seen": 1797652818.3405719,
+    "ast_hash": "7e9bf0b24dc03c40010d805c10e7b042",
+    "semantic_hash": "7e9bf0b24dc03c40010d805c10e7b042"
+  },
+  ".agents/skills/loading-assets/SKILL.md": {
+    "mtime": 1797533492.7165606,
+    "seen": 1797652818.3405728,
+    "ast_hash": "5f40ab0e10e16b93112e9b30f1f1828e",
+    "semantic_hash": "5f40ab0e10e16b93112e9b30f1f1828e"
+  },
+  ".agents/skills/phaser4-core/SKILL.md": {
+    "mtime": 1797533492.7167025,
+    "seen": 1797652818.3405728,
+    "ast_hash": "9d93434c436a03e7824b9f6aa39a072e",
+    "semantic_hash": "9d93434c436a03e7824b9f6aa39a072e"
+  },
+  ".agents/skills/scale-and-responsive/SKILL.md": {
+    "mtime": 1797533492.716606,
+    "seen": 1797652818.340574,
+    "ast_hash": "2106836db6c82df93f41c1764c0cb456",
+    "semantic_hash": "2106836db6c82df93f41c1764c0cb456"
+  },
+  ".agents/skills/scenes/SKILL.md": {
+    "mtime": 1797533492.7165606,
+    "seen": 1797652818.340574,
+    "ast_hash": "49faa4be6d3c8fa55f22e8865d46a896",
+    "semantic_hash": "49faa4be6d3c8fa55f22e8865d46a896"
+  },
+  ".agents/skills/sprites-and-images/SKILL.md": {
+    "mtime": 1797533492.716601,
+    "seen": 1797652818.340574,
+    "ast_hash": "e401851537e1c7547db6720f5e367fc8",
+    "semantic_hash": "e401851537e1c7547db6720f5e367fc8"
+  },
+  ".agents/skills/tailwind-design-system/SKILL.md": {
+    "mtime": 1797533515.9091647,
+    "seen": 1797652818.340575,
+    "ast_hash": "b542947c1c581e7fb6a60f2cabdf0ad2",
+    "semantic_hash": "b542947c1c581e7fb6a60f2cabdf0ad2"
+  },
+  ".agents/skills/tailwind-design-system/references/advanced-patterns.md": {
+    "mtime": 1797533515.9093142,
+    "seen": 1797652818.340575,
+    "ast_hash": "6cfdb9e4d105b518738f352b1a306967",
+    "semantic_hash": "6cfdb9e4d105b518738f352b1a306967"
+  },
+  ".agents/skills/tailwind-design-system/references/details.md": {
+    "mtime": 1797533515.9094014,
+    "seen": 1797652818.340576,
+    "ast_hash": "4a4990042c36e0256a21d14d42388b6d",
+    "semantic_hash": "4a4990042c36e0256a21d14d42388b6d"
+  },
+  ".agents/skills/tilemaps/SKILL.md": {
+    "mtime": 1797533492.7166786,
+    "seen": 1797652818.340576,
+    "ast_hash": "b6ed17d30e656f16c4bf42e040d6ff5f",
+    "semantic_hash": "b6ed17d30e656f16c4bf42e040d6ff5f"
+  },
+  ".agents/skills/time-and-timers/SKILL.md": {
+    "mtime": 1797533492.7167585,
+    "seen": 1797652818.3405771,
+    "ast_hash": "086cbf3ca94141e0e61f36cc9bbd0272",
+    "semantic_hash": "086cbf3ca94141e0e61f36cc9bbd0272"
+  },
+  ".agents/skills/tweens/SKILL.md": {
+    "mtime": 1797533492.717473,
+    "seen": 1797652818.3405771,
+    "ast_hash": "b72c1c671138d70d725dcdb7feea6c96",
+    "semantic_hash": "b72c1c671138d70d725dcdb7feea6c96"
+  },
+  ".agents/skills/v4-new-features/SKILL.md": {
+    "mtime": 1797533492.7174938,
+    "seen": 1797652818.3405771,
+    "ast_hash": "9ef312f955ae3aab206f4427f00a0229",
+    "semantic_hash": "9ef312f955ae3aab206f4427f00a0229"
+  },
+  ".agents/skills/vercel-react-best-practices/README.md": {
+    "mtime": 1797533512.9788284,
+    "seen": 1797652818.340578,
+    "ast_hash": "eb7f27af1c6f0067fc4bf349bc4a16b7",
+    "semantic_hash": "eb7f27af1c6f0067fc4bf349bc4a16b7"
+  },
+  ".agents/skills/vercel-react-best-practices/REFERENCE.md": {
+    "mtime": 1797533512.9789662,
+    "seen": 1797652818.340578,
+    "ast_hash": "fc8f9b0218d2173112a8418bf9d8abe7",
+    "semantic_hash": "fc8f9b0218d2173112a8418bf9d8abe7"
+  },
+  ".agents/skills/vercel-react-best-practices/SKILL.md": {
+    "mtime": 1797533512.9801378,
+    "seen": 1797652818.340578,
+    "ast_hash": "615296742a4d41bed23c7ded1a1a097f",
+    "semantic_hash": "615296742a4d41bed23c7ded1a1a097f"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/_sections.md": {
+    "mtime": 1797533512.9788945,
+    "seen": 1797652818.340579,
+    "ast_hash": "b8c110b45145ded6919562772afe067c",
+    "semantic_hash": "b8c110b45145ded6919562772afe067c"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/_template.md": {
+    "mtime": 1797533512.9789634,
+    "seen": 1797652818.340579,
+    "ast_hash": "a0d76a2f87f3f80e9a8f3a2a1054aaaf",
+    "semantic_hash": "a0d76a2f87f3f80e9a8f3a2a1054aaaf"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/advanced-effect-event-deps.md": {
+    "mtime": 1797533512.9789705,
+    "seen": 1797652818.34058,
+    "ast_hash": "3a0e314bb9576bab61f68d5de5afaf3e",
+    "semantic_hash": "3a0e314bb9576bab61f68d5de5afaf3e"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/advanced-event-handler-refs.md": {
+    "mtime": 1797533512.9790187,
+    "seen": 1797652818.34058,
+    "ast_hash": "f2a0d125f3773bfda91e187fa5bed48a",
+    "semantic_hash": "f2a0d125f3773bfda91e187fa5bed48a"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/advanced-init-once.md": {
+    "mtime": 1797533512.9790244,
+    "seen": 1797652818.34058,
+    "ast_hash": "0100519098b834e69a3515657a39bdc9",
+    "semantic_hash": "0100519098b834e69a3515657a39bdc9"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/advanced-use-latest.md": {
+    "mtime": 1797533512.9790306,
+    "seen": 1797652818.3405812,
+    "ast_hash": "60309961293388c9b9e9fd4e0db344e3",
+    "semantic_hash": "60309961293388c9b9e9fd4e0db344e3"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/async-api-routes.md": {
+    "mtime": 1797533512.9791048,
+    "seen": 1797652818.3405812,
+    "ast_hash": "344fa543b37e303660404e1ef3a4638b",
+    "semantic_hash": "344fa543b37e303660404e1ef3a4638b"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/async-cheap-condition-before-await.md": {
+    "mtime": 1797533512.9790676,
+    "seen": 1797652818.340582,
+    "ast_hash": "96352f626f328e15a6213d485e29e36f",
+    "semantic_hash": "96352f626f328e15a6213d485e29e36f"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/async-defer-await.md": {
+    "mtime": 1797533512.979097,
+    "seen": 1797652818.340582,
+    "ast_hash": "235a6b5760c2e4843d778167e462cb0e",
+    "semantic_hash": "235a6b5760c2e4843d778167e462cb0e"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/async-dependencies.md": {
+    "mtime": 1797533512.979088,
+    "seen": 1797652818.340582,
+    "ast_hash": "9c5622d97b20b9e0cb79455b4322061a",
+    "semantic_hash": "9c5622d97b20b9e0cb79455b4322061a"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/async-parallel.md": {
+    "mtime": 1797533512.9791362,
+    "seen": 1797652818.3405828,
+    "ast_hash": "a0e06a8e9985cdff4ece0312d8ee35db",
+    "semantic_hash": "a0e06a8e9985cdff4ece0312d8ee35db"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/async-suspense-boundaries.md": {
+    "mtime": 1797533512.9791307,
+    "seen": 1797652818.3405828,
+    "ast_hash": "dbb2fc80721ca1ce32426f43219d314f",
+    "semantic_hash": "dbb2fc80721ca1ce32426f43219d314f"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/bundle-analyzable-paths.md": {
+    "mtime": 1797533512.979152,
+    "seen": 1797652818.340584,
+    "ast_hash": "8cfe6e284cafd2be33f09c6a1abc78fd",
+    "semantic_hash": "8cfe6e284cafd2be33f09c6a1abc78fd"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/bundle-barrel-imports.md": {
+    "mtime": 1797533512.9791756,
+    "seen": 1797652818.340584,
+    "ast_hash": "fcba301df7f11c6847dca5962ac78828",
+    "semantic_hash": "fcba301df7f11c6847dca5962ac78828"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/bundle-conditional.md": {
+    "mtime": 1797533512.9791992,
+    "seen": 1797652818.340584,
+    "ast_hash": "585be2b6fc418c766e5b91cc2141d334",
+    "semantic_hash": "585be2b6fc418c766e5b91cc2141d334"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/bundle-defer-third-party.md": {
+    "mtime": 1797533512.9792783,
+    "seen": 1797652818.340585,
+    "ast_hash": "6d4d1d4fac411f724071428dd0bc93ba",
+    "semantic_hash": "6d4d1d4fac411f724071428dd0bc93ba"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/bundle-dynamic-imports.md": {
+    "mtime": 1797533512.979187,
+    "seen": 1797652818.340585,
+    "ast_hash": "72d89583306887810f67e9f7860f06af",
+    "semantic_hash": "72d89583306887810f67e9f7860f06af"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/bundle-preload.md": {
+    "mtime": 1797533512.9792054,
+    "seen": 1797652818.340586,
+    "ast_hash": "924ec7e7502ca042070326d38e88f8cd",
+    "semantic_hash": "924ec7e7502ca042070326d38e88f8cd"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/client-event-listeners.md": {
+    "mtime": 1797533512.9792135,
+    "seen": 1797652818.340586,
+    "ast_hash": "71062add972f9735348b7ae77e778eb8",
+    "semantic_hash": "71062add972f9735348b7ae77e778eb8"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/client-localstorage-schema.md": {
+    "mtime": 1797533512.9792278,
+    "seen": 1797652818.340586,
+    "ast_hash": "982a459b07cbec2f8386e526b924c339",
+    "semantic_hash": "982a459b07cbec2f8386e526b924c339"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/client-passive-event-listeners.md": {
+    "mtime": 1797533512.9792671,
+    "seen": 1797652818.340587,
+    "ast_hash": "3853533fd5f49fa2fc98296f9c34d84f",
+    "semantic_hash": "3853533fd5f49fa2fc98296f9c34d84f"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/client-swr-dedup.md": {
+    "mtime": 1797533512.9792442,
+    "seen": 1797652818.340587,
+    "ast_hash": "e565fcba7836d339ca4707aad6fdaa4a",
+    "semantic_hash": "e565fcba7836d339ca4707aad6fdaa4a"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-batch-dom-css.md": {
+    "mtime": 1797533512.9792466,
+    "seen": 1797652818.340588,
+    "ast_hash": "869dbc06a931ccfb899b739316c348af",
+    "semantic_hash": "869dbc06a931ccfb899b739316c348af"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-cache-function-results.md": {
+    "mtime": 1797533512.9792826,
+    "seen": 1797652818.340588,
+    "ast_hash": "5d641ce87ef753d59e3205244e2851a1",
+    "semantic_hash": "5d641ce87ef753d59e3205244e2851a1"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-cache-property-access.md": {
+    "mtime": 1797533512.979353,
+    "seen": 1797652818.340588,
+    "ast_hash": "5b4ae3cd853b92222a8fd8c8d8202426",
+    "semantic_hash": "5b4ae3cd853b92222a8fd8c8d8202426"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-cache-storage.md": {
+    "mtime": 1797533512.9793408,
+    "seen": 1797652818.340589,
+    "ast_hash": "828f260566ff92df56089321fa41c116",
+    "semantic_hash": "828f260566ff92df56089321fa41c116"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-combine-iterations.md": {
+    "mtime": 1797533512.9793825,
+    "seen": 1797652818.340589,
+    "ast_hash": "4f241532133637fee75304d40f016713",
+    "semantic_hash": "4f241532133637fee75304d40f016713"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-early-exit.md": {
+    "mtime": 1797533512.9793723,
+    "seen": 1797652818.34059,
+    "ast_hash": "d300cb3e57255029e446bdfa49dc4074",
+    "semantic_hash": "d300cb3e57255029e446bdfa49dc4074"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-flatmap-filter.md": {
+    "mtime": 1797533512.9793959,
+    "seen": 1797652818.34059,
+    "ast_hash": "161d9d8b444e5ec9cb58bffb0e1b76cd",
+    "semantic_hash": "161d9d8b444e5ec9cb58bffb0e1b76cd"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-hoist-regexp.md": {
+    "mtime": 1797533512.9794195,
+    "seen": 1797652818.3405912,
+    "ast_hash": "ced4609a5916db47bbaccfcc3f2dcdbb",
+    "semantic_hash": "ced4609a5916db47bbaccfcc3f2dcdbb"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-index-maps.md": {
+    "mtime": 1797533512.9794338,
+    "seen": 1797652818.3405912,
+    "ast_hash": "db5bcfde02e1ce9f41d6ed1f5aafc8c5",
+    "semantic_hash": "db5bcfde02e1ce9f41d6ed1f5aafc8c5"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-length-check-first.md": {
+    "mtime": 1797533512.9794471,
+    "seen": 1797652818.3405912,
+    "ast_hash": "2ba208759dd91578f1085c28e6a92ce9",
+    "semantic_hash": "2ba208759dd91578f1085c28e6a92ce9"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-min-max-loop.md": {
+    "mtime": 1797533512.979468,
+    "seen": 1797652818.3405921,
+    "ast_hash": "82f654d27529dd80be7ae33d45dcdf8c",
+    "semantic_hash": "82f654d27529dd80be7ae33d45dcdf8c"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-request-idle-callback.md": {
+    "mtime": 1797533512.9794872,
+    "seen": 1797652818.3405921,
+    "ast_hash": "91d7e7fca676efb7cecb4ccff1eaec01",
+    "semantic_hash": "91d7e7fca676efb7cecb4ccff1eaec01"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-set-map-lookups.md": {
+    "mtime": 1797533512.9795294,
+    "seen": 1797652818.3405929,
+    "ast_hash": "59a278e21ecd322bff566ba4ad7f5a30",
+    "semantic_hash": "59a278e21ecd322bff566ba4ad7f5a30"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/js-tosorted-immutable.md": {
+    "mtime": 1797533512.9795072,
+    "seen": 1797652818.3405929,
+    "ast_hash": "fd0804905877b6b7b1858e5df1b5f3c4",
+    "semantic_hash": "fd0804905877b6b7b1858e5df1b5f3c4"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-activity.md": {
+    "mtime": 1797533512.9795437,
+    "seen": 1797652818.3405938,
+    "ast_hash": "b66bde1377564aa196ba15fc94215cd3",
+    "semantic_hash": "b66bde1377564aa196ba15fc94215cd3"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-animate-svg-wrapper.md": {
+    "mtime": 1797533512.9795945,
+    "seen": 1797652818.3405938,
+    "ast_hash": "7301cbe48bf0e1c44934847861384d03",
+    "semantic_hash": "7301cbe48bf0e1c44934847861384d03"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-conditional-render.md": {
+    "mtime": 1797533512.9796097,
+    "seen": 1797652818.340595,
+    "ast_hash": "7aa6112d7544d55147e183b84add9c31",
+    "semantic_hash": "7aa6112d7544d55147e183b84add9c31"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-content-visibility.md": {
+    "mtime": 1797533512.9796357,
+    "seen": 1797652818.340595,
+    "ast_hash": "a4ec0125d3a9d79ac2ab5f7a7b5b4d7d",
+    "semantic_hash": "a4ec0125d3a9d79ac2ab5f7a7b5b4d7d"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-hoist-jsx.md": {
+    "mtime": 1797533512.9796355,
+    "seen": 1797652818.340595,
+    "ast_hash": "00519c11155c5c2a6f493d7980211a71",
+    "semantic_hash": "00519c11155c5c2a6f493d7980211a71"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-hydration-no-flicker.md": {
+    "mtime": 1797533512.979656,
+    "seen": 1797652818.340596,
+    "ast_hash": "a33ebc96d26525f94c460342d913e47a",
+    "semantic_hash": "a33ebc96d26525f94c460342d913e47a"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-hydration-suppress-warning.md": {
+    "mtime": 1797533512.979657,
+    "seen": 1797652818.340596,
+    "ast_hash": "23bc895f5697c19a59712bf19474ec12",
+    "semantic_hash": "23bc895f5697c19a59712bf19474ec12"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-resource-hints.md": {
+    "mtime": 1797533512.9796786,
+    "seen": 1797652818.340596,
+    "ast_hash": "a612b2d1d86d1b8205b92ff7dfd81eb8",
+    "semantic_hash": "a612b2d1d86d1b8205b92ff7dfd81eb8"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-script-defer-async.md": {
+    "mtime": 1797533512.9796855,
+    "seen": 1797652818.340597,
+    "ast_hash": "d62596aed565dd3ad7bddd38bc8f7798",
+    "semantic_hash": "d62596aed565dd3ad7bddd38bc8f7798"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-svg-precision.md": {
+    "mtime": 1797533512.979704,
+    "seen": 1797652818.340597,
+    "ast_hash": "1b880754ee449c52ccc725481f8b2e90",
+    "semantic_hash": "1b880754ee449c52ccc725481f8b2e90"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rendering-usetransition-loading.md": {
+    "mtime": 1797533512.9797142,
+    "seen": 1797652818.340598,
+    "ast_hash": "3cea04ec76a76183cebc6571ac6365a2",
+    "semantic_hash": "3cea04ec76a76183cebc6571ac6365a2"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-defer-reads.md": {
+    "mtime": 1797533512.9797266,
+    "seen": 1797652818.340598,
+    "ast_hash": "2b754062eb7b203632859f6515ed3561",
+    "semantic_hash": "2b754062eb7b203632859f6515ed3561"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-dependencies.md": {
+    "mtime": 1797533512.979759,
+    "seen": 1797652818.340598,
+    "ast_hash": "ad0e42cd0616237f62f8a5abbc2138bc",
+    "semantic_hash": "ad0e42cd0616237f62f8a5abbc2138bc"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-derived-state-no-effect.md": {
+    "mtime": 1797533512.9797657,
+    "seen": 1797652818.340599,
+    "ast_hash": "c83ba3c8ea58015fd30072790a4959c4",
+    "semantic_hash": "c83ba3c8ea58015fd30072790a4959c4"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-derived-state.md": {
+    "mtime": 1797533512.97978,
+    "seen": 1797652818.340599,
+    "ast_hash": "fadd31941e355786cb0cc7bba3c672fd",
+    "semantic_hash": "fadd31941e355786cb0cc7bba3c672fd"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-functional-setstate.md": {
+    "mtime": 1797533512.9798005,
+    "seen": 1797652818.3406,
+    "ast_hash": "188c0b949d23c11885914c573f4a770a",
+    "semantic_hash": "188c0b949d23c11885914c573f4a770a"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-lazy-state-init.md": {
+    "mtime": 1797533512.9798753,
+    "seen": 1797652818.3406,
+    "ast_hash": "6f9fc3d826cea2ca484912256149b077",
+    "semantic_hash": "6f9fc3d826cea2ca484912256149b077"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-memo-with-default-value.md": {
+    "mtime": 1797533512.9798262,
+    "seen": 1797652818.3406,
+    "ast_hash": "9bfa45660e0a4d4f180e1d12d9ed44ea",
+    "semantic_hash": "9bfa45660e0a4d4f180e1d12d9ed44ea"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-memo.md": {
+    "mtime": 1797533512.9798555,
+    "seen": 1797652818.3406012,
+    "ast_hash": "f0decabf1e4cf032c36f0977c81167b7",
+    "semantic_hash": "f0decabf1e4cf032c36f0977c81167b7"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-move-effect-to-event.md": {
+    "mtime": 1797533512.9799,
+    "seen": 1797652818.3406012,
+    "ast_hash": "599463fe624afd8822ba2bfa7c0138d5",
+    "semantic_hash": "599463fe624afd8822ba2bfa7c0138d5"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-no-inline-components.md": {
+    "mtime": 1797533512.9799604,
+    "seen": 1797652818.3406022,
+    "ast_hash": "713855e0060cfe2ce549d08ea77e1af6",
+    "semantic_hash": "713855e0060cfe2ce549d08ea77e1af6"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-simple-expression-in-memo.md": {
+    "mtime": 1797533512.9799018,
+    "seen": 1797652818.3406022,
+    "ast_hash": "42c37552160cff86a0fcbd93a27aa74e",
+    "semantic_hash": "42c37552160cff86a0fcbd93a27aa74e"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-split-combined-hooks.md": {
+    "mtime": 1797533512.9799154,
+    "seen": 1797652818.3406022,
+    "ast_hash": "b7485878ff82ce8468078a31fc1b7f19",
+    "semantic_hash": "b7485878ff82ce8468078a31fc1b7f19"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-transitions.md": {
+    "mtime": 1797533512.9799337,
+    "seen": 1797652818.3406029,
+    "ast_hash": "3f275bbfb966fcb39c554ad959fdf016",
+    "semantic_hash": "3f275bbfb966fcb39c554ad959fdf016"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-use-deferred-value.md": {
+    "mtime": 1797533512.979995,
+    "seen": 1797652818.3406029,
+    "ast_hash": "913dc783397142c25ec997b5dc11245b",
+    "semantic_hash": "913dc783397142c25ec997b5dc11245b"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/rerender-use-ref-transient-values.md": {
+    "mtime": 1797533512.9799716,
+    "seen": 1797652818.3406038,
+    "ast_hash": "24d2e82617e2da4207afaf049e1314f3",
+    "semantic_hash": "24d2e82617e2da4207afaf049e1314f3"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/server-after-nonblocking.md": {
+    "mtime": 1797533512.9800227,
+    "seen": 1797652818.3406038,
+    "ast_hash": "c88a79384f87826bf1b20aa3637093a5",
+    "semantic_hash": "c88a79384f87826bf1b20aa3637093a5"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/server-auth-actions.md": {
+    "mtime": 1797533512.9801037,
+    "seen": 1797652818.3406038,
+    "ast_hash": "d8691820d666e5dd9094ccc6996398e3",
+    "semantic_hash": "d8691820d666e5dd9094ccc6996398e3"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/server-cache-lru.md": {
+    "mtime": 1797533512.9800048,
+    "seen": 1797652818.340605,
+    "ast_hash": "723195ea460bfbc4d43b4eb0c47b246b",
+    "semantic_hash": "723195ea460bfbc4d43b4eb0c47b246b"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/server-cache-react.md": {
+    "mtime": 1797533512.9800844,
+    "seen": 1797652818.340605,
+    "ast_hash": "bc168ee66c4378854c7aa23cb9ca1369",
+    "semantic_hash": "bc168ee66c4378854c7aa23cb9ca1369"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/server-dedup-props.md": {
+    "mtime": 1797533512.9800491,
+    "seen": 1797652818.340606,
+    "ast_hash": "86bf6f2d562ca98bca778a5b9d2f0251",
+    "semantic_hash": "86bf6f2d562ca98bca778a5b9d2f0251"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md": {
+    "mtime": 1797533512.9800699,
+    "seen": 1797652818.340606,
+    "ast_hash": "05789c4ba35f68cc0ed6deba3078f7ab",
+    "semantic_hash": "05789c4ba35f68cc0ed6deba3078f7ab"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/server-no-shared-module-state.md": {
+    "mtime": 1797533512.9801772,
+    "seen": 1797652818.340606,
+    "ast_hash": "7733faf82c146008e8f1c65660bac4bb",
+    "semantic_hash": "7733faf82c146008e8f1c65660bac4bb"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/server-parallel-fetching.md": {
+    "mtime": 1797533512.980153,
+    "seen": 1797652818.340607,
+    "ast_hash": "1a36cf0b49a1a498fc1150afbf7a42c2",
+    "semantic_hash": "1a36cf0b49a1a498fc1150afbf7a42c2"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md": {
+    "mtime": 1797533512.9801192,
+    "seen": 1797652818.340607,
+    "ast_hash": "eaa7835a15d41842406acc34002f0d6c",
+    "semantic_hash": "eaa7835a15d41842406acc34002f0d6c"
+  },
+  ".agents/skills/vercel-react-best-practices/rules/server-serialization.md": {
+    "mtime": 1797533512.9801052,
+    "seen": 1797652818.340608,
+    "ast_hash": "e6d34426614852685f43609dd9e3b250",
+    "semantic_hash": "e6d34426614852685f43609dd9e3b250"
+  },
+  "AGENTS.md": {
+    "mtime": 1797533830.6099653,
+    "seen": 1797652818.340608,
+    "ast_hash": "8785982b2accd46f6eaf047f5ec31583",
+    "semantic_hash": "8785982b2accd46f6eaf047f5ec31583"
+  },
+  "CREDITS.md": {
+    "mtime": 1797536372.8110664,
+    "seen": 1797652818.340608,
+    "ast_hash": "9f8a51a777809e801998e9f73b611417",
+    "semantic_hash": "9f8a51a777809e801998e9f73b611417"
+  },
+  "docs/phase_1_static_ui_phaser_plan.md": {
+    "mtime": 1797533215.1659126,
+    "seen": 1797652818.340609,
+    "ast_hash": "d8abe8c288d1f67484125f911418aa0f",
+    "semantic_hash": "d8abe8c288d1f67484125f911418aa0f"
+  }
+}
