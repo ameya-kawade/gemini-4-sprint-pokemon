@@ -21,7 +21,8 @@ export type UiMode =
   | "DIALOGUE"
   | "SQUAD_SWAP"
   | "SHOP"
-  | "GYM_STUB";
+  | "GYM_STUB"
+  | "BATTLE";
 
 export type InspectorTab = "REASONING" | "GUARDRAIL" | "RUMORS";
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CREATURES } from "@/data/catalog";
 import { useGameStore } from "@/store/useGameStore";
 import type { TimeOfDay } from "@/types/game";
@@ -50,6 +51,13 @@ export default function TopHudBar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/battle"
+            className="gba-btn inline-flex items-center gap-1.5 rounded border-amber-400 bg-amber-800/85 px-3 py-1 font-pixel pixel-16 text-amber-50 hover:bg-amber-700"
+          >
+            <span>Battle Arena</span>
+          </Link>
+
           <button
             type="button"
             disabled={isModalOpen || isBusy}

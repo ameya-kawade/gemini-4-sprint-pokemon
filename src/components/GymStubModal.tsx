@@ -12,6 +12,7 @@ export default function GymStubModal() {
   const badgeEarned = useGameStore((s) => s.world.badgeEarned);
 
   const simulateGymVictory = useGameStore((s) => s.simulateGymVictory);
+  const openSubModal = useGameStore((s) => s.openSubModal);
   const returnToDialogue = useGameStore((s) => s.returnToDialogue);
   const closeModal = useGameStore((s) => s.closeModal);
 
@@ -142,16 +143,26 @@ export default function GymStubModal() {
             &larr; Back to Astra
           </button>
 
-          <button
-            type="button"
-            disabled={gymVictory}
-            onClick={simulateGymVictory}
-            className="gba-btn rounded border-emerald-400 bg-emerald-800 px-4 py-1 font-pixel pixel-16 text-emerald-50 hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {gymVictory
-              ? "Victory Recorded"
-              : "Simulate Gym Victory (Phase 1 Stub)"}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => openSubModal("BATTLE")}
+              className="gba-btn rounded border-amber-400 bg-amber-700 px-4 py-1 font-pixel pixel-16 text-amber-50 hover:bg-amber-600"
+            >
+              Launch FireRed Gym Battle
+            </button>
+
+            <button
+              type="button"
+              disabled={gymVictory}
+              onClick={simulateGymVictory}
+              className="gba-btn rounded border-emerald-400 bg-emerald-800 px-4 py-1 font-pixel pixel-16 text-emerald-50 hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {gymVictory
+                ? "Victory Recorded"
+                : "Simulate Gym Victory (Phase 1 Stub)"}
+            </button>
+          </div>
         </div>
       </div>
     </div>

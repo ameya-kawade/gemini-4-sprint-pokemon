@@ -3,3 +3,21 @@
 - Before writing Next.js App Router files, `"use client"` boundaries, or React UI (`src/app/**`, `src/components/**`), read `next-best-practices` and `vercel-react-best-practices`.
 - Before styling modals, HUD panels, or layouts with Tailwind, read `tailwind-design-system`.
 - When uncertain about a Phaser API, verify against the skill file or `node_modules/phaser` types rather than assuming Phaser 3 signatures.
+
+## Graphify (Code Search & Auto-Update)
+- **Use graphify before raw file searches** whenever `graphify-out/graph.json` exists, to locate files/symbols and minimize token usage:
+  - Broad / cross-file questions: `graphify query "<question>" --budget 1500`
+  - Targeted lookups (returns terse `file:line` results):
+    - `graphify def NAME` — locate a symbol definition
+    - `graphify callers NAME` / `graphify callees NAME` — trace references/dependencies (`--depth 3` for multi-hop)
+    - `graphify chain FROM TO` — trace a call path
+    - `graphify importers FILE_OR_MODULE` — find files importing a module
+    - `graphify outline FILE` — inspect a file's symbols before reading the whole file
+    - `graphify path "A" "B"` / `graphify explain "X"` — inspect relationships
+  - Read only the specific files/line ranges that graphify points to. Use `grep` / `read_file` directly only for literal strings, config values, comments, or when a symbol is missing from the graph.
+- **Auto-update graphify after major changes**:
+  - After adding/deleting/renaming files, refactoring, changing imports/exports/architecture, or completing a multi-file feature or bugfix, automatically run:
+    - `graphify update .` (fast AST-only code update; no LLM tokens required)
+    - `graphify update . --force` if intentional deletions reduce the node count
+  - If non-code files (docs, images) changed significantly, run `/graphify . --update` instead.
+  - Skip updating for trivial single-line edits or comment/copy tweaks.

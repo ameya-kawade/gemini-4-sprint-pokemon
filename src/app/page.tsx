@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import DialogueBox from "@/components/DialogueBox";
+import GymBattleModal from "@/components/GymBattleModal";
 import GymStubModal from "@/components/GymStubModal";
 import InspectorPanel from "@/components/InspectorPanel";
 import SquadSwapModal from "@/components/SquadSwapModal";
@@ -58,7 +59,7 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    if (mode === "OVERWORLD") {
+    if (mode === "OVERWORLD" || mode === "BATTLE") {
       return;
     }
     const onKeyDown = (event: KeyboardEvent) => {
@@ -83,6 +84,7 @@ export default function HomePage() {
           <SquadSwapModal />
           <SupplyMartModal />
           <GymStubModal />
+          <GymBattleModal />
         </div>
 
         <footer className="relative flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-300">

@@ -97,7 +97,7 @@ interface GameStoreState {
   blockedFlashCount: number;
 
   openDialogue: (npcId: NpcId) => void;
-  openSubModal: (mode: "SQUAD_SWAP" | "SHOP" | "GYM_STUB") => void;
+  openSubModal: (mode: "SQUAD_SWAP" | "SHOP" | "GYM_STUB" | "BATTLE") => void;
   returnToDialogue: () => void;
   closeModal: (reason?: string) => void;
   setInspectorTab: (tab: InspectorTab) => void;
