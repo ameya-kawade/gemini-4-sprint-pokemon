@@ -1,0 +1,65 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Phaser from "phaser";
+import { createGameConfig } from "@/game/config";
+import { EventBus } from "@/game/EventBus";
+import { PreloadScene } from "@/game/scenes/PreloadScene";
+import { TownScene } from "@/game/scenes/TownScene";
+import { useGameStore } from "@/store/useGameStore";
+
+export default function PhaserTown() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const gameRef = useRef<Phaser.Game | null>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || gameRef.current) {
+      return;
+    }
+
+    const config = createGameConfig(container, [PreloadScene, TownScene]);
+    const game = new Phaser.Game(config);
+    gameRef.current = game;
+
+    const syncMaxZoom = () => {
+      if (!game.scale) {
+        return;
+      }
+      const maxZoom = game.scale.getMaxZoom();
+      if (maxZoom !== game.scale.zoom) {
+        game.scale.setMaxZoom();
+      }
+    };
+
+    const onSceneReady = () => {
+      EventBus.emit("audio-mute-changed", {
+        muted: useGameStore.getState().muted,
+      });
+    };
+
+    game.scale.on(Phaser.Scale.Events.RESIZE, syncMaxZoom);
+    EventBus.on("scene-ready", onSceneReady);
+
+    const observer = new ResizeObserver(() => {
+      game.scale.refresh();
+      syncMaxZoom();
+    });
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      EventBus.off("scene-ready", onSceneReady);
+      game.scale.off(Phaser.Scale.Events.RESIZE, syncMaxZoom);
+      game.destroy(true);
+      gameRef.current = null;
+    };
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="pixelated relative flex h-[480px] w-full items-center justify-center overflow-hidden rounded-lg border-2 border-slate-700 bg-[#1a2e1a] shadow-2xl sm:h-[540px]"
+    />
+  );
+}

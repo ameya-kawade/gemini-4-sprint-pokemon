@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "m5x7";
+  src: url("/assets/fonts/m5x7.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --animate-guardrail-flash: guardrail-flash 0.9s ease-out 2;
+
+  @keyframes guardrail-flash {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+    50% {
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.55);
+    }
+  }
+}
+
+.font-pixel {
+  font-family: "m5x7", monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+}
+
+.pixel-16 {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.pixel-32 {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.pixel-48 {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.gba-frame {
+  background-color: rgba(15, 23, 42, 0.96);
+  border: 3px solid #cbd5e1;
+  box-shadow:
+    inset 0 0 0 2px #334155,
+    0 12px 28px -8px rgba(2, 6, 23, 0.85);
+}
+
+.gba-btn {
+  border: 2px solid #94a3b8;
+  box-shadow: inset 0 -2px 0 0 rgba(15, 23, 42, 0.65);
+  transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.gba-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Pokemon FireRed / LeafGreen inspired GBA text box frame */
+.firered-frame {
+  background-color: #f8f8f0;
+  color: #283038;
+  border: 2px solid #283440;
+  box-shadow:
+    inset 0 0 0 2px #4f8f96,
+    inset 0 0 0 4px #98d0d0,
+    inset 0 0 0 5px #384858,
+    0 8px 20px -6px rgba(2, 6, 23, 0.85);
+}
+
+.firered-nameplate {
+  background-color: #3b6d78;
+  color: #f8f8f0;
+  border: 2px solid #283440;
+  box-shadow:
+    inset 0 1px 0 0 #8cc7ca,
+    inset 0 -1px 0 0 #264852;
+}
+
+.firered-text-shadow {
+  text-shadow: 1px 1px 0 #d8d6c4;
+}
+
+@keyframes firered-caret-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+.firered-caret {
+  animation: firered-caret-bounce 0.7s steps(2, end) infinite;
+}
