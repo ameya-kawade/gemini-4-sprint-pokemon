@@ -10,3 +10,7 @@ out/
 # OS & env
 .DS_Store
 .env*.local
+
+# Caches
+tsconfig.tsbuildinfo
+graphify-out/cache/
