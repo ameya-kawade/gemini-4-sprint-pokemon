@@ -1,9 +1,9 @@
 {
   "next-env.d.ts": {
-    "mtime": 1797663523.685943,
-    "seen": 1797665984.112355,
-    "ast_hash": "37f3fd4f68513d9bc36e96afede09648",
-    "semantic_hash": "37f3fd4f68513d9bc36e96afede09648"
+    "mtime": 1797695201.3711333,
+    "seen": 1797702401.889377,
+    "ast_hash": "ba64ff7d54714a8f64db89b1003207d8",
+    "semantic_hash": ""
   },
   "next.config.ts": {
     "mtime": 1797535162.7812529,
@@ -12,10 +12,10 @@
     "semantic_hash": "a08b347ca676f54aacccca2573ea6888"
   },
   "package.json": {
-    "mtime": 1797534189.878726,
-    "seen": 1797652818.340558,
-    "ast_hash": "2b8655a51176d959140ed60e96eccfdc",
-    "semantic_hash": "2b8655a51176d959140ed60e96eccfdc"
+    "mtime": 1797674320.6927469,
+    "seen": 1797676022.3195462,
+    "ast_hash": "8f0a4c8a4cc32e8e2bd71834fed0e118",
+    "semantic_hash": ""
   },
   "postcss.config.mjs": {
     "mtime": 1797534189.9103897,
@@ -24,76 +24,76 @@
     "semantic_hash": "239f3ebf717465dc636818a1a619398d"
   },
   "skills-lock.json": {
-    "mtime": 1797533515.9120674,
-    "seen": 1797652818.340559,
-    "ast_hash": "aba58da0b95dfe80931deeeeedd0b230",
-    "semantic_hash": "aba58da0b95dfe80931deeeeedd0b230"
+    "mtime": 1797693452.709986,
+    "seen": 1797702401.88938,
+    "ast_hash": "66738096b70aff0cb0e79654dcbae8f9",
+    "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1797662631.1578505,
-    "seen": 1797665984.112364,
-    "ast_hash": "e93170e12812468c2989a7d25426942e",
+    "mtime": 1797693715.5982475,
+    "seen": 1797702401.889382,
+    "ast_hash": "aa9ce49e8a295b26f0e8a2c6670c038f",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
-    "mtime": 1797534189.9190302,
-    "seen": 1797652818.34056,
-    "ast_hash": "8ebd87a0ec333338f33a9867d6965917",
-    "semantic_hash": "8ebd87a0ec333338f33a9867d6965917"
+    "mtime": 1797693705.6048462,
+    "seen": 1797702401.889382,
+    "ast_hash": "6eae9096dbb4180094f1577d56e7863c",
+    "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1797662860.3092773,
-    "seen": 1797665984.112365,
-    "ast_hash": "2426b3a97c2d9bffe20143fe53f5d0c7",
+    "mtime": 1797693768.8519142,
+    "seen": 1797702401.8893828,
+    "ast_hash": "c34aeb520743993132dbc50cad62f352",
     "semantic_hash": ""
   },
   "src/components/DialogueBox.tsx": {
-    "mtime": 1797537960.7217321,
-    "seen": 1797652818.340561,
-    "ast_hash": "bb8aa5b6a9ff639412bd1f0fd701fd99",
-    "semantic_hash": "bb8aa5b6a9ff639412bd1f0fd701fd99"
+    "mtime": 1797694556.1850026,
+    "seen": 1797702401.8893828,
+    "ast_hash": "6d78d2a40ce80caac41dd00b0f2483c8",
+    "semantic_hash": ""
   },
   "src/components/GymStubModal.tsx": {
-    "mtime": 1797662860.2599943,
-    "seen": 1797665984.1123672,
-    "ast_hash": "88d311a378bfef445c4ceaa8e20b6eb4",
+    "mtime": 1797702378.7282202,
+    "seen": 1797702401.889384,
+    "ast_hash": "72ad2f9560f4e39202cc45b72db19330",
     "semantic_hash": ""
   },
   "src/components/InspectorPanel.tsx": {
-    "mtime": 1797652194.3455825,
-    "seen": 1797652818.3405619,
-    "ast_hash": "ddb2b81878408bd5df9e6ba59c770bdc",
-    "semantic_hash": "ddb2b81878408bd5df9e6ba59c770bdc"
+    "mtime": 1797695426.834083,
+    "seen": 1797702401.889385,
+    "ast_hash": "de3375326b0e91c2a0399e71c4e04e4c",
+    "semantic_hash": ""
   },
   "src/components/PhaserTown.tsx": {
-    "mtime": 1797536224.1716948,
-    "seen": 1797652818.3405619,
-    "ast_hash": "41f0dede686706b9634b8f256f51e253",
-    "semantic_hash": "41f0dede686706b9634b8f256f51e253"
+    "mtime": 1797695426.8935003,
+    "seen": 1797702401.889385,
+    "ast_hash": "b07e0f3ce54664dc68e4b43f5108e55c",
+    "semantic_hash": ""
   },
   "src/components/SquadSwapModal.tsx": {
-    "mtime": 1797652194.337946,
-    "seen": 1797652818.340563,
-    "ast_hash": "d4d00d01bc472b0e0fd85aae7ec5a4fb",
-    "semantic_hash": "d4d00d01bc472b0e0fd85aae7ec5a4fb"
+    "mtime": 1797702386.8840408,
+    "seen": 1797702401.889386,
+    "ast_hash": "6016e07e90366fad7b857d99cd37b3c6",
+    "semantic_hash": ""
   },
   "src/components/SupplyMartModal.tsx": {
-    "mtime": 1797536295.0300305,
-    "seen": 1797652818.340563,
-    "ast_hash": "0fbfabe6cba2cbbddb1a20b35415d224",
-    "semantic_hash": "0fbfabe6cba2cbbddb1a20b35415d224"
+    "mtime": 1797694556.2991116,
+    "seen": 1797702401.889386,
+    "ast_hash": "7f6d140334967054a6d479cb357feeb5",
+    "semantic_hash": ""
   },
   "src/components/TopHudBar.tsx": {
-    "mtime": 1797662860.2814548,
-    "seen": 1797665984.1123688,
-    "ast_hash": "40633b04e573f4fcae076c771b585364",
+    "mtime": 1797702378.6181808,
+    "seen": 1797702401.889387,
+    "ast_hash": "a7728a248a8e49e6fbfb04608f59d616",
     "semantic_hash": ""
   },
   "src/data/catalog.ts": {
-    "mtime": 1797652194.3224492,
-    "seen": 1797652818.340564,
-    "ast_hash": "6341bc34894067877faec95a66f3c9e3",
-    "semantic_hash": "6341bc34894067877faec95a66f3c9e3"
+    "mtime": 1797675564.4620304,
+    "seen": 1797676022.319561,
+    "ast_hash": "ab02dd44cede712fcc00d0936792c314",
+    "semantic_hash": ""
   },
   "src/data/npcs.ts": {
     "mtime": 1797535758.7486215,
@@ -126,45 +126,45 @@
     "semantic_hash": "d02c181b098033c71129b8b7e0a5bc83"
   },
   "src/game/scenes/TownScene.ts": {
-    "mtime": 1797537179.7847447,
-    "seen": 1797652818.340566,
-    "ast_hash": "62f0cd8fec629bd53682c17a9a9a6b91",
-    "semantic_hash": "62f0cd8fec629bd53682c17a9a9a6b91"
+    "mtime": 1797701933.0844283,
+    "seen": 1797702401.889397,
+    "ast_hash": "6f3e88a37be46128b6d84b97d111bc3c",
+    "semantic_hash": ""
   },
   "src/game/townMusic.ts": {
-    "mtime": 1797537179.7744093,
-    "seen": 1797652818.340567,
-    "ast_hash": "c2952ad8ce90477f00746e8f996ef71b",
-    "semantic_hash": "c2952ad8ce90477f00746e8f996ef71b"
+    "mtime": 1797670766.8660564,
+    "seen": 1797676022.319565,
+    "ast_hash": "883e62a72f32f928ed258adaec434137",
+    "semantic_hash": ""
   },
   "src/lib/guardrailValidator.ts": {
-    "mtime": 1797536351.3575938,
-    "seen": 1797652818.340567,
-    "ast_hash": "e479db4bb4b5e0a71e979ecb7651e11f",
-    "semantic_hash": "e479db4bb4b5e0a71e979ecb7651e11f"
+    "mtime": 1797674684.9402394,
+    "seen": 1797676022.319568,
+    "ast_hash": "7e3d79be74b648d331ecd6678699b462",
+    "semantic_hash": ""
   },
   "src/lib/mockGossipService.ts": {
-    "mtime": 1797536351.377637,
-    "seen": 1797652818.340567,
-    "ast_hash": "39c0bab3c8027197bd4217d224071f0f",
-    "semantic_hash": "39c0bab3c8027197bd4217d224071f0f"
+    "mtime": 1797690279.2551303,
+    "seen": 1797692030.787102,
+    "ast_hash": "48dc01a528ec50cdbbd6c55dbeee6eb1",
+    "semantic_hash": ""
   },
   "src/lib/mockTurnService.ts": {
-    "mtime": 1797537588.00299,
-    "seen": 1797652818.340568,
-    "ast_hash": "f98ce72887acd13851b9f5527f33b279",
-    "semantic_hash": "f98ce72887acd13851b9f5527f33b279"
+    "mtime": 1797674778.0874395,
+    "seen": 1797676022.3195689,
+    "ast_hash": "e8d7939cf77063ee578bf9a878bbc19f",
+    "semantic_hash": ""
   },
   "src/store/useGameStore.ts": {
-    "mtime": 1797662812.4264338,
-    "seen": 1797665984.112383,
-    "ast_hash": "cf5af7cbada902a591d2c6590db972ef",
+    "mtime": 1797702378.3628511,
+    "seen": 1797702401.8894038,
+    "ast_hash": "973adb228da8e9af9c20b6d2874d63a3",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
-    "mtime": 1797662812.4163008,
-    "seen": 1797665984.112384,
-    "ast_hash": "39ab6ceca8b4a2b14db6348cdcc61c6b",
+    "mtime": 1797702282.9494414,
+    "seen": 1797702401.889405,
+    "ast_hash": "4dc1f56517f1deb1b13373b82052910a",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -744,9 +744,9 @@
     "semantic_hash": "e6d34426614852685f43609dd9e3b250"
   },
   "AGENTS.md": {
-    "mtime": 1797665527.8432767,
-    "seen": 1797665984.112433,
-    "ast_hash": "b134509fa1a029f58421752806ced290",
+    "mtime": 1797693479.3376567,
+    "seen": 1797702401.8894851,
+    "ast_hash": "a4115bf74826c3cb5179ea823013ce69",
     "semantic_hash": ""
   },
   "CREDITS.md": {
@@ -762,15 +762,15 @@
     "semantic_hash": "d8abe8c288d1f67484125f911418aa0f"
   },
   "src/app/battle/page.tsx": {
-    "mtime": 1797665344.3423781,
-    "seen": 1797665984.112363,
-    "ast_hash": "cbfecf2513ade36c04f3a1dded959710",
+    "mtime": 1797693768.907988,
+    "seen": 1797702401.8893812,
+    "ast_hash": "7c623d7cd247a04496f9a728de2e5a4f",
     "semantic_hash": ""
   },
   "src/components/GymBattleModal.tsx": {
-    "mtime": 1797665344.3296266,
-    "seen": 1797665984.112366,
-    "ast_hash": "814e12d633b6080e3656c1bec4bdd76a",
+    "mtime": 1797695174.1626287,
+    "seen": 1797702401.889384,
+    "ast_hash": "6e6e2aaee170dcafad168fb007b14563",
     "semantic_hash": ""
   },
   "src/components/battle/BagOverlay.tsx": {
@@ -798,15 +798,15 @@
     "semantic_hash": ""
   },
   "src/components/battle/DevStateInspector.tsx": {
-    "mtime": 1797662736.7703114,
-    "seen": 1797665984.112372,
-    "ast_hash": "fced8e97bbcda0ede8eb43a8f27624e8",
+    "mtime": 1797695174.290493,
+    "seen": 1797702401.889389,
+    "ast_hash": "524d7341115937aa700da7c66cc4e0bb",
     "semantic_hash": ""
   },
   "src/components/battle/FireRedBattleView.tsx": {
-    "mtime": 1797665320.0771875,
-    "seen": 1797665984.112372,
-    "ast_hash": "c31d0bd0d409f454fa846f1864dfbbb8",
+    "mtime": 1797691762.2991114,
+    "seen": 1797692030.7870898,
+    "ast_hash": "6a8ed8dc9882789e090820dd57204ed2",
     "semantic_hash": ""
   },
   "src/components/battle/PartyOverlay.tsx": {
@@ -828,15 +828,15 @@
     "semantic_hash": ""
   },
   "src/data/battleAssets.ts": {
-    "mtime": 1797662478.2985306,
-    "seen": 1797665984.112374,
-    "ast_hash": "1b8b462b60cb064bf904481c0a01bb01",
+    "mtime": 1797702282.833885,
+    "seen": 1797702401.8893921,
+    "ast_hash": "4f7c43d11f65f96dde408df6f1f7821e",
     "semantic_hash": ""
   },
   "src/data/battlePresets.ts": {
-    "mtime": 1797662478.3096633,
-    "seen": 1797665984.112375,
-    "ast_hash": "faf68e5f06d76583750c4c359f3eebbb",
+    "mtime": 1797702333.1402457,
+    "seen": 1797702401.8893921,
+    "ast_hash": "0e54c759d5cc5718415163ab51f24880",
     "semantic_hash": ""
   },
   "src/lib/battle/battleAudio.ts": {
@@ -846,9 +846,9 @@
     "semantic_hash": ""
   },
   "src/lib/battle/battleEngine.ts": {
-    "mtime": 1797662514.5290868,
-    "seen": 1797665984.1123798,
-    "ast_hash": "4a24f2b0fdfec2e8b67c52b0f9d260e2",
+    "mtime": 1797702282.8885818,
+    "seen": 1797702401.889398,
+    "ast_hash": "89d073a6f258357c7cd3af7bd7e8a2ab",
     "semantic_hash": ""
   },
   "src/lib/battle/battleSelectors.ts": {
@@ -858,3927 +858,543 @@
     "semantic_hash": ""
   },
   "src/lib/battle/npcController.ts": {
-    "mtime": 1797662514.5442536,
-    "seen": 1797665984.112381,
-    "ast_hash": "f0d46d3873b91b736d71a07de2b84ac9",
+    "mtime": 1797690129.084593,
+    "seen": 1797692030.787099,
+    "ast_hash": "1161bf7c246daf01a17c3838d97c400d",
     "semantic_hash": ""
   },
   "src/store/useBattleStore.ts": {
-    "mtime": 1797665275.7205257,
-    "seen": 1797665984.112383,
-    "ast_hash": "9ba0c4b23853bbc6b37858e2c9c23e26",
+    "mtime": 1797691661.5733376,
+    "seen": 1797692030.787104,
+    "ast_hash": "0f8315fdc0d7ecef99d9675c2f779891",
     "semantic_hash": ""
   },
   "src/types/battle.ts": {
-    "mtime": 1797662478.2777488,
-    "seen": 1797665984.112384,
-    "ast_hash": "245833dc4bbcd08dde76c973aa5e65d9",
+    "mtime": 1797689908.050578,
+    "seen": 1797692030.787105,
+    "ast_hash": "66fb22066a3c19a6ca81824fde9a8de2",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1124349,
-    "ast_hash": "305886387ea73ae28d532b63dba3c7d0",
+  ".agent/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1797666804.4589498,
+    "seen": 1797667159.1194692,
+    "ast_hash": "748b025ad91e8665d2d39f5918d1992a",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1124349,
-    "ast_hash": "71d6011e52c16bb0237ccbabe726b56e",
+  ".agent/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1797666804.4590526,
+    "seen": 1797667159.119472,
+    "ast_hash": "c14048ea4e2b4a062933664822bc0399",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112436,
-    "ast_hash": "0ddd7f7255fc1b5600326c99035bb229",
+  ".agent/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1797666804.4592175,
+    "seen": 1797667159.119473,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112436,
-    "ast_hash": "98b48ea0a81c1aed971988adb414d295",
+  ".agent/skills/impeccable/scripts/impeccable": {
+    "mtime": 1797666804.4593532,
+    "seen": 1797667159.119474,
+    "ast_hash": "ee1490e8b57769e7f6d13a8a1da73f88",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112437,
-    "ast_hash": "a8ce493a131047a18e3b7b8aef515990",
+  ".agent/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1797666804.4594781,
+    "seen": 1797667159.119474,
+    "ast_hash": "5727f418039223d9113c0d88cf1be10d",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112437,
-    "ast_hash": "d4afc2e224521c517c57c157b50a33d8",
+  ".agent/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1797666804.4595454,
+    "seen": 1797667159.119475,
+    "ast_hash": "eb8a3d924d40aaebff40b68fffec5ecb",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112438,
-    "ast_hash": "181da1b38423fadf7fd0e65d349c78ad",
+  ".agent/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1797666804.4596107,
+    "seen": 1797667159.119475,
+    "ast_hash": "2ebb35b3612e9af6f483b95c5d42141a",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112438,
-    "ast_hash": "cb47054c1f2653a82bc2c014e257fb82",
+  ".agent/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1797666804.4597192,
+    "seen": 1797667159.119476,
+    "ast_hash": "79d96d51083881a8b679bfe8d68aa329",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112438,
-    "ast_hash": "73b63f32e7a2a4fe6dd26f3d805cf02b",
+  ".agent/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1797666804.4597902,
+    "seen": 1797667159.119476,
+    "ast_hash": "4fe5f9e490ab4f107afc707d7eafc819",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1124392,
-    "ast_hash": "86e595f49d4bf18dab57fc6050343fdd",
+  ".agents/hooks.json": {
+    "mtime": 1797666804.4600341,
+    "seen": 1797667159.119477,
+    "ast_hash": "9f4a0e07f2b73eff93d07a8d2c8efe35",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1124392,
-    "ast_hash": "0a1f4842ca5b196eaca090ffc7c10450",
+  ".agent/skills/impeccable/SKILL.md": {
+    "mtime": 1797666804.4554102,
+    "seen": 1797667159.119505,
+    "ast_hash": "13e6917966a0795098927fbc26d7c3f5",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11244,
-    "ast_hash": "e7f977ab3c6a0f7ab58be04641a161c8",
+  ".agent/skills/impeccable/reference/adapt.md": {
+    "mtime": 1797666804.4555464,
+    "seen": 1797667159.119506,
+    "ast_hash": "76a596530d5528d55b95382c6a90cc69",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/caterpie/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11244,
-    "ast_hash": "d920ec48726d6f717408d9a24879a103",
+  ".agent/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1797666804.455622,
+    "seen": 1797667159.119506,
+    "ast_hash": "63b8e2f62a50991cf30b0ce7417ab4ff",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112441,
-    "ast_hash": "e0d132b3df9656bf2c84b2793408e214",
+  ".agent/skills/impeccable/reference/android.md": {
+    "mtime": 1797666804.4556947,
+    "seen": 1797667159.1195068,
+    "ast_hash": "a35783faf7effd696f24bdaafa6b5531",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112441,
-    "ast_hash": "d01b937ad21e7eac3a6719557f078f4a",
+  ".agent/skills/impeccable/reference/animate.md": {
+    "mtime": 1797666804.4557533,
+    "seen": 1797667159.1195068,
+    "ast_hash": "34b09fb894c6155f155dfbecddfff702",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112442,
-    "ast_hash": "887536d0aa62862e28d26337adc4ee9e",
+  ".agent/skills/impeccable/reference/audit.md": {
+    "mtime": 1797666804.455813,
+    "seen": 1797667159.119508,
+    "ast_hash": "7dc51c69c27966f323e6b3a3ee353cc2",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112442,
-    "ast_hash": "3b4a19528101119a1c20b63e84e54964",
+  ".agent/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1797666804.4558723,
+    "seen": 1797667159.119509,
+    "ast_hash": "2b4d73d008840f765464e0b0f8334444",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112443,
-    "ast_hash": "2a598734a692ad1c22072470f91b7441",
+  ".agent/skills/impeccable/reference/bolder.md": {
+    "mtime": 1797666804.455945,
+    "seen": 1797667159.119509,
+    "ast_hash": "2a3cfe0ca862f20563537f770384f695",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112443,
-    "ast_hash": "d01b937ad21e7eac3a6719557f078f4a",
+  ".agent/skills/impeccable/reference/clarify.md": {
+    "mtime": 1797666804.4560301,
+    "seen": 1797667159.11951,
+    "ast_hash": "3f9b6ded202ec0b912807451daaf1d5c",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112444,
-    "ast_hash": "bec63601fa3bfbbc1dfd577838debafc",
+  ".agent/skills/impeccable/reference/colorize.md": {
+    "mtime": 1797666804.456115,
+    "seen": 1797667159.11951,
+    "ast_hash": "99e051670d4153052b96ee844008d012",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112444,
-    "ast_hash": "d8112cc7b00e269d286565d5c7994ce7",
+  ".agent/skills/impeccable/reference/component-review.md": {
+    "mtime": 1797666804.4561844,
+    "seen": 1797667159.1195111,
+    "ast_hash": "771c6052df0e5041bcbd6a1181f9eda8",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112444,
-    "ast_hash": "9cd86e1ed11258fcd23b2eb7c1b7ad43",
+  ".agent/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1797666804.4562533,
+    "seen": 1797667159.1195111,
+    "ast_hash": "a1c4f8df349f2f8c700cb0f41be504dc",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1124449,
-    "ast_hash": "e0d132b3df9656bf2c84b2793408e214",
+  ".agent/skills/impeccable/reference/craft.md": {
+    "mtime": 1797666804.456318,
+    "seen": 1797667159.119512,
+    "ast_hash": "9075911f45c58c15a720f8188b2738f4",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1124449,
-    "ast_hash": "d01b937ad21e7eac3a6719557f078f4a",
+  ".agent/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1797666804.456389,
+    "seen": 1797667159.119512,
+    "ast_hash": "b0c8683cf6a81130c9d578d97d9d67ff",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112446,
-    "ast_hash": "887536d0aa62862e28d26337adc4ee9e",
+  ".agent/skills/impeccable/reference/critique.md": {
+    "mtime": 1797666804.4564502,
+    "seen": 1797667159.119513,
+    "ast_hash": "df8bae487c64170dfb1d84c8695d3e5a",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/parasect/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112447,
-    "ast_hash": "3b4a19528101119a1c20b63e84e54964",
+  ".agent/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1797666804.4565613,
+    "seen": 1797667159.1195142,
+    "ast_hash": "f509027720487490ed767573d2cd43c0",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112447,
-    "ast_hash": "fe384fe8116fd67f787f028bc311ef07",
+  ".agent/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1797666804.4566212,
+    "seen": 1797667159.1195142,
+    "ast_hash": "bf13f296c12e365c99e1e23198c7d371",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112448,
-    "ast_hash": "f1ed6bee87d1f8827990d60414a88a90",
+  ".agent/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1797666804.4566934,
+    "seen": 1797667159.119516,
+    "ast_hash": "1823c9e94669b688efe30a917d31f1a4",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112448,
-    "ast_hash": "7c6f108b1df25eec2a9b1921537bdcbf",
+  ".agent/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1797666804.4567556,
+    "seen": 1797667159.119516,
+    "ast_hash": "b64933a60525f03857db34a912dbb096",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112448,
-    "ast_hash": "45b6940cc01009b90b9afb18aa33920d",
+  ".agent/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1797666804.456816,
+    "seen": 1797667159.1195168,
+    "ast_hash": "7108de46eaf10ff50fb309df92ae274f",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112449,
-    "ast_hash": "125b37e86e0737975e517f93dcebccf8",
+  ".agent/skills/impeccable/reference/delight.md": {
+    "mtime": 1797666804.4568775,
+    "seen": 1797667159.1195168,
+    "ast_hash": "e10166bb38cadd52ee69fb78226e1322",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112449,
-    "ast_hash": "9526a2ae5cb9915e0e892575f53aaa05",
+  ".agent/skills/impeccable/reference/distill.md": {
+    "mtime": 1797666804.4569418,
+    "seen": 1797667159.119518,
+    "ast_hash": "561e4a168ffd6c5dab2b09176b854418",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1124501,
-    "ast_hash": "42b575582dfe90e156f4193d2ca6ee69",
+  ".agent/skills/impeccable/reference/doctor.md": {
+    "mtime": 1797666804.4570086,
+    "seen": 1797667159.119518,
+    "ast_hash": "8fd56f2f7830d17f6938f5bd7d4319ee",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1124501,
-    "ast_hash": "0267093bdcb370ff2f45bd89e73c9e6b",
+  ".agent/skills/impeccable/reference/document.md": {
+    "mtime": 1797666804.4570675,
+    "seen": 1797667159.119518,
+    "ast_hash": "0a757d436ee933180be3e8d533b1887e",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112451,
-    "ast_hash": "746b21c2825c9a4e357168f69cfc21f5",
+  ".agent/skills/impeccable/reference/extract.md": {
+    "mtime": 1797666804.4571288,
+    "seen": 1797667159.119519,
+    "ast_hash": "b8e7a7c21497d09a396b8d477092ce06",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112451,
-    "ast_hash": "fe384fe8116fd67f787f028bc311ef07",
+  ".agent/skills/impeccable/reference/generate.md": {
+    "mtime": 1797666804.45719,
+    "seen": 1797667159.119519,
+    "ast_hash": "eeb7de2d8d6a88986571a1a22a139841",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112451,
-    "ast_hash": "f1ed6bee87d1f8827990d60414a88a90",
+  ".agent/skills/impeccable/reference/harden.md": {
+    "mtime": 1797666804.4572477,
+    "seen": 1797667159.11952,
+    "ast_hash": "193d7a192ce32912ef265aa7715f73a4",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112452,
-    "ast_hash": "c29be6fe605c8c0dddd909073fce1fbd",
+  ".agent/skills/impeccable/reference/hooks.md": {
+    "mtime": 1797666804.4573097,
+    "seen": 1797667159.11952,
+    "ast_hash": "5784651e78ce14791cdbb376d0bd8ae1",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/bug/pinsir/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112452,
-    "ast_hash": "56ad61b9bead34d877b8c8c754752218",
+  ".agent/skills/impeccable/reference/init.md": {
+    "mtime": 1797666804.4573703,
+    "seen": 1797667159.1195211,
+    "ast_hash": "98c876f4ff7b06cfbdf2bd304411833d",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/emerald_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124532,
-    "ast_hash": "11cfa7a54a8a89159a8bf803f09c96b6",
+  ".agent/skills/impeccable/reference/ios.md": {
+    "mtime": 1797666804.4574316,
+    "seen": 1797667159.1195211,
+    "ast_hash": "a8f56b5c246ad44e142853ef59a19039",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/emerald_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124532,
-    "ast_hash": "5ffbbc4d1e79613870191157d392bf38",
+  ".agent/skills/impeccable/reference/layout.md": {
+    "mtime": 1797666804.4574938,
+    "seen": 1797667159.119522,
+    "ast_hash": "793f27a4e098026262223e7a184511e4",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/emerald_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112454,
-    "ast_hash": "202d626c89f1a75f905366ed263a03d2",
+  ".agent/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1797666804.4575663,
+    "seen": 1797667159.119522,
+    "ast_hash": "68fe1391846ed34244b130bbf0462fdf",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/emerald_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112454,
-    "ast_hash": "11a5dc02808cd5627b1a845719ada613",
+  ".agent/skills/impeccable/reference/live.md": {
+    "mtime": 1797666804.4576685,
+    "seen": 1797667159.119523,
+    "ast_hash": "cdeaf112ededba2c71d3cef6a3b6851b",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/firered-leafgreen_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112454,
-    "ast_hash": "4c60465c26ab59ee167bc873d2f6dab0",
+  ".agent/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1797666804.457735,
+    "seen": 1797667159.119523,
+    "ast_hash": "bf63bc740b342576279715f35922daad",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112455,
-    "ast_hash": "6de6ae73863635860fb4f4918f7bbbc0",
+  ".agent/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1797666804.4578068,
+    "seen": 1797667159.119524,
+    "ast_hash": "9536e656c3fab5a8d85f1dcde6df45aa",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/firered-leafgreen_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112455,
-    "ast_hash": "96ebd9295b6d5a8aedad9621a30ba116",
+  ".agent/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1797666804.4578855,
+    "seen": 1797667159.119524,
+    "ast_hash": "09353e7df8b71096238a1d18c6fbfe44",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124558,
-    "ast_hash": "a47f5ce257d0f54f9b90558c9cb50bb6",
+  ".agent/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1797666804.4579546,
+    "seen": 1797667159.119524,
+    "ast_hash": "1a811d2e6fb64815726819f62cfb2eda",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/icons_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124558,
-    "ast_hash": "0b7be2c419247e2b58df5a0e343ef2cb",
+  ".agent/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1797666804.4580212,
+    "seen": 1797667159.1195252,
+    "ast_hash": "02cc68a7f56e398ab1a1fa5b6b11caaf",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/ruby-sapphire_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112457,
-    "ast_hash": "11cfa7a54a8a89159a8bf803f09c96b6",
+  ".agent/skills/impeccable/reference/new-work.md": {
+    "mtime": 1797666804.4580812,
+    "seen": 1797667159.1195252,
+    "ast_hash": "487c3413ed0a201c2aaaa0427168330d",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112457,
-    "ast_hash": "5ffbbc4d1e79613870191157d392bf38",
+  ".agent/skills/impeccable/reference/onboard.md": {
+    "mtime": 1797666804.4581423,
+    "seen": 1797667159.119526,
+    "ast_hash": "badcc50f59e81322f34e4fe4c79a0cce",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/ruby-sapphire_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112457,
-    "ast_hash": "202d626c89f1a75f905366ed263a03d2",
+  ".agent/skills/impeccable/reference/operate.md": {
+    "mtime": 1797666804.4582112,
+    "seen": 1797667159.119526,
+    "ast_hash": "651053f79880fff4724fe483875083ea",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonair/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112458,
-    "ast_hash": "11a5dc02808cd5627b1a845719ada613",
+  ".agent/skills/impeccable/reference/optimize.md": {
+    "mtime": 1797666804.4582772,
+    "seen": 1797667159.1195269,
+    "ast_hash": "48dbe58f2cf191c53377c141218d8f83",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/emerald_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112458,
-    "ast_hash": "4c2b2f8d359358e975cede83d829e59a",
+  ".agent/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1797666804.4583404,
+    "seen": 1797667159.1195269,
+    "ast_hash": "9c03b65fc46e1ede62d081535563cd7f",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/emerald_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112459,
-    "ast_hash": "7b2e9d3f279cb8051f4e01408eae3559",
+  ".agent/skills/impeccable/reference/polish.md": {
+    "mtime": 1797666804.4584,
+    "seen": 1797667159.1195269,
+    "ast_hash": "ea6661de84c96fb068977c5034591a47",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/emerald_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112459,
-    "ast_hash": "4d270a5db6b2dca8743a2b5767c4d9ae",
+  ".agent/skills/impeccable/reference/quieter.md": {
+    "mtime": 1797666804.4584608,
+    "seen": 1797667159.119528,
+    "ast_hash": "f6d7efe2298287be385b3511c1915eed",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/emerald_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112459,
-    "ast_hash": "a5769038e90c54f4bf04a6f17966ef58",
+  ".agent/skills/impeccable/reference/region-map.md": {
+    "mtime": 1797666804.4585235,
+    "seen": 1797667159.119528,
+    "ast_hash": "022050f8d388ed846ffab412d20db176",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/firered-leafgreen_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124601,
-    "ast_hash": "2cb963cb59f0dbef3b037069084c7e21",
+  ".agent/skills/impeccable/reference/routing.md": {
+    "mtime": 1797666804.4585905,
+    "seen": 1797667159.119529,
+    "ast_hash": "bc321a67ee4f57a581ec2d645f142bfd",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124601,
-    "ast_hash": "4268e180180dabc5e69a4c632f26f56d",
+  ".agent/skills/impeccable/reference/shape.md": {
+    "mtime": 1797666804.4586496,
+    "seen": 1797667159.119529,
+    "ast_hash": "76d860c1bf95024fa48839a484b408eb",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/firered-leafgreen_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112461,
-    "ast_hash": "49cdcf57f122d40ec46edc63e7929c9f",
+  ".agent/skills/impeccable/reference/typeset.md": {
+    "mtime": 1797666804.4587154,
+    "seen": 1797667159.11953,
+    "ast_hash": "1f68f9512c116459cec727d29f9edea7",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112461,
-    "ast_hash": "e72ea0c20912a84c7047f484afd21428",
+  ".agent/skills/impeccable/reference/visualize.md": {
+    "mtime": 1797666804.4587786,
+    "seen": 1797667159.11953,
+    "ast_hash": "c3af918885548fe96a7f06111d33317c",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/icons_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112462,
-    "ast_hash": "eae4ad61d8d392d37fc5f3a4d28613f6",
+  ".agent/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1797666804.4592938,
+    "seen": 1797667159.119531,
+    "ast_hash": "2f29b521475d2f18d49fc6b0aa9e936d",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/ruby-sapphire_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112462,
-    "ast_hash": "4c2b2f8d359358e975cede83d829e59a",
+  ".agents/skills/web-design-guidelines/SKILL.md": {
+    "mtime": 1797666516.4570475,
+    "seen": 1797667159.1195788,
+    "ast_hash": "97e77c9a93d72ce3d00d7a00bf2e6ac8",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112462,
-    "ast_hash": "7b2e9d3f279cb8051f4e01408eae3559",
+  ".agents/skills/web-design-guidelines/references/command.md": {
+    "mtime": 1797666516.457037,
+    "seen": 1797667159.1195788,
+    "ast_hash": "6803535fcbd005f920ab40b8389faa36",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/ruby-sapphire_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112463,
-    "ast_hash": "4d270a5db6b2dca8743a2b5767c4d9ae",
+  "src/app/api/gossip/route.ts": {
+    "mtime": 1797704201.6419191,
+    "seen": 1797704419.407357,
+    "ast_hash": "003b00791c0eeaf2ec34689ba560c789",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dragonite/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112463,
-    "ast_hash": "a5769038e90c54f4bf04a6f17966ef58",
+  "src/app/api/turn/route.ts": {
+    "mtime": 1797704201.594867,
+    "seen": 1797704419.407357,
+    "ast_hash": "10b21e6d625f0bd7aa9f48683f492888",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/emerald_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112464,
-    "ast_hash": "84c204475bf8d2138cad0b46ac53f3e6",
+  "src/data/npcActions.ts": {
+    "mtime": 1797674684.8954117,
+    "seen": 1797676022.319561,
+    "ast_hash": "5ab94fe6a234bdaf1bf0238cff777656",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/emerald_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112464,
-    "ast_hash": "0f20ec30a0bf7588a64c8c9c0bb582e4",
+  "src/data/npcKnowledge.ts": {
+    "mtime": 1797674531.1087918,
+    "seen": 1797676022.319561,
+    "ast_hash": "38d91811247099b98a3f0d634a11c5e3",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/emerald_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112465,
-    "ast_hash": "4b00c411de38ef53bb55e47cf434b319",
+  "src/lib/geminiClient.ts": {
+    "mtime": 1797704319.8125455,
+    "seen": 1797704419.407377,
+    "ast_hash": "8049c91974de947d171927b98476dfe6",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/emerald_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112465,
-    "ast_hash": "806cc3ab292d2dc9b84c31e995dcbf27",
+  "src/lib/npcContextBuilder.ts": {
+    "mtime": 1797690279.333369,
+    "seen": 1797692030.787103,
+    "ast_hash": "6c500d37d03a173f26243d7bcd79c065",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/firered-leafgreen_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112465,
-    "ast_hash": "de4a42963dc7c9a44dda9c1842e3e872",
+  "src/lib/transactionExecutor.ts": {
+    "mtime": 1797674684.9731834,
+    "seen": 1797676022.3195698,
+    "ast_hash": "c1685717eb45355c9dea0f685eedef2c",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124659,
-    "ast_hash": "45d9c5943e67f4521e4b18a9b2d24802",
+  "src/lib/battle/playerStyleAnalyzer.ts": {
+    "mtime": 1797689962.2309992,
+    "seen": 1797692030.7870998,
+    "ast_hash": "d3380968f6962172a384276ca80dff11",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/firered-leafgreen_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124659,
-    "ast_hash": "c25ab7593b848a0ed80dca6329ad4352",
+  "src/lib/battle/softmaxNpcController.ts": {
+    "mtime": 1797690129.0440872,
+    "seen": 1797692030.7870998,
+    "ast_hash": "932517784503bc8fcc0cc72718860933",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112467,
-    "ast_hash": "c66a35251dea4fd9b6e7fc19ef813b3b",
+  ".agents/skills/gemini-omni-flash-api/scripts/upload_file.py": {
+    "mtime": 1797693452.7058928,
+    "seen": 1797702401.889375,
+    "ast_hash": "c43de270923212da200015b7ba53ab5b",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/icons_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112467,
-    "ast_hash": "25b71b779782c15b3584315284d0f151",
+  ".agents/skills/gemini-omni-flash-api/scripts/video/generate_video.py": {
+    "mtime": 1797693452.7060666,
+    "seen": 1797702401.889376,
+    "ast_hash": "11bbbc976cc85c0f870e5c5d23be2aab",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/ruby-sapphire_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112468,
-    "ast_hash": "84c204475bf8d2138cad0b46ac53f3e6",
+  ".agents/skills/gemini-omni-flash-api/scripts/video/inspect_video.py": {
+    "mtime": 1797693452.7060518,
+    "seen": 1797702401.889376,
+    "ast_hash": "af343f5dcaef301318689831df78f379",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112468,
-    "ast_hash": "0f20ec30a0bf7588a64c8c9c0bb582e4",
+  ".agents/skills/gemini-omni-flash-api/scripts/video/prep_video.py": {
+    "mtime": 1797693452.7061155,
+    "seen": 1797702401.889377,
+    "ast_hash": "a311603777461fd07ccdd952e27dadbf",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/ruby-sapphire_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112468,
-    "ast_hash": "4b00c411de38ef53bb55e47cf434b319",
+  ".agents/skills/gemini-api-cli/SKILL.md": {
+    "mtime": 1797693452.6864414,
+    "seen": 1797702401.8894348,
+    "ast_hash": "6a9ddea587f3c9ded4606fea8b830135",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/dragon/dratini/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112469,
-    "ast_hash": "806cc3ab292d2dc9b84c31e995dcbf27",
+  ".agents/skills/gemini-api-dev/SKILL.md": {
+    "mtime": 1797693452.6993454,
+    "seen": 1797702401.889436,
+    "ast_hash": "d3d6489df41c806358bf868d070c2dd9",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/electric/electabuzz/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112469,
-    "ast_hash": "0e2dc10547a09a2e55ad2e6092162e66",
+  ".agents/skills/gemini-api-dev/references/migration.md": {
+    "mtime": 1797693452.6995676,
+    "seen": 1797702401.889436,
+    "ast_hash": "3e65dd1806c296d43473b3b053da1c7c",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/electric/electabuzz/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11247,
-    "ast_hash": "71d967db670f5253d524ad91d8012b3c",
+  ".agents/skills/gemini-embeddings-rag/SKILL.md": {
+    "mtime": 1797693452.698619,
+    "seen": 1797702401.889437,
+    "ast_hash": "4c25f9e282d340bfccabc58cc1bf8dbf",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/electric/electabuzz/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11247,
-    "ast_hash": "bff976ed00bbd54ec9ff585e1d7a43b3",
+  ".agents/skills/gemini-embeddings-rag/references/file_search.md": {
+    "mtime": 1797693452.6988823,
+    "seen": 1797702401.889437,
+    "ast_hash": "3a9ce6421346e421017c28efd80793e1",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/electric/electabuzz/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11247,
-    "ast_hash": "28b7cdd042ce7a6ee3c10c2693497d94",
+  ".agents/skills/gemini-live-api-dev/SKILL.md": {
+    "mtime": 1797693452.6990058,
+    "seen": 1797702401.889438,
+    "ast_hash": "69c9fe61a09151eb0002bcd954a6fb12",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/electric/electabuzz/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112471,
-    "ast_hash": "8988d9e24e5b2cae1035ac0a892219ea",
+  ".agents/skills/gemini-live-api-dev/references/migration.md": {
+    "mtime": 1797693452.6993964,
+    "seen": 1797702401.889438,
+    "ast_hash": "276dd2786f3e700c138c574ea3fd8b95",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/electric/electabuzz/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112471,
-    "ast_hash": "71d967db670f5253d524ad91d8012b3c",
+  ".agents/skills/gemini-omni-flash-api/SKILL.md": {
+    "mtime": 1797693452.7058096,
+    "seen": 1797702401.889438,
+    "ast_hash": "622234643c06b5db639c717d64553301",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/electric/electabuzz/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112472,
-    "ast_hash": "970a28e3b1023c3869059b17157c12fd",
+  ".agents/skills/genie-4-live-world/SKILL.md": {
+    "mtime": 1797693452.6858945,
+    "seen": 1797702401.8894389,
+    "ast_hash": "554b74c1e1918c8cb8ec81750b138831",
     "semantic_hash": ""
   },
-  "pokemon_sprites2/electric/electabuzz/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112472,
-    "ast_hash": "7dca979fe0a7eb58d06613b275a96ea4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/electabuzz/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112473,
-    "ast_hash": "2658ce16c000a7bf01b12454fe316185",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/electabuzz/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112473,
-    "ast_hash": "0e2dc10547a09a2e55ad2e6092162e66",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/electabuzz/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1124742,
-    "ast_hash": "71d967db670f5253d524ad91d8012b3c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/electabuzz/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1124742,
-    "ast_hash": "bff976ed00bbd54ec9ff585e1d7a43b3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/electabuzz/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1124742,
-    "ast_hash": "28b7cdd042ce7a6ee3c10c2693497d94",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112475,
-    "ast_hash": "6a61fc2554535e90f05b8bd965a427ff",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112475,
-    "ast_hash": "4767f561306f584710a3ffec95c663a0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1124759,
-    "ast_hash": "e259708642706a2e658d4dba310d2f2f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1124759,
-    "ast_hash": "82d177e76576181fc8c709fc73a425a8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1124768,
-    "ast_hash": "bc7d62c86dab96abc1ba6b51e9f5336d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1124768,
-    "ast_hash": "acbd6d01201fd628b8472984e755be52",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1124768,
-    "ast_hash": "60429a758468962caac3ab9732f64b79",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112478,
-    "ast_hash": "a1a73a8319a3f14d91e64732aa09d77e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112478,
-    "ast_hash": "26898d5ad3ce780659e47845339f3ed1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112479,
-    "ast_hash": "6a61fc2554535e90f05b8bd965a427ff",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112479,
-    "ast_hash": "4767f561306f584710a3ffec95c663a0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11248,
-    "ast_hash": "e259708642706a2e658d4dba310d2f2f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/raichu/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11248,
-    "ast_hash": "82d177e76576181fc8c709fc73a425a8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112481,
-    "ast_hash": "a8492b7869696ef9dff0bc9785c3f789",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112481,
-    "ast_hash": "cf6b31d779ab0a480c54a01e137b3085",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112481,
-    "ast_hash": "d104a74d06509d2fd3696c56dd52b3f9",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112482,
-    "ast_hash": "f6bdf19fc624339ab1fa971955cbeac1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112482,
-    "ast_hash": "b71f393ad115526ec09fb60623b9b9de",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112483,
-    "ast_hash": "cf6b31d779ab0a480c54a01e137b3085",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112483,
-    "ast_hash": "506e5b2767178ee4c8bb8be7cba91a14",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112484,
-    "ast_hash": "a6c4a21d2caf1bdc15d186cf0d4ee829",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112484,
-    "ast_hash": "49d03d2a043a4982869c7064b63d853d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112486,
-    "ast_hash": "a8492b7869696ef9dff0bc9785c3f789",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112486,
-    "ast_hash": "cf6b31d779ab0a480c54a01e137b3085",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112486,
-    "ast_hash": "d104a74d06509d2fd3696c56dd52b3f9",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/electric/zapdos/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1124868,
-    "ast_hash": "f6bdf19fc624339ab1fa971955cbeac1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/emerald_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124868,
-    "ast_hash": "5ceb48147b640ef3a001bc0fa10939b3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/emerald_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112488,
-    "ast_hash": "4d472e5f42d2be9565955b07b8fed583",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/emerald_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112488,
-    "ast_hash": "f07c413aa09f05924ec8392cf1650619",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/emerald_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112488,
-    "ast_hash": "3017e8e5ec77eed14dfd33d9cef8d2c7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/firered-leafgreen_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112489,
-    "ast_hash": "1345849b5acf5906c0598e9e616d871d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112489,
-    "ast_hash": "e78705ce1bfa32a0b708bb999a3cf022",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/firered-leafgreen_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.11249,
-    "ast_hash": "b0231339b8d473d4239224b40ee399df",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.11249,
-    "ast_hash": "490c7cf80e06afebfa06910d817922f9",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/icons_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112491,
-    "ast_hash": "a0fb5b21c6eee7df0d5d8ee51ba3957a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/ruby-sapphire_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112491,
-    "ast_hash": "5ceb48147b640ef3a001bc0fa10939b3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112492,
-    "ast_hash": "4d472e5f42d2be9565955b07b8fed583",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/ruby-sapphire_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112492,
-    "ast_hash": "f07c413aa09f05924ec8392cf1650619",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/jigglypuff/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112492,
-    "ast_hash": "3017e8e5ec77eed14dfd33d9cef8d2c7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/emerald_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112493,
-    "ast_hash": "11e0cc2d4edf4029ac711efa8401fb99",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/emerald_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112493,
-    "ast_hash": "deb54599915b404572574f5d1931a3e6",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/emerald_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112494,
-    "ast_hash": "ad695161c28cd85e728a9f28ad70e562",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/emerald_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112494,
-    "ast_hash": "3997f5d28031f7f20385c03888bb83b5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/firered-leafgreen_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124952,
-    "ast_hash": "83d55a08a8ae400e317c80e72bff8cb7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124952,
-    "ast_hash": "1bcba11a625004c54f89cbdc7a5460fc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/firered-leafgreen_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124961,
-    "ast_hash": "e704e2cdee55262bb769f1326e6d247d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124961,
-    "ast_hash": "7a9f9a37be74a02cc5f4d343d2f84508",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/icons_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124961,
-    "ast_hash": "081f49ac12d978e106f537280696ab64",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/ruby-sapphire_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124969,
-    "ast_hash": "11e0cc2d4edf4029ac711efa8401fb99",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124969,
-    "ast_hash": "deb54599915b404572574f5d1931a3e6",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/ruby-sapphire_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124978,
-    "ast_hash": "dca1a08856dd37536a88c1296fbe7ccb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/mr-mime/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1124978,
-    "ast_hash": "6de283f2d70f91a03d94abd50598d692",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/emerald_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112499,
-    "ast_hash": "8565dfb826a3f82263c55a68e89cc9dc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/emerald_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112499,
-    "ast_hash": "c80c2d73adeeb33c5317b8fbaeee816d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/emerald_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112499,
-    "ast_hash": "48896821af630e0ffdf549743bb89eff",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/emerald_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1125,
-    "ast_hash": "9667227039cbb51d5374b22bcee08353",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/firered-leafgreen_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.1125,
-    "ast_hash": "44231171cfe9f881e136839da3a32931",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112501,
-    "ast_hash": "97f15866251721cbd582bb8bb3d0ce66",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/firered-leafgreen_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112501,
-    "ast_hash": "69370e4bc65eadb1c401c7e0dea941ca",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112502,
-    "ast_hash": "cf61a328da5b5a6b919a69fda9cf44b2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/icons_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112502,
-    "ast_hash": "654b833979d884e8a4005d3a8c494876",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/ruby-sapphire_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112503,
-    "ast_hash": "8565dfb826a3f82263c55a68e89cc9dc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112503,
-    "ast_hash": "c80c2d73adeeb33c5317b8fbaeee816d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/ruby-sapphire_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112503,
-    "ast_hash": "48896821af630e0ffdf549743bb89eff",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fairy/wigglytuff/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112504,
-    "ast_hash": "9667227039cbb51d5374b22bcee08353",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112504,
-    "ast_hash": "77759256a1705ba2ee057786a5665b61",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125052,
-    "ast_hash": "478f9ed82f6e01803324b3236250d82b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125052,
-    "ast_hash": "fee051f6abdbe8166e674aa1acfc0d23",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125062,
-    "ast_hash": "ad38d5f5c1d581bd3afed4eded4da9f4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125062,
-    "ast_hash": "77759256a1705ba2ee057786a5665b61",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125062,
-    "ast_hash": "478f9ed82f6e01803324b3236250d82b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125069,
-    "ast_hash": "fee051f6abdbe8166e674aa1acfc0d23",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125069,
-    "ast_hash": "ad38d5f5c1d581bd3afed4eded4da9f4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125078,
-    "ast_hash": "f8fa19be48656eafed943bae097463e1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125078,
-    "ast_hash": "77759256a1705ba2ee057786a5665b61",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112509,
-    "ast_hash": "478f9ed82f6e01803324b3236250d82b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112509,
-    "ast_hash": "fee051f6abdbe8166e674aa1acfc0d23",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonchan/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112509,
-    "ast_hash": "ad38d5f5c1d581bd3afed4eded4da9f4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11251,
-    "ast_hash": "1c52449430f805a1bf85017bfeb4a7f2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11251,
-    "ast_hash": "2a1ccc007ca59073f62cbe5a21a17bba",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112511,
-    "ast_hash": "86b6e2345c5f35a14ed6324f2fb2608b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112511,
-    "ast_hash": "30fe3d99aede08ea8f4d3c0dacc211da",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112512,
-    "ast_hash": "22c4ada9968358f4ceb81f8224db9dc7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112512,
-    "ast_hash": "2a1ccc007ca59073f62cbe5a21a17bba",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112513,
-    "ast_hash": "31f5221aea818a48a716ed2378c2fba4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112513,
-    "ast_hash": "85de97c76cb6676e01ebcbac97811163",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112513,
-    "ast_hash": "eff96e3291378539f813b66188f66cde",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112514,
-    "ast_hash": "1c52449430f805a1bf85017bfeb4a7f2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112514,
-    "ast_hash": "2a1ccc007ca59073f62cbe5a21a17bba",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112515,
-    "ast_hash": "86b6e2345c5f35a14ed6324f2fb2608b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/hitmonlee/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112515,
-    "ast_hash": "30fe3d99aede08ea8f4d3c0dacc211da",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125162,
-    "ast_hash": "81e1e67040dc97d19d0a20811126c82a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125162,
-    "ast_hash": "5d6277c5c30ea4382578bcaa9a17f834",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112517,
-    "ast_hash": "11bec98782d6ce16023fde226b225498",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112517,
-    "ast_hash": "957b90b46709b15b4354beea5394bee0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112517,
-    "ast_hash": "addcd02446d4187689b027efea093265",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125178,
-    "ast_hash": "5d6277c5c30ea4382578bcaa9a17f834",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125178,
-    "ast_hash": "6a02df43dafff10fe2d468041e392489",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112519,
-    "ast_hash": "981a099ae8087cb97b0941ac459c6e0a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112519,
-    "ast_hash": "d8ff1ef5cda6f195eae350f1a957a04e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11252,
-    "ast_hash": "81e1e67040dc97d19d0a20811126c82a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11252,
-    "ast_hash": "5d6277c5c30ea4382578bcaa9a17f834",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11252,
-    "ast_hash": "99ca8a0b3efb186ec66b7ad7c4e2a86f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fighting/machoke/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112521,
-    "ast_hash": "d5d532b749a9e5e6557cdec0454580f8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112521,
-    "ast_hash": "57a506e4493ce7ac7fb0793d5c160167",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112523,
-    "ast_hash": "fdeb35343a57396223ea0c0722175c30",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112523,
-    "ast_hash": "f99547662044949d12ff28f93b3ebcf9",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112524,
-    "ast_hash": "54ae6cbde53cc2779892b12e75734ec9",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112524,
-    "ast_hash": "20002bcaf175721074ef19f0ea2c7f9d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112525,
-    "ast_hash": "63eea771e9b35dbac71dced43fac8992",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112525,
-    "ast_hash": "a19f2909338aba2829c51f0fd34421ab",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112525,
-    "ast_hash": "9c0ae9294fd409820945f68eaaa8a9bf",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125262,
-    "ast_hash": "2b0a2f4d848e285fe44dde11ecf53078",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125262,
-    "ast_hash": "57a506e4493ce7ac7fb0793d5c160167",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125271,
-    "ast_hash": "fdeb35343a57396223ea0c0722175c30",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125271,
-    "ast_hash": "f99547662044949d12ff28f93b3ebcf9",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/charizard/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125278,
-    "ast_hash": "54ae6cbde53cc2779892b12e75734ec9",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125278,
-    "ast_hash": "ab47a97f85e86260aa6751c9f0256c98",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125288,
-    "ast_hash": "d379e41e29aa81dcf62e13aad719f8de",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125288,
-    "ast_hash": "599203b2972e082ddddd620468881171",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125288,
-    "ast_hash": "0085b41670f507a3656b93af95fe7ec5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11253,
-    "ast_hash": "422d6338549f041b6c4ba75841100678",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11253,
-    "ast_hash": "d379e41e29aa81dcf62e13aad719f8de",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112531,
-    "ast_hash": "7cdb734c65ff827d96cc9e93db0b9082",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112531,
-    "ast_hash": "81083ba0868dc7609f27399cca09c6bc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112531,
-    "ast_hash": "06affefb5626f418ed000a7cefbe4af5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112532,
-    "ast_hash": "ab47a97f85e86260aa6751c9f0256c98",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112532,
-    "ast_hash": "d379e41e29aa81dcf62e13aad719f8de",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112533,
-    "ast_hash": "599203b2972e082ddddd620468881171",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/flareon/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112533,
-    "ast_hash": "0085b41670f507a3656b93af95fe7ec5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112534,
-    "ast_hash": "98035b99191fb38bbcff78e3ad48f5a5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112534,
-    "ast_hash": "ec614c50629226bfdd702d54388211f0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112534,
-    "ast_hash": "d10030b5f99776e1ef7c13ed4974e3bb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112535,
-    "ast_hash": "e673fe6583e119978315284f7464c2dc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112535,
-    "ast_hash": "824aa9fbef1322d9ff649fa520e781d5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112536,
-    "ast_hash": "0ea3017427a4c45a8fb630de3f8d6121",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112536,
-    "ast_hash": "55602922e16890d8db31efc0c97ebe04",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125371,
-    "ast_hash": "82aa95ec48a5b014f0e304d43ae403ed",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125371,
-    "ast_hash": "aeaba8ac6845752bc03f206f0a0dd76d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125371,
-    "ast_hash": "98035b99191fb38bbcff78e3ad48f5a5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112538,
-    "ast_hash": "ec614c50629226bfdd702d54388211f0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112538,
-    "ast_hash": "d10030b5f99776e1ef7c13ed4974e3bb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/fire/ninetales/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125388,
-    "ast_hash": "e673fe6583e119978315284f7464c2dc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125388,
-    "ast_hash": "a831b931d6dfca7082d821b433a94e74",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11254,
-    "ast_hash": "95ff9ca20e9e29bcfb454e4b0aa88f26",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11254,
-    "ast_hash": "8216f4e66bc7c86857b5a15488a29086",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11254,
-    "ast_hash": "1438265db3f3c8f5aa478029407e4660",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112541,
-    "ast_hash": "c7e744cee82d16ba7fcac56830bbaf15",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112541,
-    "ast_hash": "632ca71b2f025447f1f3fbcd91ce8265",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112542,
-    "ast_hash": "6fd73c4803ab6d13493a41db8192af24",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112542,
-    "ast_hash": "3257f6057dcc428aa6946ba8c72977cb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125429,
-    "ast_hash": "b76edac864fdcedf14f507d40e45f20b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125429,
-    "ast_hash": "10b6b8759d2d4a44731e25cee2bf0990",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112544,
-    "ast_hash": "135d4a92e330b18f4d88986654ddeb35",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112544,
-    "ast_hash": "7887d304e6324cf640edb365d49e7d44",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/butterfree/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112544,
-    "ast_hash": "1438265db3f3c8f5aa478029407e4660",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112545,
-    "ast_hash": "8103770d64f1093f12b937ae9e220310",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112545,
-    "ast_hash": "c7040f34579aa9854f32add8dd4e5104",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112546,
-    "ast_hash": "a64f52d5c00b29366550f07c28a92ede",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112546,
-    "ast_hash": "cba0d3ae9fe4b988cf08055d99136138",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112546,
-    "ast_hash": "e6002c705a5578f529f7c257a9ff6dfe",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125472,
-    "ast_hash": "c7040f34579aa9854f32add8dd4e5104",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125472,
-    "ast_hash": "1573b0656ef541642cd0b6924d0382e3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112548,
-    "ast_hash": "57be1c245491075994735d407b9fb030",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112548,
-    "ast_hash": "c0055b46384b7236438474582b2a8dbc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112549,
-    "ast_hash": "8103770d64f1093f12b937ae9e220310",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112549,
-    "ast_hash": "c7040f34579aa9854f32add8dd4e5104",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125498,
-    "ast_hash": "a64f52d5c00b29366550f07c28a92ede",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/spearow/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125498,
-    "ast_hash": "cba0d3ae9fe4b988cf08055d99136138",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125498,
-    "ast_hash": "2d986ff781c01c9bb010e66d1a28e21c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112551,
-    "ast_hash": "93d25cb53c526202425c3e5cc5c82488",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112551,
-    "ast_hash": "fd7e678efa17f23ac0843271cdde6893",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112552,
-    "ast_hash": "f4f104d0296417b18e5be9bc26eabb89",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112552,
-    "ast_hash": "b080cb0c76d2fcc787a46e8f21ef0fa8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112553,
-    "ast_hash": "93d25cb53c526202425c3e5cc5c82488",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112553,
-    "ast_hash": "9a12b42444140aa902cf6fcd279ea6ec",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112554,
-    "ast_hash": "eff207ff84c55fadd874d4f00ef99021",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112554,
-    "ast_hash": "0fa8d1edc4661ce485b914b9733ecf35",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112554,
-    "ast_hash": "2d986ff781c01c9bb010e66d1a28e21c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112555,
-    "ast_hash": "93d25cb53c526202425c3e5cc5c82488",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112555,
-    "ast_hash": "fd7e678efa17f23ac0843271cdde6893",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/flying/zubat/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112556,
-    "ast_hash": "f4f104d0296417b18e5be9bc26eabb89",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112556,
-    "ast_hash": "42d340e7399395aa125dee1b3226a4c8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125572,
-    "ast_hash": "4226ee4f06a3b95518ab598c614c7060",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125572,
-    "ast_hash": "93e659db5a4035c581304ea9e009d5d8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125572,
-    "ast_hash": "8ffa5a8e4b94111e6b7a13c6c7cbbbfa",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125581,
-    "ast_hash": "42d340e7399395aa125dee1b3226a4c8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125581,
-    "ast_hash": "4226ee4f06a3b95518ab598c614c7060",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112559,
-    "ast_hash": "93e659db5a4035c581304ea9e009d5d8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112559,
-    "ast_hash": "8ffa5a8e4b94111e6b7a13c6c7cbbbfa",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11256,
-    "ast_hash": "e53416ebe820168a8288edc59e425157",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11256,
-    "ast_hash": "42d340e7399395aa125dee1b3226a4c8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11256,
-    "ast_hash": "4226ee4f06a3b95518ab598c614c7060",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112561,
-    "ast_hash": "93e659db5a4035c581304ea9e009d5d8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gastly/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112561,
-    "ast_hash": "8ffa5a8e4b94111e6b7a13c6c7cbbbfa",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112562,
-    "ast_hash": "c9cb4770e678342676f663fb40301608",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112562,
-    "ast_hash": "13a3c137021874ccf5086f17a85c1afc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112563,
-    "ast_hash": "21c43308de98bba8dcaa1f46c26132ce",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112563,
-    "ast_hash": "74d54ab4b8f3624642cbe80e88d03245",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112563,
-    "ast_hash": "bf918321a79513c73305a292984f77af",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112564,
-    "ast_hash": "26c727b3eeb01688a4e9517fa2e96637",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112564,
-    "ast_hash": "00699612c1dcb7035c181c511e077f60",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112565,
-    "ast_hash": "02e99c72b6526997506901900194bbf7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112565,
-    "ast_hash": "3e6d1f962431b9995b678ffd7d24c9f4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112566,
-    "ast_hash": "c9cb4770e678342676f663fb40301608",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112566,
-    "ast_hash": "13a3c137021874ccf5086f17a85c1afc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112566,
-    "ast_hash": "21c43308de98bba8dcaa1f46c26132ce",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/gengar/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112567,
-    "ast_hash": "74d54ab4b8f3624642cbe80e88d03245",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112567,
-    "ast_hash": "19d7f20b8fddf70582cbce48f135e2c8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125681,
-    "ast_hash": "ba245e3074d06678b40469a306aeb1ac",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125681,
-    "ast_hash": "88fb8be91122e71e528b3f450bad91e0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112569,
-    "ast_hash": "45f2fd6dce8aa88a1f4e5ad18ed53ab3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112569,
-    "ast_hash": "74f1fe34ef7f3fcbb499f708d4c19606",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112569,
-    "ast_hash": "73bf2b079ed9adb9888df05613ecf4de",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11257,
-    "ast_hash": "3ac07e76e830f84e9f392849707eb7cb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11257,
-    "ast_hash": "a56d9fc4ec6c31b6729e9e0737db563f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125708,
-    "ast_hash": "46bc671a52011b63bb62ed720539619c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1125708,
-    "ast_hash": "19d7f20b8fddf70582cbce48f135e2c8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112572,
-    "ast_hash": "ba245e3074d06678b40469a306aeb1ac",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112572,
-    "ast_hash": "88fb8be91122e71e528b3f450bad91e0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ghost/haunter/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112572,
-    "ast_hash": "45f2fd6dce8aa88a1f4e5ad18ed53ab3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112573,
-    "ast_hash": "80748fd38bc66a6b9bc18143ce04a526",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112573,
-    "ast_hash": "01273e4ad8a2581aaa7b1175a421e85a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1125739,
-    "ast_hash": "d8fc95a101ed6f4cca551aee6c6c67a7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1125739,
-    "ast_hash": "b2b4662da5838b4491d7ada943e53eb8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112575,
-    "ast_hash": "9de203ee3885d24d74177924be1cd0b7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112575,
-    "ast_hash": "15559226dd7e9c46c3e28f851503f051",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112575,
-    "ast_hash": "10b8fbc2aef4d71d05b0cba08edd4414",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112576,
-    "ast_hash": "65b6733aa444e88c052f0c26f8bb0d51",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112576,
-    "ast_hash": "3b1504af48a9909759de91e726e81902",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112577,
-    "ast_hash": "80748fd38bc66a6b9bc18143ce04a526",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112577,
-    "ast_hash": "01273e4ad8a2581aaa7b1175a421e85a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1125782,
-    "ast_hash": "d8fc95a101ed6f4cca551aee6c6c67a7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/bulbasaur/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1125782,
-    "ast_hash": "b2b4662da5838b4491d7ada943e53eb8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1125782,
-    "ast_hash": "a5805ecd6bef12a6f7f997e2624d67e5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112579,
-    "ast_hash": "9ff561217cb8a7e48cf691f270cbde02",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112579,
-    "ast_hash": "d1d03e6355c81ccd4178337c38356023",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11258,
-    "ast_hash": "d54dab5be66a384067240a5c7cc3b940",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11258,
-    "ast_hash": "3aac4d6f36d344e056c05008c3b23e50",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112581,
-    "ast_hash": "a0b87e5c1b21ffec88fb7647563e1f8d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112581,
-    "ast_hash": "fd106eb57d9a4df3ae580a1bf57d4d7e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112582,
-    "ast_hash": "53e8f0667c96544aef2b1723d9325643",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112582,
-    "ast_hash": "3cf725951e51513625a1e10ea1572903",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112582,
-    "ast_hash": "a5805ecd6bef12a6f7f997e2624d67e5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112583,
-    "ast_hash": "9ff561217cb8a7e48cf691f270cbde02",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112583,
-    "ast_hash": "d1d03e6355c81ccd4178337c38356023",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/exeggutor/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1125839,
-    "ast_hash": "d54dab5be66a384067240a5c7cc3b940",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1125839,
-    "ast_hash": "6591556b84ca89fa1de058ea52076aab",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1125839,
-    "ast_hash": "cf0ebfe680c2676ad55f532bea5e7ed3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112585,
-    "ast_hash": "0507b3e711f445489b44cf43baf19b4f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112585,
-    "ast_hash": "9d5faf4bfb666eb0aabe5bfb0152ddd3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112586,
-    "ast_hash": "ac5e5f575933cdd8b53f5a48f16a4653",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112586,
-    "ast_hash": "961a9a6e0bd71801bbda60184b56947a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112587,
-    "ast_hash": "c580cefcfc591b54351a0cb2649e5c7a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112587,
-    "ast_hash": "dd61fb170060aaf6970f2b3825971248",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112588,
-    "ast_hash": "9c8d0a8d20c6b9401f244bcafa83280e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112588,
-    "ast_hash": "6591556b84ca89fa1de058ea52076aab",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112588,
-    "ast_hash": "cf0ebfe680c2676ad55f532bea5e7ed3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1125891,
-    "ast_hash": "0507b3e711f445489b44cf43baf19b4f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/grass/venusaur/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1125891,
-    "ast_hash": "9d5faf4bfb666eb0aabe5bfb0152ddd3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11259,
-    "ast_hash": "0326cd015c70727ddbfbf91cbe693cde",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11259,
-    "ast_hash": "cf48747964bc7284d3d13ad0bb7e3272",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112591,
-    "ast_hash": "291bfae2b2eb59e11a07da47b48699dd",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112591,
-    "ast_hash": "dbd38f3c5b47271361b336cde1531620",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112591,
-    "ast_hash": "de4ee239c4d1eb649992038823f2c1b9",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112592,
-    "ast_hash": "cf48747964bc7284d3d13ad0bb7e3272",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112592,
-    "ast_hash": "880e77b61ac5608e81ca45f10ca607a4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112593,
-    "ast_hash": "796ece5429e91d0208c574563ae37796",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112593,
-    "ast_hash": "ec5496ff58fdf9ebdaac03a93700f09b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112594,
-    "ast_hash": "0326cd015c70727ddbfbf91cbe693cde",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112594,
-    "ast_hash": "cf48747964bc7284d3d13ad0bb7e3272",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125948,
-    "ast_hash": "291bfae2b2eb59e11a07da47b48699dd",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/dugtrio/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125948,
-    "ast_hash": "dbd38f3c5b47271361b336cde1531620",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125948,
-    "ast_hash": "90bcd2313b4793ab9ca92077565abf43",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112596,
-    "ast_hash": "b95822fb99c14e40f3df1b87dfedfa36",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112596,
-    "ast_hash": "40bb7a749b638a8b22d5bb8f3553b255",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112597,
-    "ast_hash": "7cbb4ea4c78af5bc943bb11ce1b7e2f8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112597,
-    "ast_hash": "90bcd2313b4793ab9ca92077565abf43",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112598,
-    "ast_hash": "b95822fb99c14e40f3df1b87dfedfa36",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112598,
-    "ast_hash": "2de2fea2b5dc25ff35b9c8dec68437ce",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125991,
-    "ast_hash": "c68f8eaf3139d5e0df166ebc32352cc8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125991,
-    "ast_hash": "b9ffe7f0f37708a129d88a5de9e934d8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1125991,
-    "ast_hash": "90bcd2313b4793ab9ca92077565abf43",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126,
-    "ast_hash": "b95822fb99c14e40f3df1b87dfedfa36",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126,
-    "ast_hash": "40bb7a749b638a8b22d5bb8f3553b255",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/rhyhorn/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112601,
-    "ast_hash": "7cbb4ea4c78af5bc943bb11ce1b7e2f8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112601,
-    "ast_hash": "6d9c452a33d6702988991d1f6641c65f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112601,
-    "ast_hash": "6f131bf2f832d5c2368584a8d847f44b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112602,
-    "ast_hash": "5b9a8e2521ee113c168d4accd1d7aca6",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112602,
-    "ast_hash": "ae3b9508245e5d1da3da01c9daa98f5c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112603,
-    "ast_hash": "2c59e6852aa20a97c190ec5a67cfb902",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112603,
-    "ast_hash": "c8f0f8514ecc7c4c03425ebb0a203397",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112604,
-    "ast_hash": "9f63bfac8b4d7cc0d2f9fe7855d788f8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112604,
-    "ast_hash": "f53bfe82d29dbd42a0d6ed9e0a51f76b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112604,
-    "ast_hash": "fc549e8117b2ced948142e56f3841b57",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126049,
-    "ast_hash": "6d9c452a33d6702988991d1f6641c65f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126049,
-    "ast_hash": "6f131bf2f832d5c2368584a8d847f44b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112606,
-    "ast_hash": "5b9a8e2521ee113c168d4accd1d7aca6",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ground/sandslash/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112606,
-    "ast_hash": "ae3b9508245e5d1da3da01c9daa98f5c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/emerald_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112607,
-    "ast_hash": "72cf2a5cc44d5d1b6ef20b73fd8dbec3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/emerald_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112607,
-    "ast_hash": "c34a893e4f2ee3fdced1184f05827b45",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/emerald_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112608,
-    "ast_hash": "634990086b16c8ea3b2fdfc4d3ccbadb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/emerald_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112608,
-    "ast_hash": "868c2909549bfc3fad2dc41fc606b788",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/firered-leafgreen_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112608,
-    "ast_hash": "54e83d7b2d102dfae16449df0bc1a33a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112609,
-    "ast_hash": "c34a893e4f2ee3fdced1184f05827b45",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/firered-leafgreen_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112609,
-    "ast_hash": "49db42a4e21b905a409b8d5fc8f929bf",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.11261,
-    "ast_hash": "52d30589ce4846e8a4f4b6ef2a41fca0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/icons_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.11261,
-    "ast_hash": "efd15655aaa52bded5e41d9ca9d3d0bd",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/ruby-sapphire_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112611,
-    "ast_hash": "72cf2a5cc44d5d1b6ef20b73fd8dbec3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112611,
-    "ast_hash": "c34a893e4f2ee3fdced1184f05827b45",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/ruby-sapphire_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112611,
-    "ast_hash": "634990086b16c8ea3b2fdfc4d3ccbadb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/cloyster/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112612,
-    "ast_hash": "868c2909549bfc3fad2dc41fc606b788",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112612,
-    "ast_hash": "1a4c5eb83fce3a63c39c1129c9e49647",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126132,
-    "ast_hash": "56f1b3e29d59551796585b26ed90fd11",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126132,
-    "ast_hash": "da03db6dd27423ce3c4f809e1b8552a1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112614,
-    "ast_hash": "4b84a13e8e2a4a8c0f5eb671e25f3c2d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112614,
-    "ast_hash": "0df7f8e19689501fe9bf846197eccdeb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126149,
-    "ast_hash": "8e7f56c71dc4a3d3c3f6fe6d7d56be64",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126149,
-    "ast_hash": "8a67646c6b6b01bdd6533bc230171702",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126149,
-    "ast_hash": "b308a1157f84c6107ae75bb21fd4bf1e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126158,
-    "ast_hash": "3da15c9be158919d5c3e50195b077ba2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126158,
-    "ast_hash": "1a4c5eb83fce3a63c39c1129c9e49647",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112617,
-    "ast_hash": "56f1b3e29d59551796585b26ed90fd11",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112617,
-    "ast_hash": "da03db6dd27423ce3c4f809e1b8552a1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/dewgong/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112618,
-    "ast_hash": "4b84a13e8e2a4a8c0f5eb671e25f3c2d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112618,
-    "ast_hash": "e0766bc3f6da81c5547b41f9c2b5eb73",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112618,
-    "ast_hash": "37ac56a8cc1d8e2c375e83ddde5f9b5e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112619,
-    "ast_hash": "f7a0796b956a9a4ce2a3b05bbb1dd1eb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112619,
-    "ast_hash": "38aff05c32c75ce131560acecb99003a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/firered-leafgreen_back_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.11262,
-    "ast_hash": "5407fa40f830b5f62688c8e4c4b48371",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11262,
-    "ast_hash": "37ac56a8cc1d8e2c375e83ddde5f9b5e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/firered-leafgreen_front_default.png": {
-    "mtime": 1797615392.0,
-    "seen": 1797665984.112621,
-    "ast_hash": "934b5e093f47d3a3eaa17cfc5520642b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112621,
-    "ast_hash": "d1775199f48ff086fc095e831c2491ac",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112621,
-    "ast_hash": "4d2684a413fde7b593bb1cbb64fc31ac",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112622,
-    "ast_hash": "e0766bc3f6da81c5547b41f9c2b5eb73",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112622,
-    "ast_hash": "37ac56a8cc1d8e2c375e83ddde5f9b5e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126232,
-    "ast_hash": "f7a0796b956a9a4ce2a3b05bbb1dd1eb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/ice/lapras/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126232,
-    "ast_hash": "38aff05c32c75ce131560acecb99003a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/emerald_back_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126242,
-    "ast_hash": "d7098e4ef9a41cd982ae390d174cebf2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/emerald_back_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126242,
-    "ast_hash": "c39680d50b64b6c30dda667a70666554",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/emerald_front_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126242,
-    "ast_hash": "0068a0892b0fde2de7d0c8824998607e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/emerald_front_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112625,
-    "ast_hash": "ccaa233cf47324ffff02bd9d42e7ec8a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/firered-leafgreen_back_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112625,
-    "ast_hash": "76ae297feea273fda2a4d0f07f91d408",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126258,
-    "ast_hash": "c39680d50b64b6c30dda667a70666554",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/firered-leafgreen_front_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126258,
-    "ast_hash": "e4b768f5b856f003b14baf27c03a68e2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112627,
-    "ast_hash": "dba646a6f5b465295d6c4d9283dab19c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/icons_front_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112627,
-    "ast_hash": "1c64297c97f32df6407fbdd5649ee8f3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/ruby-sapphire_back_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112627,
-    "ast_hash": "d7098e4ef9a41cd982ae390d174cebf2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112628,
-    "ast_hash": "c39680d50b64b6c30dda667a70666554",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/ruby-sapphire_front_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112628,
-    "ast_hash": "0068a0892b0fde2de7d0c8824998607e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/doduo/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112629,
-    "ast_hash": "ccaa233cf47324ffff02bd9d42e7ec8a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/emerald_back_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112629,
-    "ast_hash": "38fce53191fe6fd20efcfe7ec9d54a65",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/emerald_back_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126301,
-    "ast_hash": "a7fcabd4627bf56ce8e655110dac24c2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/emerald_front_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126301,
-    "ast_hash": "fd1123044f52d79a5137f51e592251c7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/emerald_front_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126301,
-    "ast_hash": "88652f4b1722e79460d7c68f58c553ab",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/firered-leafgreen_back_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112631,
-    "ast_hash": "6fe8aa11f1fedb39673be5bb65971e3b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112631,
-    "ast_hash": "a7fcabd4627bf56ce8e655110dac24c2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/firered-leafgreen_front_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112632,
-    "ast_hash": "2dd402973cecd6da408457476bd53145",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112632,
-    "ast_hash": "5d6c88b0c2efdbab4f8c1d8fe58d1a7c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/icons_front_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112632,
-    "ast_hash": "56f8885c2587b36c344569c3c47059df",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/ruby-sapphire_back_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112633,
-    "ast_hash": "38fce53191fe6fd20efcfe7ec9d54a65",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112633,
-    "ast_hash": "a7fcabd4627bf56ce8e655110dac24c2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/ruby-sapphire_front_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126342,
-    "ast_hash": "fd1123044f52d79a5137f51e592251c7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/pidgey/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126342,
-    "ast_hash": "88652f4b1722e79460d7c68f58c553ab",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/emerald_back_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112635,
-    "ast_hash": "72d42446474dcf1a2bd0a68b13ec824c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/emerald_back_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112635,
-    "ast_hash": "8700f06eb64378d0f5d6f190b068d594",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/emerald_front_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112635,
-    "ast_hash": "a9575c469eab91992ff423c876204414",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/emerald_front_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.1126359,
-    "ast_hash": "401681dc02698bfd6d73f9ee394bca6c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126359,
-    "ast_hash": "255be23ff56ff2ce0a2db25e0125dbee",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112637,
-    "ast_hash": "442462bbfda48e79aec5f13b1c003a68",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112637,
-    "ast_hash": "57014d0a9b6ae26227b05b580f026c07",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112638,
-    "ast_hash": "bc678f1d953880bb6e32c9909aed659b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/icons_front_default.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112638,
-    "ast_hash": "c0393f13a7ab17bab42f2d5e04ad1f1a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112638,
-    "ast_hash": "72d42446474dcf1a2bd0a68b13ec824c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615384.0,
-    "seen": 1797665984.112639,
-    "ast_hash": "8700f06eb64378d0f5d6f190b068d594",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112639,
-    "ast_hash": "a9575c469eab91992ff423c876204414",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/normal/rattata/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11264,
-    "ast_hash": "401681dc02698bfd6d73f9ee394bca6c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11264,
-    "ast_hash": "f5699e29807a80201128b18b1d2416f2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112641,
-    "ast_hash": "1f4a69f6fcc861561cdac7af4063c86a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112641,
-    "ast_hash": "c188fcf8f68d9b0c44cda36e7c5d6b27",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112641,
-    "ast_hash": "6daa9e3b900e4fb177911b726ebecc9c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112642,
-    "ast_hash": "6747e4739dfe28cdaf931332abcbf356",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112642,
-    "ast_hash": "6217695d06c7ddb5830f03bd23cf73a3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112643,
-    "ast_hash": "fa50d55a298507a94ea3c29ea563cc07",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112643,
-    "ast_hash": "d60289e42773e72fa41cbfbcfe415c1d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126442,
-    "ast_hash": "a257e66f84294998c4d8cf9d332e7c6f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126442,
-    "ast_hash": "f5699e29807a80201128b18b1d2416f2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126442,
-    "ast_hash": "1f4a69f6fcc861561cdac7af4063c86a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126451,
-    "ast_hash": "c188fcf8f68d9b0c44cda36e7c5d6b27",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/grimer/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126451,
-    "ast_hash": "6daa9e3b900e4fb177911b726ebecc9c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126459,
-    "ast_hash": "e85de9457e883ac516fb0faf5fcaf711",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126459,
-    "ast_hash": "d327303709c82f84254103383ac8e611",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126459,
-    "ast_hash": "a4614351b774527b426f7f899aaee8d3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126468,
-    "ast_hash": "d3a00011b466e81561c0257c24108560",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126468,
-    "ast_hash": "3353e23b111fb1104315ec9cdf788301",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112648,
-    "ast_hash": "b6b7f4e643f675520e706dfb85dc9eb4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112648,
-    "ast_hash": "696768066520b169bccade04c40078a4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112649,
-    "ast_hash": "93de63bc21690199a5ddf2beec4d3735",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112649,
-    "ast_hash": "02af56ee094318c869e2312632c35c05",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112649,
-    "ast_hash": "e85de9457e883ac516fb0faf5fcaf711",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11265,
-    "ast_hash": "d327303709c82f84254103383ac8e611",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11265,
-    "ast_hash": "a4614351b774527b426f7f899aaee8d3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoking/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112651,
-    "ast_hash": "d3a00011b466e81561c0257c24108560",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112651,
-    "ast_hash": "c1f1891f6e6f95a8842f743fd2177137",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112652,
-    "ast_hash": "7df3ade84fada7345cfb93aaa51abcc3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112652,
-    "ast_hash": "9bcf7c1a290406e0cde5ef9e126c4280",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112652,
-    "ast_hash": "f7d2cfb7c9a6e69815aa949ff65e60a1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112653,
-    "ast_hash": "f90f8b7a3321e77a364da62ae9fe689f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112653,
-    "ast_hash": "4d5740ac971199b999d0cc783af0069d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112654,
-    "ast_hash": "8430171374b8c535e6e1df4f0d15fb74",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112654,
-    "ast_hash": "493276a124d43f7c8649617d561c152c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126552,
-    "ast_hash": "6a62c53a09f96160034de601c31ca0e3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126552,
-    "ast_hash": "c1f1891f6e6f95a8842f743fd2177137",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126559,
-    "ast_hash": "7df3ade84fada7345cfb93aaa51abcc3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126559,
-    "ast_hash": "9bcf7c1a290406e0cde5ef9e126c4280",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/poison/nidoran-m/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126559,
-    "ast_hash": "f7d2cfb7c9a6e69815aa949ff65e60a1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126568,
-    "ast_hash": "c76225eba5876042d7d89a2edf62c36b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126568,
-    "ast_hash": "187798803437acdd20953e0e2ec160f1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112658,
-    "ast_hash": "7bb709b82a9cae82a5eeb3474113d78c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112658,
-    "ast_hash": "e46045f295de2980ef5da98ee8422649",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112658,
-    "ast_hash": "963139f50c25a8a257cb93d3583c7f7e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112659,
-    "ast_hash": "cd03b85a711df016ddb65d674c5b48f8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112659,
-    "ast_hash": "3de913d793e4f7a2551d3d60e47c9ec9",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11266,
-    "ast_hash": "8d2af7f4f2bc286ed0bf14ea4085511a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11266,
-    "ast_hash": "7ddeec623f77a203a6506823fa1f7054",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112661,
-    "ast_hash": "c76225eba5876042d7d89a2edf62c36b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112661,
-    "ast_hash": "187798803437acdd20953e0e2ec160f1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112661,
-    "ast_hash": "5aa33b7d1f04ae282cddb7807a2d64b6",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/drowzee/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112662,
-    "ast_hash": "660a3cb2ec1191f7373159d1a04c423c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112662,
-    "ast_hash": "0adb8015591f0ec8e562907a8f629845",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112663,
-    "ast_hash": "6a7b15f9946181d4f68bc264c7c21021",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112663,
-    "ast_hash": "43bd42e23dcff9541277ba340b24520d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112664,
-    "ast_hash": "e59204fa3c448ceea2a4152fab5649a5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112664,
-    "ast_hash": "0c13bdb8b4e1f560fa731e54b5ceaf6b",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112664,
-    "ast_hash": "11794cc33939566b34c3d0d2628466b7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126652,
-    "ast_hash": "52519dd59502df4bd5d24ddf0f997f3d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126652,
-    "ast_hash": "d5f58ba66d516ef84739dfd92f46a29f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126661,
-    "ast_hash": "b9fc5a12485284df681c2b548f677478",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126661,
-    "ast_hash": "0adb8015591f0ec8e562907a8f629845",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126661,
-    "ast_hash": "6a7b15f9946181d4f68bc264c7c21021",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126668,
-    "ast_hash": "43bd42e23dcff9541277ba340b24520d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/exeggcute/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126668,
-    "ast_hash": "e59204fa3c448ceea2a4152fab5649a5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126678,
-    "ast_hash": "0eff7d503ad79602c17cd3798f5bd06e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126678,
-    "ast_hash": "a6285f84cd2fb3326177a704eabec95d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112669,
-    "ast_hash": "0e69c318df93dcedde38eb45804f9b72",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112669,
-    "ast_hash": "fc8c5e11ad68fc012f5079905fc791e3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112671,
-    "ast_hash": "fcfc1dfe50739373d47c0fcf01201e6d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112672,
-    "ast_hash": "202dda8797e20123f36648bb94ecae20",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112672,
-    "ast_hash": "df237fee9e44415467ebac67a87859d3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112673,
-    "ast_hash": "8f9c73829dd83a0c95bb6c99c5eca410",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112673,
-    "ast_hash": "13265cc50f6cfaf56d8f3cfd8350fe4a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112673,
-    "ast_hash": "0eff7d503ad79602c17cd3798f5bd06e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112674,
-    "ast_hash": "a6285f84cd2fb3326177a704eabec95d",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112674,
-    "ast_hash": "0e69c318df93dcedde38eb45804f9b72",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/psychic/slowbro/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1126752,
-    "ast_hash": "fc8c5e11ad68fc012f5079905fc791e3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126752,
-    "ast_hash": "e642409fa98088d22d398f99f402d98f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126752,
-    "ast_hash": "eb543b6b0e3d55ee06157b288dfa32cc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126761,
-    "ast_hash": "455fb8051febb6038932d89fd688c5ee",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126761,
-    "ast_hash": "23f7dc6dc59d3d22bbe24f3bb44cf386",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112677,
-    "ast_hash": "7da22072b2a47670732f78667b699dff",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112677,
-    "ast_hash": "fd3f49ffd00887806a8c29e01eccba1e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112677,
-    "ast_hash": "87b229de1f39d7a00ffe5ad04fa9dd9c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126778,
-    "ast_hash": "9f8e2ee6e7d008227df79d4528306f75",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126778,
-    "ast_hash": "abd9364fd5bee8345753f24067b7f82c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112679,
-    "ast_hash": "e642409fa98088d22d398f99f402d98f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112679,
-    "ast_hash": "eb543b6b0e3d55ee06157b288dfa32cc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11268,
-    "ast_hash": "455fb8051febb6038932d89fd688c5ee",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/geodude/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11268,
-    "ast_hash": "23f7dc6dc59d3d22bbe24f3bb44cf386",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.11268,
-    "ast_hash": "fda1038732f1282b24064301fcf17bac",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112681,
-    "ast_hash": "981bd70719a29ee9c822757f82804291",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112681,
-    "ast_hash": "dde7e94f1c0fa5d1a0c810835dbee0dc",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126819,
-    "ast_hash": "ea6a0282e5d81f3a970b4e8bff952248",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126819,
-    "ast_hash": "fda1038732f1282b24064301fcf17bac",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126819,
-    "ast_hash": "981bd70719a29ee9c822757f82804291",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112683,
-    "ast_hash": "c475e4e682f10be18dbd843d4b30a188",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112683,
-    "ast_hash": "d5fc5145526b18945d75b9a5ec474d34",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112684,
-    "ast_hash": "a110fb1cceb98a68d4ee35935d98b8c7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112684,
-    "ast_hash": "fda1038732f1282b24064301fcf17bac",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112685,
-    "ast_hash": "981bd70719a29ee9c822757f82804291",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112685,
-    "ast_hash": "29802413a59b17842037bed2a20c5fb2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/omanyte/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112685,
-    "ast_hash": "0640904ffea1f43a3a6027ddb2b7a2e1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/emerald_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126862,
-    "ast_hash": "6372ddecc910f938f8bc7147fc7d8110",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/emerald_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126862,
-    "ast_hash": "f6adec254579f5250d34962199e0736f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/emerald_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112687,
-    "ast_hash": "730e2cd169053dc7633c45021e8e96f0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/emerald_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112687,
-    "ast_hash": "790d19dceed9b8ca58abd916365a6073",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/firered-leafgreen_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112687,
-    "ast_hash": "6d6b60bea69726307db123e12d59ae4e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112688,
-    "ast_hash": "0b0b861b77be278b9d252fc41f0e9632",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/firered-leafgreen_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112688,
-    "ast_hash": "526690fc21d05b2944734daf13fee8cb",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126888,
-    "ast_hash": "c942349c5d28818db7664f3c8b1b44c7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/icons_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.1126888,
-    "ast_hash": "1254d9a81037381e9682ba380ebbe556",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/ruby-sapphire_back_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11269,
-    "ast_hash": "6372ddecc910f938f8bc7147fc7d8110",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11269,
-    "ast_hash": "f6adec254579f5250d34962199e0736f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/ruby-sapphire_front_default.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.11269,
-    "ast_hash": "730e2cd169053dc7633c45021e8e96f0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/rock/rhydon/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615386.0,
-    "seen": 1797665984.112691,
-    "ast_hash": "790d19dceed9b8ca58abd916365a6073",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112691,
-    "ast_hash": "60844a5d82646d458362ecc4f36f717c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126919,
-    "ast_hash": "44764a82da24068596e19f8b8ec2aaef",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126919,
-    "ast_hash": "b592994ff70638125279e0f8c9a8a2f7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126919,
-    "ast_hash": "8f42f477f2f30e5f31892d5cf1f05ce4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112693,
-    "ast_hash": "da6ded9025ae8ff1ab2c66c67f8bb0ad",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112693,
-    "ast_hash": "44764a82da24068596e19f8b8ec2aaef",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112694,
-    "ast_hash": "92e2da6b536da33bf767774bc9b84b57",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112694,
-    "ast_hash": "dceb611d78743d38a7db56d7d3a07b48",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112694,
-    "ast_hash": "4b59ee0671f0a1704e772978ab7e64b1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112695,
-    "ast_hash": "60844a5d82646d458362ecc4f36f717c",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112695,
-    "ast_hash": "44764a82da24068596e19f8b8ec2aaef",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126962,
-    "ast_hash": "b592994ff70638125279e0f8c9a8a2f7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magnemite/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126962,
-    "ast_hash": "8f42f477f2f30e5f31892d5cf1f05ce4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126962,
-    "ast_hash": "6bbfe8a1c1678fcac2e314534d0603d5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126971,
-    "ast_hash": "85575057e252c5ef0139ee19fd0a3741",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126971,
-    "ast_hash": "4931c4a55e6c9c6e89ca0fce0c632a8a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112698,
-    "ast_hash": "9e9dd918e72a25342cff34fa187224c4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/firered-leafgreen_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112698,
-    "ast_hash": "d4cbad9598067bb9f1f3720c5b159df8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126988,
-    "ast_hash": "85575057e252c5ef0139ee19fd0a3741",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/firered-leafgreen_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1126988,
-    "ast_hash": "7919bb1b9c8a7b39fe68c392d917d4c7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1127,
-    "ast_hash": "8f5c9ae9d98af126c1766a58dbca48e8",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1127,
-    "ast_hash": "dc418c9292d894af03b98005d692cd4e",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/ruby-sapphire_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1127,
-    "ast_hash": "6bbfe8a1c1678fcac2e314534d0603d5",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112701,
-    "ast_hash": "85575057e252c5ef0139ee19fd0a3741",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/ruby-sapphire_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112701,
-    "ast_hash": "4931c4a55e6c9c6e89ca0fce0c632a8a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/steel/magneton/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112702,
-    "ast_hash": "9e9dd918e72a25342cff34fa187224c4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112702,
-    "ast_hash": "85dcdf447e9daabd83a82d1093aab3ee",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112702,
-    "ast_hash": "aa7630b689a25bfd2d151620a7745502",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112703,
-    "ast_hash": "c594f67d07f3091d310e899a58fbe0e2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112703,
-    "ast_hash": "03f40e4dba085836737dfa2337361654",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112704,
-    "ast_hash": "12666ebea75d794b0cc19cb7bd9af5d0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112704,
-    "ast_hash": "81845630951c5beb217011e818183461",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112705,
-    "ast_hash": "0284ff8a3fd0fad739c917d3b22fd95a",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112705,
-    "ast_hash": "c0f980ed3e60ec68495550ed46d1fc75",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112705,
-    "ast_hash": "b4b866e57df1bdbd965e82bf067af0c1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112706,
-    "ast_hash": "85dcdf447e9daabd83a82d1093aab3ee",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112706,
-    "ast_hash": "aa7630b689a25bfd2d151620a7745502",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1127071,
-    "ast_hash": "c594f67d07f3091d310e899a58fbe0e2",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/horsea/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1127071,
-    "ast_hash": "03f40e4dba085836737dfa2337361654",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/emerald_back_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.1127071,
-    "ast_hash": "d635ac65408e2faf60a5828e2e9c82df",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/emerald_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112708,
-    "ast_hash": "0e3dcfd70ccf05ae4c50ac371c6e7dd0",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/emerald_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112708,
-    "ast_hash": "dcea6e020b458f5158c7929e97faf1c1",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/emerald_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112709,
-    "ast_hash": "e5bf1e6fc7399211eb7403114c3b80f7",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112709,
-    "ast_hash": "520a87c8e9c0a3438d008816c6e0c041",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11271,
-    "ast_hash": "1612b83674f0af641afc4723769fd130",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11271,
-    "ast_hash": "fddb506891c3b428425b9e4bc51bd379",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.11271,
-    "ast_hash": "9622784a90be2d54dbfd1b7a1a7b1b88",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/icons_front_default.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112711,
-    "ast_hash": "6d3a39c47ecd320e347fc3b28fce4625",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112711,
-    "ast_hash": "7a9d48074e3dfef81648e037d2d301e3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112712,
-    "ast_hash": "ea03f71e45095108a5755005e138eab3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112712,
-    "ast_hash": "da7b822cf6636c175f722593f3bff09f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/poliwrath/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615388.0,
-    "seen": 1797665984.112712,
-    "ast_hash": "86aabad09d199329db9b7ed6f1d2cf04",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/emerald_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1127129,
-    "ast_hash": "626cd0edc577d3b6bfa4c6b6865faa28",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/emerald_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1127129,
-    "ast_hash": "ffea5951c91968ffe0b859af3893dcc3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/emerald_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112714,
-    "ast_hash": "0ff219e180356879f57eeb9dc43e1a98",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/emerald_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112714,
-    "ast_hash": "c3c7a776a94994e4f60b2d43b59f75d6",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/firered-leafgreen_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112715,
-    "ast_hash": "80594e48555a5d774fef8c90923ac55f",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/firered-leafgreen_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112715,
-    "ast_hash": "ffea5951c91968ffe0b859af3893dcc3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/firered-leafgreen_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112715,
-    "ast_hash": "84771a45709c90c39ed9fe7a21e612f4",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/firered-leafgreen_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112716,
-    "ast_hash": "edb0b818bb3c47ae88153dc46bf5d079",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/icons_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112716,
-    "ast_hash": "b67c14c22cf62d7a3f6feab49950fd37",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/ruby-sapphire_back_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1127172,
-    "ast_hash": "626cd0edc577d3b6bfa4c6b6865faa28",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/ruby-sapphire_back_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.1127172,
-    "ast_hash": "ffea5951c91968ffe0b859af3893dcc3",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/ruby-sapphire_front_default.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112718,
-    "ast_hash": "0ff219e180356879f57eeb9dc43e1a98",
-    "semantic_hash": ""
-  },
-  "pokemon_sprites2/water/tentacool/ruby-sapphire_front_shiny.png": {
-    "mtime": 1797615390.0,
-    "seen": 1797665984.112718,
-    "ast_hash": "c3c7a776a94994e4f60b2d43b59f75d6",
+  "README.md": {
+    "mtime": 1797704290.437687,
+    "seen": 1797704419.407462,
+    "ast_hash": "c0ba8ec096f212987ca63922b83ea6aa",
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1797534273.2101064,
-    "seen": 1797665984.112718,
-    "ast_hash": "32247025e578340945d06b8bfab7cd8e",
+    "mtime": 1797674320.6988442,
+    "seen": 1797676022.319648,
+    "ast_hash": "d433535d576e7cf5acbdd5f3f239962c",
     "semantic_hash": ""
   }
 }

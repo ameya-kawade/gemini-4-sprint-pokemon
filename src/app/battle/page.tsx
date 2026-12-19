@@ -11,31 +11,40 @@ export default function BattlePage() {
   const router = useRouter();
   const muted = useBattleStore((s) => s.muted);
   const toggleMuted = useBattleStore((s) => s.toggleMuted);
+  const world = useGameStore((s) => s.world);
   const badgeEarned = useGameStore((s) => s.world.badgeEarned);
   const simulateGymVictory = useGameStore((s) => s.simulateGymVictory);
+  const recordCompletedBattleTelemetry = useGameStore(
+    (s) => s.recordCompletedBattleTelemetry
+  );
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-[960px] flex-col items-center gap-3 p-4">
-      <header className="flex w-full max-w-[720px] flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-slate-700 bg-slate-900/95 px-3 py-2 shadow-lg">
+    <main
+      id="main-viewport"
+      className="mx-auto flex min-h-screen w-full max-w-[960px] flex-col items-center gap-4 p-4 sm:p-6"
+    >
+      <header className="cartridge-panel flex w-full max-w-[720px] flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3">
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="gba-btn rounded border-slate-500 bg-slate-800 px-2.5 py-1 font-pixel pixel-16 text-slate-200 hover:bg-slate-700"
+            className="gba-btn inline-flex min-h-[36px] items-center rounded-lg border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink-muted)] hover:bg-[#23342e]"
           >
-            &larr; Back to Town
+            &larr; Town
           </Link>
-          <h1 className="font-pixel pixel-32 text-emerald-300">
-            FIRERED BATTLE ARENA
+          <h1 className="font-pixel pixel-32 tracking-wide text-[var(--color-ink)]">
+            BATTLE ARENA
           </h1>
         </div>
 
         <button
           type="button"
           onClick={toggleMuted}
-          className={`gba-btn rounded px-2.5 py-1 font-mono text-xs ${
+          aria-pressed={muted}
+          aria-label={muted ? "Unmute battle sound effects" : "Mute battle sound effects"}
+          className={`gba-btn inline-flex min-h-[36px] items-center rounded-lg px-3 py-1.5 text-xs font-medium ${
             muted
-              ? "border-rose-500/70 bg-rose-950/70 text-rose-200"
-              : "border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700"
+              ? "border-[var(--color-cinnabar)]/70 bg-[var(--color-cinnabar-soft)] text-[#f5b4aa]"
+              : "border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] text-[var(--color-ink-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
           }`}
         >
           {muted ? "SFX Muted" : "SFX On"}
@@ -44,20 +53,33 @@ export default function BattlePage() {
 
       <FireRedBattleView
         mode="standalone"
+        world={world}
         badgeEarned={badgeEarned}
         onVictory={simulateGymVictory}
+        onBattleConcluded={(finished) =>
+          recordCompletedBattleTelemetry("npc-astra", finished)
+        }
         onExit={() => router.push("/")}
       />
 
-      <footer className="flex w-full max-w-[720px] flex-wrap items-center justify-between gap-2 rounded-md border border-slate-800 bg-slate-900/70 px-3 py-1.5 font-mono text-[11px] text-slate-300">
-        <span>
-          <strong className="text-emerald-300">Navigate:</strong> Arrows / WASD
+      <footer className="flex w-full max-w-[720px] flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-3.5 py-2 text-xs text-[var(--color-ink-muted)]">
+        <span className="flex items-center gap-1.5">
+          <kbd className="rounded border border-[var(--color-border-strong)] bg-[var(--color-surface-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-ink)]">
+            Arrows
+          </kbd>
+          <span>/ WASD navigate</span>
         </span>
-        <span>
-          <strong className="text-emerald-300">Confirm:</strong> Enter / Z / Space / Click
+        <span className="flex items-center gap-1.5">
+          <kbd className="rounded border border-[var(--color-border-strong)] bg-[var(--color-surface-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-ink)]">
+            Enter
+          </kbd>
+          <span>/ Z / Space confirm</span>
         </span>
-        <span>
-          <strong className="text-emerald-300">Back:</strong> Esc / X / Right-Click
+        <span className="flex items-center gap-1.5">
+          <kbd className="rounded border border-[var(--color-border-strong)] bg-[var(--color-surface-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-ink)]">
+            Esc
+          </kbd>
+          <span>/ X back</span>
         </span>
       </footer>
     </main>

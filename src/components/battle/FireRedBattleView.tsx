@@ -2,32 +2,37 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
+  createBattleStateForNpc,
   createDefaultBattleState,
-  createGymBattleState,
 } from "@/data/battlePresets";
+import { createAdaptiveControllerForNpc } from "@/lib/battle/npcController";
 import { useBattleStore } from "@/store/useBattleStore";
 import BagOverlay from "@/components/battle/BagOverlay";
 import BattleArena from "@/components/battle/BattleArena";
 import CommandPanel from "@/components/battle/CommandPanel";
 import DevStateInspector from "@/components/battle/DevStateInspector";
 import PartyOverlay from "@/components/battle/PartyOverlay";
-import type { ItemCategory } from "@/types/battle";
-import type { WorldState } from "@/types/game";
+import type { BattleState, ItemCategory } from "@/types/battle";
+import type { NpcId, WorldState } from "@/types/game";
 
 interface FireRedBattleViewProps {
   mode: "standalone" | "gym";
+  opponentNpcId?: NpcId;
   world?: WorldState;
   badgeEarned?: boolean;
   onVictory?: () => void;
+  onBattleConcluded?: (finishedBattle: BattleState) => void;
   onConcludeVictory?: () => void;
   onExit?: () => void;
 }
 
 export default function FireRedBattleView({
   mode,
+  opponentNpcId = "npc-astra",
   world,
   badgeEarned = false,
   onVictory,
+  onBattleConcluded,
   onConcludeVictory,
   onExit,
 }: FireRedBattleViewProps) {
@@ -40,6 +45,7 @@ export default function FireRedBattleView({
   const partyVfx = useBattleStore((s) => s.partyVfx);
 
   const initBattle = useBattleStore((s) => s.initBattle);
+  const setNpcController = useBattleStore((s) => s.setNpcController);
   const startIntroSequence = useBattleStore((s) => s.startIntroSequence);
   const advanceDialogue = useBattleStore((s) => s.advanceDialogue);
   const openPhase = useBattleStore((s) => s.openPhase);
@@ -58,17 +64,27 @@ export default function FireRedBattleView({
   const [bagCategory, setBagCategory] = useState<ItemCategory>("MEDICINE");
   const [bagCursor, setBagCursor] = useState(0);
   const [victoryReported, setVictoryReported] = useState(false);
+  const [telemetryReported, setTelemetryReported] = useState(false);
 
-  // Keep latest world in a ref so world mutations (e.g. gymVictory = true)
+  // Keep latest world & callbacks in refs so world mutations (e.g. gymVictory / scouting telemetry)
   // never re-trigger battle initialization and cause a restart loop.
   const worldRef = useRef<WorldState | undefined>(world);
   worldRef.current = world;
 
+  const onBattleConcludedRef = useRef(onBattleConcluded);
+  onBattleConcludedRef.current = onBattleConcluded;
+
   const startFreshBattle = useCallback(() => {
     const currentWorld = worldRef.current;
+    const scoutedProfile =
+      currentWorld?.npcs[opponentNpcId]?.knownPlayerBattleProfile ?? null;
+    setNpcController(
+      createAdaptiveControllerForNpc(opponentNpcId, scoutedProfile)
+    );
+
     const initial =
       mode === "gym" && currentWorld
-        ? createGymBattleState(currentWorld)
+        ? createBattleStateForNpc(opponentNpcId, currentWorld)
         : createDefaultBattleState();
     setActionCursor(0);
     setMoveCursor(0);
@@ -76,15 +92,20 @@ export default function FireRedBattleView({
     setBagCategory("MEDICINE");
     setBagCursor(0);
     setVictoryReported(false);
+    setTelemetryReported(false);
     initBattle(initial);
     void startIntroSequence();
-  }, [mode, initBattle, startIntroSequence]);
+  }, [mode, opponentNpcId, setNpcController, initBattle, startIntroSequence]);
 
   useEffect(() => {
     startFreshBattle();
   }, [startFreshBattle]);
 
   useEffect(() => {
+    if (battle.phase === "BATTLE_END" && !telemetryReported) {
+      setTelemetryReported(true);
+      onBattleConcludedRef.current?.(battle);
+    }
     if (
       battle.phase === "BATTLE_END" &&
       battle.winner === "PLAYER" &&
@@ -93,7 +114,14 @@ export default function FireRedBattleView({
       setVictoryReported(true);
       onVictory?.();
     }
-  }, [battle.phase, battle.winner, victoryReported, onVictory]);
+  }, [
+    battle,
+    battle.phase,
+    battle.winner,
+    telemetryReported,
+    victoryReported,
+    onVictory,
+  ]);
 
   const handleConfirmAction = useCallback(
     (idx: number) => {
@@ -328,9 +356,11 @@ export default function FireRedBattleView({
 
               {playerWon ? (
                 <div className="w-full rounded border border-emerald-400/50 bg-emerald-950/70 px-3 py-1.5 font-mono text-[11px] text-emerald-200">
-                  {badgeEarned
-                    ? "Verdant Badge already earned — Gym victory confirmed!"
-                    : "Gym Victory recorded! Return to Leader Astra to claim your Verdant Badge."}
+                  {opponentNpcId === "npc-kai"
+                    ? "Sparring Victory! Won +100G purse & +8 Town Reputation from Rival Kai!"
+                    : badgeEarned
+                      ? "Verdant Badge already earned — Gym victory confirmed!"
+                      : "Gym Victory recorded! Return to Leader Astra to claim your Verdant Badge."}
                 </div>
               ) : null}
 
@@ -341,7 +371,11 @@ export default function FireRedBattleView({
                     onClick={onConcludeVictory}
                     className="rounded border-2 border-[#D8B048] bg-emerald-600 px-3.5 py-1.5 font-pixel text-[17px] font-bold text-white hover:bg-emerald-500"
                   >
-                    {badgeEarned ? "RETURN TO ASTRA" : "CLAIM BADGE WITH ASTRA"}
+                    {opponentNpcId === "npc-kai"
+                      ? "RETURN TO KAI"
+                      : badgeEarned
+                        ? "RETURN TO ASTRA"
+                        : "CLAIM BADGE WITH ASTRA"}
                   </button>
                 ) : null}
 

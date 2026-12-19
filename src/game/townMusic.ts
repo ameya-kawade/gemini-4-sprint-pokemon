@@ -73,7 +73,9 @@ export class TownChiptunePlayer {
     this.muted = muted;
     if (this.musicGain && this.scene.sound instanceof Phaser.Sound.WebAudioSoundManager) {
       const ctx = this.scene.sound.context;
-      this.musicGain.gain.setValueAtTime(muted ? 0 : 1, ctx.currentTime);
+      if (ctx) {
+        this.musicGain.gain.setValueAtTime(muted ? 0 : 1, ctx.currentTime);
+      }
     }
   }
 

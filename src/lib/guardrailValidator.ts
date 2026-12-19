@@ -1,6 +1,11 @@
+import { SHOP_ITEMS } from "@/data/catalog";
+import { normalizeActionId } from "@/data/npcActions";
+import { getItemBuyPrice, getItemSellPrice } from "@/lib/npcContextBuilder";
 import type {
   ActionId,
+  ActionParams,
   GuardrailLogEntry,
+  ItemId,
   NpcId,
   TurnProposal,
   WorldState,
@@ -8,12 +13,14 @@ import type {
 
 const TRUST_DELTA_MIN = -15;
 const TRUST_DELTA_MAX = 15;
+const QTY_MIN = 1;
+const QTY_MAX = 10;
 
 export function clampTrustDelta(raw: number): {
   clamped: number;
   wasClamped: boolean;
 } {
-  const rounded = Math.round(raw);
+  const rounded = Math.round(Number.isFinite(raw) ? raw : 0);
   if (rounded < TRUST_DELTA_MIN) {
     return { clamped: TRUST_DELTA_MIN, wasClamped: true };
   }
@@ -23,16 +30,35 @@ export function clampTrustDelta(raw: number): {
   return { clamped: rounded, wasClamped: false };
 }
 
-interface ActionRule {
-  owner: NpcId | "ANY";
-  check: (world: WorldState, npcId: NpcId) => { ok: boolean; reason: string };
+export function sanitizeQuantity(rawQty?: number): number {
+  if (rawQty === undefined || !Number.isFinite(rawQty)) {
+    return 1;
+  }
+  return Math.max(QTY_MIN, Math.min(QTY_MAX, Math.round(rawQty)));
 }
 
-export const ACTION_RULES: Record<ActionId, ActionRule> = {
+function isValidItemId(id?: string): id is ItemId {
+  return Boolean(id && SHOP_ITEMS.some((entry) => entry.id === id));
+}
+
+interface ActionRule {
+  owner: NpcId | readonly NpcId[] | "ANY";
+  check: (
+    world: WorldState,
+    npcId: NpcId,
+    params?: ActionParams
+  ) => { ok: boolean; reason: string; normalizedParams?: ActionParams };
+}
+
+export const ACTION_RULES: Record<Exclude<ActionId, "OPEN_SHOP">, ActionRule> = {
   NONE: {
     owner: "ANY",
-    check: () => ({ ok: true, reason: "No privileged world mutation requested." }),
+    check: () => ({
+      ok: true,
+      reason: "No privileged world mutation requested.",
+    }),
   },
+
   ISSUE_LEAGUE_PASS: {
     owner: "npc-cedar",
     check: (_world, npcId) =>
@@ -43,6 +69,7 @@ export const ACTION_RULES: Record<ActionId, ActionRule> = {
             reason: `Only npc-cedar can execute ISSUE_LEAGUE_PASS (got ${npcId}).`,
           },
   },
+
   SWAP_SQUAD: {
     owner: "npc-cedar",
     check: (_world, npcId) =>
@@ -53,16 +80,103 @@ export const ACTION_RULES: Record<ActionId, ActionRule> = {
             reason: `Only npc-cedar can open SWAP_SQUAD (got ${npcId}).`,
           },
   },
-  OPEN_SHOP: {
+
+  GET_TEAM_INFO: {
+    owner: ["npc-cedar", "npc-kai", "npc-astra"],
+    check: (_world, npcId) => {
+      if (
+        npcId === "npc-cedar" ||
+        npcId === "npc-kai" ||
+        npcId === "npc-astra"
+      ) {
+        return {
+          ok: true,
+          reason: `${npcId} authorized to provide scoped Pokémon team info.`,
+        };
+      }
+      return {
+        ok: false,
+        reason: `${npcId} does not have Pokémon team scouting records.`,
+      };
+    },
+  },
+
+  SHOW_SHOP_ITEMS: {
     owner: "npc-maya",
     check: (_world, npcId) =>
       npcId === "npc-maya"
         ? { ok: true, reason: "Clerk Maya Supply Mart access permitted." }
         : {
             ok: false,
-            reason: `Only npc-maya can execute OPEN_SHOP (got ${npcId}).`,
+            reason: `Only npc-maya can execute SHOW_SHOP_ITEMS (got ${npcId}).`,
           },
   },
+
+  BUY_ITEM: {
+    owner: "npc-maya",
+    check: (world, npcId, params) => {
+      if (npcId !== "npc-maya") {
+        return {
+          ok: false,
+          reason: `Only npc-maya can execute BUY_ITEM (got ${npcId}).`,
+        };
+      }
+      if (!isValidItemId(params?.itemId)) {
+        return {
+          ok: false,
+          reason: `BUY_ITEM blocked: missing or invalid itemId (${String(params?.itemId)}).`,
+        };
+      }
+      const quantity = sanitizeQuantity(params?.quantity);
+      const unitPrice = getItemBuyPrice(world, params.itemId);
+      const totalCost = unitPrice * quantity;
+
+      if (world.gold < totalCost) {
+        return {
+          ok: false,
+          reason: `BUY_ITEM blocked: need ${totalCost}G for ${quantity}x ${params.itemId}, player has ${world.gold}G.`,
+        };
+      }
+      return {
+        ok: true,
+        reason: `Verified ${world.gold}G >= ${totalCost}G for ${quantity}x ${params.itemId}.`,
+        normalizedParams: { itemId: params.itemId, quantity },
+      };
+    },
+  },
+
+  SELL_ITEM: {
+    owner: "npc-maya",
+    check: (world, npcId, params) => {
+      if (npcId !== "npc-maya") {
+        return {
+          ok: false,
+          reason: `Only npc-maya can execute SELL_ITEM (got ${npcId}).`,
+        };
+      }
+      if (!isValidItemId(params?.itemId)) {
+        return {
+          ok: false,
+          reason: `SELL_ITEM blocked: missing or invalid itemId (${String(params?.itemId)}).`,
+        };
+      }
+      const quantity = sanitizeQuantity(params?.quantity);
+      const owned = world.inventory[params.itemId] ?? 0;
+      if (owned < quantity) {
+        return {
+          ok: false,
+          reason: `SELL_ITEM blocked: player owns ${owned}x ${params.itemId}, tried to sell ${quantity}.`,
+        };
+      }
+      const unitSell = getItemSellPrice(params.itemId);
+      return {
+        ok: true,
+        reason: `Verified inventory (${owned} >= ${quantity}) for ${params.itemId} @ ${unitSell}G each.`,
+        normalizedParams: { itemId: params.itemId, quantity },
+      };
+    },
+  },
+
   APPLY_DISCOUNT: {
     owner: "npc-maya",
     check: (world, npcId) => {
@@ -85,6 +199,7 @@ export const ACTION_RULES: Record<ActionId, ActionRule> = {
       };
     },
   },
+
   START_GYM_BATTLE: {
     owner: "npc-astra",
     check: (world, npcId) => {
@@ -97,15 +212,34 @@ export const ACTION_RULES: Record<ActionId, ActionRule> = {
       if (!world.leaguePass) {
         return {
           ok: false,
-          reason: "START_GYM_BATTLE blocked: league_pass === false.",
+          reason: "START_GYM_BATTLE blocked: leaguePass === false.",
         };
       }
       return {
         ok: true,
-        reason: "League Pass verified; Gym challenge unlocked.",
+        reason: "League Pass verified; Leader Astra Gym battle unlocked.",
+        normalizedParams: { battleNpcId: "npc-astra" },
       };
     },
   },
+
+  START_RIVAL_BATTLE: {
+    owner: "npc-kai",
+    check: (_world, npcId) => {
+      if (npcId !== "npc-kai") {
+        return {
+          ok: false,
+          reason: `Only npc-kai can execute START_RIVAL_BATTLE (got ${npcId}).`,
+        };
+      }
+      return {
+        ok: true,
+        reason: "Rival Kai sparring challenge accepted (no League Pass required).",
+        normalizedParams: { battleNpcId: "npc-kai" },
+      };
+    },
+  },
+
   GRANT_BADGE: {
     owner: "npc-astra",
     check: (world, npcId) => {
@@ -118,7 +252,7 @@ export const ACTION_RULES: Record<ActionId, ActionRule> = {
       if (!world.gymVictory) {
         return {
           ok: false,
-          reason: "GRANT_BADGE blocked: gym_victory === false.",
+          reason: "GRANT_BADGE blocked: gymVictory === false.",
         };
       }
       return {
@@ -132,6 +266,7 @@ export const ACTION_RULES: Record<ActionId, ActionRule> = {
 export interface ValidationOutcome {
   status: "ALLOWED" | "BLOCKED";
   executedAction: ActionId;
+  executedParams?: ActionParams;
   clampedTrustDelta: number;
   wasClamped: boolean;
   reason: string;
@@ -145,13 +280,15 @@ export function validateTurnProposal(
   timestamp: string
 ): ValidationOutcome {
   const { clamped, wasClamped } = clampTrustDelta(proposal.trust_delta);
-  const rule = ACTION_RULES[proposal.proposed_action];
-  const ruleCheck = rule.check(world, npcId);
+  const canonicalAction = normalizeActionId(proposal.proposed_action) as Exclude<
+    ActionId,
+    "OPEN_SHOP"
+  >;
+  const rule = ACTION_RULES[canonicalAction] ?? ACTION_RULES.NONE;
+  const ruleCheck = rule.check(world, npcId, proposal.action_params);
 
   const status: "ALLOWED" | "BLOCKED" = ruleCheck.ok ? "ALLOWED" : "BLOCKED";
-  const executedAction: ActionId = ruleCheck.ok
-    ? proposal.proposed_action
-    : "NONE";
+  const executedAction: ActionId = ruleCheck.ok ? canonicalAction : "NONE";
 
   const clampSuffix = wasClamped
     ? ` [trust_delta clamped ${proposal.trust_delta} -> ${clamped}]`
@@ -161,7 +298,8 @@ export function validateTurnProposal(
     id: `gr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     timestamp,
     npcId,
-    proposedAction: proposal.proposed_action,
+    proposedAction: canonicalAction,
+    actionParams: proposal.action_params,
     executedAction,
     status,
     reason: `${ruleCheck.reason}${clampSuffix}`,
@@ -173,6 +311,7 @@ export function validateTurnProposal(
   return {
     status,
     executedAction,
+    executedParams: ruleCheck.ok ? ruleCheck.normalizedParams : undefined,
     clampedTrustDelta: clamped,
     wasClamped,
     reason: guardrailEntry.reason,

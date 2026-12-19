@@ -5,6 +5,7 @@ import {
   applyItemEffect,
   applyStatStageChange,
   calculateDamage,
+  getTypeEffectiveness,
   resetPokemonStatStages,
   resolveTurnOrder,
   validateItemUse,
@@ -25,6 +26,7 @@ import type {
   BattlePhase,
   BattleSide,
   BattleState,
+  NpcDecisionTrace,
   StatKey,
   TrainerState,
 } from "@/types/battle";
@@ -41,6 +43,7 @@ export interface PartyVfxState {
 interface BattleStoreState {
   battle: BattleState;
   npcController: INpcController;
+  lastNpcDecision: NpcDecisionTrace | null;
   isAnimating: boolean;
   dialogueWaiting: boolean;
   dialogueSkipNonce: number;
@@ -152,7 +155,9 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
     seqId: number,
     actor: BattleSide,
     action: BattleAction
-  ): Promise<"CONTINUE" | "FORCED_PLAYER_SWITCH" | "BATTLE_END"> => {
+  ): Promise<
+    "CONTINUE" | "FORCED_PLAYER_SWITCH" | "NPC_FAINTED_REPLACED" | "BATTLE_END"
+  > => {
     if (isStale(seqId)) return "BATTLE_END";
 
     const state = get().battle;
@@ -224,12 +229,21 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
         actor,
         actionType: "SWITCH",
         detail: `Switched to ${targetMon.name}`,
+        switchedSpecies: targetMon.name,
+        actorHpRatioBefore:
+          attacker.maxHp > 0 ? attacker.currentHp / attacker.maxHp : 0,
       });
 
       return "CONTINUE";
     }
 
     if (action.type === "USE_ITEM") {
+      const targetBefore =
+        attackerTrainer.party[action.targetPartyIndex] ?? attacker;
+      const hpRatioBefore =
+        targetBefore && targetBefore.maxHp > 0
+          ? targetBefore.currentHp / targetBefore.maxHp
+          : 0;
       const applied = applyItemEffect(
         attackerTrainer,
         action.itemId,
@@ -241,7 +255,10 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
 
       updateTrainer(actor, () => applied.updatedTrainer);
 
-      await showDialogue(seqId, applied.messages[0], true);
+      const waitForItemClick = actor === "PLAYER";
+      if (!(await showDialogue(seqId, applied.messages[0], waitForItemClick))) {
+        return "BATTLE_END";
+      }
       if (isStale(seqId)) return "BATTLE_END";
 
       if (applied.item.effectType === "HEAL_HP") {
@@ -267,7 +284,9 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
       }
 
       setAnim(null);
-      await showDialogue(seqId, applied.messages[1], true);
+      if (!(await showDialogue(seqId, applied.messages[1], waitForItemClick))) {
+        return "BATTLE_END";
+      }
 
       appendLog({
         turn: get().battle.turnNumber,
@@ -275,6 +294,9 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
         actionType: "ITEM",
         detail: applied.messages.join(" "),
         hpDelta: applied.hpDelta || undefined,
+        itemId: applied.item.id,
+        itemEffectType: applied.item.effectType,
+        actorHpRatioBefore: hpRatioBefore,
         statChange: applied.statChange
           ? {
               target: actor,
@@ -356,12 +378,19 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
       setAnim(null);
       if (isStale(seqId)) return "BATTLE_END";
 
+      const effMult = getTypeEffectiveness(move.type, defender.types).multiplier;
       appendLog({
         turn: get().battle.turnNumber,
         actor,
         actionType: "MOVE",
         detail: `${attacker.name} used ${move.name} (${damage} dmg)`,
         hpDelta: -damage,
+        moveId: move.id,
+        moveType: move.type,
+        moveCategory: move.category,
+        effectivenessMultiplier: effMult,
+        actorHpRatioBefore:
+          attacker.maxHp > 0 ? attacker.currentHp / attacker.maxHp : 0,
       });
 
       if (effectivenessMessage) {
@@ -446,7 +475,7 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
             type: "SWITCH_POKEMON",
             partyIndex: nextIdx,
           });
-          return "CONTINUE";
+          return "NPC_FAINTED_REPLACED";
         } else {
           return "FORCED_PLAYER_SWITCH";
         }
@@ -489,20 +518,27 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
         const msgPrefix = targetSide === "NPC" ? "Foe " : "";
         await showDialogue(seqId, `${msgPrefix}${message}`, true);
 
-        appendLog({
-          turn: get().battle.turnNumber,
-          actor,
-          actionType: "MOVE",
-          detail: `${attacker.name} used ${move.name}: ${message}`,
-          statChange:
-            actualDelta !== 0
-              ? {
-                  target: targetSide,
-                  stat: move.statEffect.stat,
-                  delta: actualDelta,
-                }
-              : undefined,
-        });
+        if (move.category === "STATUS") {
+          appendLog({
+            turn: get().battle.turnNumber,
+            actor,
+            actionType: "MOVE",
+            detail: `${attacker.name} used ${move.name}: ${message}`,
+            moveId: move.id,
+            moveType: move.type,
+            moveCategory: move.category,
+            actorHpRatioBefore:
+              attacker.maxHp > 0 ? attacker.currentHp / attacker.maxHp : 0,
+            statChange:
+              actualDelta !== 0
+                ? {
+                    target: targetSide,
+                    stat: move.statEffect.stat,
+                    delta: actualDelta,
+                  }
+                : undefined,
+          });
+        }
       }
     } else {
       setAnim(null);
@@ -514,16 +550,30 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
   const runTurn = async (playerAction: BattleAction) => {
     const seqId = get().runSequenceId;
     const npcAction = get().npcController.selectAction(get().battle);
+    const trace = get().npcController.getLastDecisionTrace?.() ?? null;
     const ordered = resolveTurnOrder(get().battle, playerAction, npcAction);
 
     set((s) => ({
       isAnimating: true,
       menuFeedback: null,
+      lastNpcDecision: trace,
       battle: { ...s.battle, phase: "TURN_EXECUTION", selectedItemId: null },
     }));
 
     for (const step of ordered) {
       if (isStale(seqId)) return;
+
+      // Brief FireRed trainer read callout when NPC executes a scouted Softmax outplay
+      if (step.actor === "NPC" && trace?.outplayCallout) {
+        const npcMon = getActivePokemon(get().battle.npc);
+        if (!npcMon.isFainted) {
+          playBattleSfx("question", 0.55);
+          if (!(await showDialogue(seqId, trace.outplayCallout, false))) {
+            return;
+          }
+        }
+      }
+
       const outcome = await executeSingleAction(seqId, step.actor, step.action);
       if (outcome === "BATTLE_END") {
         set({ isAnimating: false });
@@ -535,6 +585,9 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
           battle: { ...s.battle, phase: "FORCED_SWITCH" },
         }));
         return;
+      }
+      if (outcome === "NPC_FAINTED_REPLACED") {
+        break;
       }
     }
 
@@ -554,6 +607,7 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
   return {
     battle: createDefaultBattleState(),
     npcController: defaultNpcController,
+    lastNpcDecision: null,
     isAnimating: false,
     dialogueWaiting: false,
     dialogueSkipNonce: 0,
@@ -580,6 +634,7 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
       const nextSeq = get().runSequenceId + 1;
       set({
         battle: initialState ?? createDefaultBattleState(),
+        lastNpcDecision: null,
         isAnimating: false,
         dialogueWaiting: false,
         typewriterBusy: false,
@@ -840,6 +895,11 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
         partyIndex !== battle.player.activePartyIndex;
 
       if (isBenchTarget) {
+        const targetBefore = battle.player.party[partyIndex];
+        const hpRatioBefore =
+          targetBefore && targetBefore.maxHp > 0
+            ? targetBefore.currentHp / targetBefore.maxHp
+            : 0;
         // Apply immediately on Party card with shimmer/heal VFX, then return to arena for NPC turn
         const applied = applyItemEffect(battle.player, itemId, partyIndex);
         if (!applied) return;
@@ -865,6 +925,9 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
           actionType: "ITEM",
           detail: applied.messages.join(" "),
           hpDelta: applied.hpDelta || undefined,
+          itemId: applied.item.id,
+          itemEffectType: applied.item.effectType,
+          actorHpRatioBefore: hpRatioBefore,
         });
 
         // Switch back to arena and let NPC execute its turn
@@ -880,6 +943,16 @@ export const useBattleStore = create<BattleStoreState>((set, get) => {
         if (isStale(seqId)) return;
 
         const npcAction = get().npcController.selectAction(get().battle);
+        const trace = get().npcController.getLastDecisionTrace?.() ?? null;
+        set({ lastNpcDecision: trace });
+
+        if (trace?.outplayCallout) {
+          playBattleSfx("question", 0.55);
+          if (!(await showDialogue(seqId, trace.outplayCallout, false))) {
+            return;
+          }
+        }
+
         const outcome = await executeSingleAction(seqId, "NPC", npcAction);
         if (outcome === "BATTLE_END") {
           set({ isAnimating: false });

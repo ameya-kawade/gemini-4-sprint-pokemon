@@ -1,148 +1,242 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { CREATURE_ORDER, CREATURES } from "@/data/catalog";
+import { useEffect, useRef, useState } from "react";
+import {
+  PLAYABLE_POKEMON_BY_SLUG,
+  PLAYABLE_POKEMON_ROSTER,
+  resolvePlayerSquadSpecies,
+  type PokemonSlug,
+  type RosterCategory,
+} from "@/data/battlePresets";
 import { useGameStore } from "@/store/useGameStore";
 import type { ElementType } from "@/types/game";
 
+const FILTER_TABS: readonly ("All" | RosterCategory)[] = [
+  "All",
+  "Fire",
+  "Water",
+  "Grass",
+  "Electric",
+  "Special",
+];
+
+const MAX_TEAM_SIZE = 3;
+
 export default function SquadSwapModal() {
   const mode = useGameStore((s) => s.mode);
-  const currentSquad = useGameStore((s) => s.world.squad);
+  const world = useGameStore((s) => s.world);
   const commitSquad = useGameStore((s) => s.commitSquad);
   const returnToDialogue = useGameStore((s) => s.returnToDialogue);
   const closeModal = useGameStore((s) => s.closeModal);
 
-  const [draft, setDraft] = useState<ElementType[]>(currentSquad);
-  const [savedNotice, setSavedNotice] = useState(false);
+  const worldRef = useRef(world);
+  worldRef.current = world;
+
+  const [draft, setDraft] = useState<PokemonSlug[]>(() =>
+    resolvePlayerSquadSpecies(world)
+  );
+  const [filter, setFilter] = useState<"All" | RosterCategory>("All");
 
   useEffect(() => {
     if (mode === "SQUAD_SWAP") {
-      setDraft(currentSquad);
-      setSavedNotice(false);
+      setDraft(resolvePlayerSquadSpecies(worldRef.current));
+      setFilter("All");
     }
-  }, [mode, currentSquad]);
+  }, [mode]);
 
   if (mode !== "SQUAD_SWAP") {
     return null;
   }
 
-  const toggleCreature = (el: ElementType) => {
-    setSavedNotice(false);
+  const visibleRoster =
+    filter === "All"
+      ? PLAYABLE_POKEMON_ROSTER
+      : PLAYABLE_POKEMON_ROSTER.filter((mon) => mon.category === filter);
+
+  const togglePokemon = (slug: PokemonSlug) => {
     setDraft((prev) => {
-      if (prev.includes(el)) {
+      if (prev.includes(slug)) {
         if (prev.length === 1) {
           return prev;
         }
-        return prev.filter((item) => item !== el);
+        return prev.filter((item) => item !== slug);
       }
-      if (prev.length >= 2) {
-        return [prev[0], el];
+      if (prev.length >= MAX_TEAM_SIZE) {
+        return [...prev.slice(0, MAX_TEAM_SIZE - 1), slug];
       }
-      return [...prev, el];
+      return [...prev, slug];
     });
   };
 
-  const makeLead = (el: ElementType) => {
-    setSavedNotice(false);
+  const makeLead = (slug: PokemonSlug) => {
     setDraft((prev) => {
-      if (!prev.includes(el)) {
+      if (!prev.includes(slug)) {
         return prev;
       }
-      return [el, ...prev.filter((item) => item !== el)];
+      return [slug, ...prev.filter((item) => item !== slug)];
     });
   };
 
   const handleSave = () => {
-    commitSquad(draft);
-    setSavedNotice(true);
+    const elements: ElementType[] = Array.from(
+      new Set(
+        draft.map(
+          (slug) => PLAYABLE_POKEMON_BY_SLUG[slug]?.elementTag ?? "Fire"
+        )
+      )
+    ).slice(0, 2);
+
+    commitSquad(elements, draft);
+    // Close the Squad Swap dialog right after confirming the new team
+    closeModal("squad-saved");
   };
 
   return (
     <div
       role="dialog"
-      aria-label="Prof. Cedar's Lab — Squad Swap"
-      className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/70 p-4"
+      aria-modal="true"
+      aria-labelledby="squad-swap-title"
+      className="absolute inset-0 z-30 flex items-center justify-center bg-[#080d0b]/82 p-3 sm:p-4 overscroll-contain"
     >
-      <div className="gba-frame flex w-full max-w-xl flex-col gap-3 rounded-lg p-4">
-        <div className="flex items-center justify-between border-b border-slate-700 pb-2">
+      <div className="gba-frame flex max-h-[94%] w-full max-w-2xl flex-col gap-3 rounded-xl p-4 sm:p-5">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-2.5">
           <div>
-            <h2 className="font-pixel pixel-32 text-sky-300">
-              Prof. Cedar&apos;s Lab — Squad Swap
+            <h2
+              id="squad-swap-title"
+              className="font-pixel pixel-32 text-[var(--color-ink)]"
+            >
+              Research Lab — Team Builder
             </h2>
-            <p className="font-mono text-xs text-slate-400">
-              Select up to 2 active creatures. Matchups: Fire &gt; Grass &gt;
-              Water &gt; Fire (Electric counters Water).
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--color-ink-muted)]">
+              Build a confidential team of up to 3 Pokémon. Changes are never leaked to town rivals.
             </p>
           </div>
           <button
             type="button"
             onClick={() => closeModal("squad-modal-close")}
-            className="gba-btn rounded border-slate-500 bg-slate-800 px-2.5 py-0.5 font-pixel pixel-16 text-slate-200 hover:bg-slate-700"
+            aria-label="Close Team Builder"
+            className="gba-btn min-h-[32px] rounded-lg border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
           >
             Esc
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {CREATURE_ORDER.map((el) => {
-            const meta = CREATURES[el];
-            const index = draft.indexOf(el);
-            const isSelected = index !== -1;
-            const isLead = index === 0;
+        {/* Selected Team Preview Strip */}
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-3 py-2">
+          <span className="text-[11px] font-semibold text-[var(--color-ink-dim)]">
+            Selected ({draft.length}/{MAX_TEAM_SIZE}):
+          </span>
+          {draft.map((slug, idx) => {
+            const mon = PLAYABLE_POKEMON_BY_SLUG[slug];
+            if (!mon) return null;
+            return (
+              <div
+                key={slug}
+                className="flex items-center gap-1.5 rounded-md border border-[var(--color-brass)]/50 bg-[var(--color-surface)] px-2 py-0.5"
+              >
+                <img
+                  src={mon.iconSprite}
+                  alt={mon.name}
+                  width={24}
+                  height={24}
+                  className="pixelated h-6 w-6 shrink-0"
+                />
+                <span className="text-xs font-semibold text-[var(--color-ink)]">
+                  {mon.name}
+                </span>
+                <span className="font-mono text-[10px] text-[#f1d18a]">
+                  {idx === 0 ? "LEAD" : `#${idx + 1}`}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {FILTER_TABS.map((tab) => {
+            const active = filter === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(tab)}
+                className={`min-h-[30px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                  active
+                    ? "border-[var(--color-brass)] bg-[var(--color-brass-soft)] text-[#f1d18a]"
+                    : "border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] text-[var(--color-ink-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
+                }`}
+              >
+                {tab}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Scrollable 16-Pokémon Grid */}
+        <div className="grid max-h-[260px] grid-cols-1 gap-2 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2">
+          {visibleRoster.map((mon) => {
+            const slotIdx = draft.indexOf(mon.slug);
+            const isSelected = slotIdx !== -1;
+            const isLead = slotIdx === 0;
 
             return (
               <div
-                key={el}
-                className={`flex items-center justify-between gap-2 rounded border-2 p-2.5 transition ${
+                key={mon.slug}
+                className={`flex items-center justify-between gap-2 rounded-lg border p-2 transition-colors ${
                   isSelected
-                    ? `${meta.ringClass} bg-slate-900`
-                    : "border-slate-700 bg-slate-950/80 hover:border-slate-500"
+                    ? "border-[var(--color-brass)] bg-[var(--color-surface-elevated)]"
+                    : "border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] hover:border-[var(--color-border-strong)]"
                 }`}
               >
                 <button
                   type="button"
-                  onClick={() => toggleCreature(el)}
-                  className="flex flex-1 items-center gap-2.5 text-left"
+                  aria-pressed={isSelected}
+                  onClick={() => togglePokemon(mon.slug)}
+                  className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                 >
                   <img
-                    src={meta.iconPath}
-                    alt={meta.name}
-                    width={64}
-                    height={64}
-                    className="pixelated h-16 w-16 shrink-0 rounded border border-slate-700 bg-slate-950 p-1"
+                    src={mon.frontSprite}
+                    alt={mon.name}
+                    width={48}
+                    height={48}
+                    className="pixelated h-12 w-12 shrink-0 rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-0.5"
                   />
-                  <div className="flex flex-col gap-0.5">
+                  <div className="min-w-0 flex-1 leading-tight">
                     <div className="flex items-center gap-1.5">
-                      <span className={`font-pixel pixel-32 ${meta.textClass}`}>
-                        {meta.name}
+                      <span className="truncate text-sm font-semibold text-[var(--color-ink)]">
+                        {mon.name}
+                      </span>
+                      <span className="font-mono text-[10px] text-[var(--color-ink-dim)]">
+                        Lv{mon.level}
                       </span>
                       {isLead ? (
-                        <span className="rounded bg-amber-500/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-200">
+                        <span className="rounded bg-[var(--color-brass-soft)] px-1 py-0.5 font-mono text-[9px] font-semibold text-[#f1d18a]">
                           LEAD
                         </span>
                       ) : isSelected ? (
-                        <span className="rounded bg-sky-500/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-sky-200">
-                          #2
+                        <span className="rounded bg-[var(--color-surface)] px-1 py-0.5 font-mono text-[9px] font-semibold text-[var(--color-ink-muted)]">
+                          #{slotIdx + 1}
                         </span>
                       ) : null}
                     </div>
-                    <span className="font-mono text-[11px] text-slate-300">
-                      {meta.species}
-                    </span>
-                    <span className="font-mono text-[10px] text-slate-400">
-                      Strong vs {meta.strongAgainst} &middot; Weak vs{" "}
-                      {meta.weakAgainst}
-                    </span>
+                    <div className="text-[11px] font-medium text-[var(--color-ink-muted)]">
+                      {mon.types.join(" / ")}
+                    </div>
+                    <div className="truncate text-[10px] text-[var(--color-ink-dim)]">
+                      Strong vs {mon.strongAgainst}
+                    </div>
                   </div>
                 </button>
 
                 {isSelected && !isLead ? (
                   <button
                     type="button"
-                    onClick={() => makeLead(el)}
-                    className="rounded border border-amber-400/60 bg-amber-950/70 px-2 py-1 font-mono text-[10px] text-amber-200 hover:bg-amber-900"
+                    onClick={() => makeLead(mon.slug)}
+                    className="min-h-[28px] shrink-0 rounded-md border border-[var(--color-brass)]/60 bg-[var(--color-brass-soft)] px-2 py-0.5 text-[10px] font-semibold text-[#f1d18a] transition-colors hover:bg-[var(--color-brass)]/25"
                   >
-                    Set Lead
+                    Lead
                   </button>
                 ) : null}
               </div>
@@ -150,27 +244,21 @@ export default function SquadSwapModal() {
           })}
         </div>
 
-        {savedNotice ? (
-          <div className="rounded border border-emerald-500/60 bg-emerald-950/70 px-3 py-1.5 font-mono text-xs text-emerald-200">
-            Updated secretly at Prof. Cedar&apos;s Lab ({draft.join(" + ")}).
-          </div>
-        ) : null}
-
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-700 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border-subtle)] pt-2.5">
           <button
             type="button"
             onClick={returnToDialogue}
-            className="gba-btn rounded border-slate-500 bg-slate-800 px-3 py-1 font-pixel pixel-16 text-slate-200 hover:bg-slate-700"
+            className="gba-btn min-h-[36px] rounded-lg border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
           >
-            &larr; Back to Cedar
+            &larr; Back to Prof. Cedar
           </button>
 
           <button
             type="button"
             onClick={handleSave}
-            className="gba-btn rounded border-emerald-400 bg-emerald-800 px-4 py-1 font-pixel pixel-16 text-emerald-50 hover:bg-emerald-700"
+            className="gba-btn min-h-[36px] rounded-lg border-[var(--color-verdant)]/70 bg-[#234d39] px-4 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[#2b5f46]"
           >
-            Confirm Secret Squad
+            Confirm Team &amp; Close
           </button>
         </div>
       </div>

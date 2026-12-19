@@ -246,9 +246,21 @@ export class TownScene extends Phaser.Scene {
     const onAudioPlay = ({ key, volume }: GameEventMap["audio-play"]) => {
       this.playSfx(key, volume);
     };
+    const isSoundManagerReady = (): boolean => {
+      if (!this.sound) {
+        return false;
+      }
+      if (this.sound instanceof Phaser.Sound.WebAudioSoundManager) {
+        return Boolean(this.sound.masterMuteNode && this.sound.context);
+      }
+      return true;
+    };
+
     const onMuteChanged = ({ muted }: GameEventMap["audio-mute-changed"]) => {
       this.isMuted = muted;
-      this.sound.setMute(muted);
+      if (isSoundManagerReady()) {
+        this.sound.setMute(muted);
+      }
       this.townMusic?.setMuted(muted);
     };
 
@@ -270,9 +282,19 @@ export class TownScene extends Phaser.Scene {
       this.townMusic.start();
     }
 
-    // 6. Clean up all external listeners & subscriptions on SHUTDOWN
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.sound.off(Phaser.Sound.Events.UNLOCKED, onSoundUnlocked);
+    // 6. Clean up all external listeners & subscriptions on SHUTDOWN and DESTROY
+    // (game.destroy(true) emits DESTROY without emitting SHUTDOWN first in Phaser 4)
+    let cleanedUp = false;
+    const cleanup = () => {
+      if (cleanedUp) {
+        return;
+      }
+      cleanedUp = true;
+
+      this.events.off(Phaser.Scenes.Events.SHUTDOWN, cleanup);
+      this.events.off(Phaser.Scenes.Events.DESTROY, cleanup);
+
+      this.sound?.off(Phaser.Sound.Events.UNLOCKED, onSoundUnlocked);
       this.townMusic?.stop();
       this.townMusic = null;
 
@@ -301,8 +323,13 @@ export class TownScene extends Phaser.Scene {
       }
       this.activeEmotes.clear();
 
-      this.input.keyboard?.clearCaptures();
-    });
+      if (this.input?.keyboard?.manager) {
+        this.input.keyboard.clearCaptures();
+      }
+    };
+
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, cleanup);
+    this.events.once(Phaser.Scenes.Events.DESTROY, cleanup);
 
     EventBus.emit("scene-ready", { scene: SCENE_KEYS.TOWN });
   }
@@ -623,7 +650,13 @@ export class TownScene extends Phaser.Scene {
   }
 
   private playSfx(key: AudioKey, volume = 0.65): void {
-    if (this.isMuted || this.sound.mute) {
+    if (
+      this.isMuted ||
+      !this.sound ||
+      (this.sound instanceof Phaser.Sound.WebAudioSoundManager &&
+        (!this.sound.masterMuteNode || !this.sound.context)) ||
+      this.sound.mute
+    ) {
       return;
     }
     if (!this.cache.audio.exists(key)) {

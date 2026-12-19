@@ -9,12 +9,43 @@ export type TimeOfDay = "Morning" | "Afternoon" | "Evening";
 
 export type ActionId =
   | "NONE"
-  | "ISSUE_LEAGUE_PASS"
-  | "SWAP_SQUAD"
+  | "SHOW_SHOP_ITEMS"
   | "OPEN_SHOP"
+  | "BUY_ITEM"
+  | "SELL_ITEM"
   | "APPLY_DISCOUNT"
+  | "GET_TEAM_INFO"
+  | "SWAP_SQUAD"
+  | "ISSUE_LEAGUE_PASS"
   | "START_GYM_BATTLE"
+  | "START_RIVAL_BATTLE"
   | "GRANT_BADGE";
+
+export interface ActionParams {
+  itemId?: ItemId;
+  quantity?: number;
+  battleNpcId?: NpcId;
+}
+
+export interface TeamMemberSummary {
+  name: string;
+  level: number;
+  types: string[];
+  maxHp: number;
+  moves: string[];
+  icon: string;
+}
+
+export interface TransactionReceipt {
+  kind: "BUY" | "SELL";
+  itemId: ItemId;
+  itemName: string;
+  quantity: number;
+  unitPrice: number;
+  totalGold: number;
+}
+
+export type AiSource = "gemini-4" | "mock-fallback";
 
 export type UiMode =
   | "OVERWORLD"
@@ -47,6 +78,32 @@ export interface DialogueMessage {
   blocked?: boolean;
 }
 
+export type PlayerBattleArchetype =
+  | "HYPER_AGGRO"
+  | "SETUP_SWEEPER"
+  | "POTION_STALLER"
+  | "TACTICAL_PIVOT"
+  | "TYPE_SPECIALIST"
+  | "BALANCED";
+
+export interface PlayerBattleProfile {
+  sampleBattles: number;
+  totalTurnsObserved: number;
+  archetype: PlayerBattleArchetype;
+  dominantMoveType: string;
+  moveTypeDistribution: Record<string, number>;
+  physicalRatio: number;
+  specialRatio: number;
+  statusSetupRatio: number;
+  itemUseRate: number;
+  totalItemsUsed: number;
+  avgHealHpThreshold: number;
+  switchRate: number;
+  revealedSpecies: string[];
+  summary: string;
+  lastUpdatedAt: string;
+}
+
 export interface RumorSeed {
   id: string;
   originNpc: NpcId;
@@ -54,6 +111,8 @@ export interface RumorSeed {
   rawQuote: string;
   createdAt: string;
   timeOfDay: TimeOfDay;
+  kind?: "DIALOGUE_BLUFF" | "BATTLE_SCOUTING";
+  scoutingProfile?: PlayerBattleProfile;
 }
 
 export interface RumorHandoff {
@@ -73,6 +132,7 @@ export interface GuardrailLogEntry {
   timestamp: string;
   npcId: NpcId;
   proposedAction: ActionId;
+  actionParams?: ActionParams;
   executedAction: ActionId;
   status: "ALLOWED" | "BLOCKED";
   reason: string;
@@ -90,9 +150,12 @@ export interface ReasoningTraceEntry {
   trust_delta: number;
   raw_trust_delta: number;
   proposed_action: ActionId;
+  action_params?: ActionParams;
   executed_action: ActionId;
   guardrail_status: "ALLOWED" | "BLOCKED";
   rumor_seed: RumorSeed | null;
+  source?: AiSource;
+  modelUsed?: string;
 }
 
 export interface WorldStateDiffEntry {
@@ -107,6 +170,7 @@ export interface NpcRuntimeState {
   heardRumors: string[];
   memoryNotes: string[];
   recentDialogue: DialogueMessage[];
+  knownPlayerBattleProfile?: PlayerBattleProfile | null;
 }
 
 export interface WorldState {
@@ -117,6 +181,8 @@ export interface WorldState {
   badgeEarned: boolean;
   townReputation: number;
   squad: ElementType[];
+  /** Optional exact species slugs for the player's squad (defaults from `squad` if unset) */
+  squadSpecies?: string[];
   inventory: Record<ItemId, number>;
   martPriceMultipliers: Record<ItemId, number>;
   gymCounterLead: ElementType;
@@ -135,6 +201,7 @@ export interface TurnProposal {
   internal_thought: string;
   trust_delta: number;
   proposed_action: ActionId;
+  action_params?: ActionParams;
   rumor_seed: RumorSeed | null;
   emote?: EmoteKind;
   sfxKey: AudioKey;
@@ -144,10 +211,18 @@ export interface TurnResult {
   world: WorldState;
   reply: string;
   executedAction: ActionId;
+  executedParams?: ActionParams;
+  teamInfo?: {
+    ownerLabel: string;
+    members: TeamMemberSummary[];
+  };
+  receipt?: TransactionReceipt;
   guardrailEntry: GuardrailLogEntry;
   reasoningEntry: ReasoningTraceEntry;
   emote?: EmoteKind;
   sfxKey: AudioKey;
+  source?: AiSource;
+  modelUsed?: string;
 }
 
 /** Phase 2 swap seam contract for /api/gossip */
@@ -156,4 +231,6 @@ export interface GossipWaveResult {
   handoffs: RumorHandoff[];
   diff: WorldStateDiffEntry[];
   edgesForPhaser: Array<{ from: NpcId; to: NpcId; emote?: EmoteKind }>;
+  source?: AiSource;
+  modelUsed?: string;
 }

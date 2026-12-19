@@ -42,6 +42,48 @@
       "sourceUrl": "https://phaser.io/skills/v4.3.0",
       "wellKnownDigest": "sha256:d2034cb9e67ac74a025f7f584bf90b4276184af5b58edc6e88add52fae849166"
     },
+    "gemini-api-cli": {
+      "commit": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+      "computedHash": "a3554cb44d3bb6fb86900c14b586daadbe2c0fb75474de510831f87ecb634b21",
+      "skillPath": "skills/gemini-api-cli/SKILL.md",
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github"
+    },
+    "gemini-api-dev": {
+      "commit": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+      "computedHash": "5bc1314f484d47bcce05c7ad47a2f77709756a2bf57a93c663842306d78be429",
+      "skillPath": "skills/gemini-api-dev/SKILL.md",
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github"
+    },
+    "gemini-embeddings-rag": {
+      "commit": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+      "computedHash": "febf68b3a0e21035a6c94e837d3d5adceb4dd7a6e9d88fc33a77ddcf34c08399",
+      "skillPath": "skills/gemini-embeddings-rag/SKILL.md",
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github"
+    },
+    "gemini-live-api-dev": {
+      "commit": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+      "computedHash": "0fa2066f023dbb4ba0bce1a6a59802217a98cd64b35e9f295f9551a8fce4f560",
+      "skillPath": "skills/gemini-live-api-dev/SKILL.md",
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github"
+    },
+    "gemini-omni-flash-api": {
+      "commit": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+      "computedHash": "dfee9df3834e5598ce58d0019456428da6e00a4fbb74cda654f475c527dbee4e",
+      "skillPath": "skills/gemini-omni-flash-api/SKILL.md",
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github"
+    },
+    "genie-4-live-world": {
+      "commit": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+      "computedHash": "dbfed744eb5c8f3c3d39a6ddc349f8444d33a7e9bedb88f664e8bcd41eb136a4",
+      "skillPath": "skills/genie-4-live-world/SKILL.md",
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github"
+    },
     "graphics-and-shapes": {
       "computedHash": "61baf4c1d11d4547eb98898573e0908f9c0d45ca8e4d81383911db42989531b7",
       "source": "phaser.io",
@@ -130,6 +172,13 @@
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
       "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     }

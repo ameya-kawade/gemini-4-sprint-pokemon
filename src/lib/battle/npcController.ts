@@ -1,45 +1,24 @@
-import { getActivePokemon } from "@/lib/battle/battleSelectors";
-import type { BattleAction, BattleState } from "@/types/battle";
+import { AdaptiveSoftmaxNpcController } from "@/lib/battle/softmaxNpcController";
+import type { BattleAction, BattleState, NpcDecisionTrace } from "@/types/battle";
+import type { NpcId, PlayerBattleProfile } from "@/types/game";
 
 export interface INpcController {
   selectAction(state: BattleState): BattleAction;
   selectForcedSwitchIndex(state: BattleState): number;
+  getLastDecisionTrace?: () => NpcDecisionTrace | null;
 }
 
-/**
- * Placeholder NPC controller.
- * Reads the full unified BattleState (both `state.npc` and `state.player`)
- * and selects a valid move with remaining PP.
- */
-export class PlaceholderNpcController implements INpcController {
-  selectAction(state: BattleState): BattleAction {
-    // TODO: Replace with AI or deterministic heuristic engine:
-    // - Inspect `state.npc.bag` for POTION / REVIVE / X-Items when HP is low or teammates are fainted
-    // - Score type matchups against `getActivePokemon(state.player)`
-    // - Switch out when facing an unfavorable matchup and healthy bench options exist
-    const npcActive = getActivePokemon(state.npc);
-    const validIndices = npcActive.moves
-      .map((move, idx) => ({ move, idx }))
-      .filter((entry) => entry.move.currentPp > 0);
-
-    if (validIndices.length === 0) {
-      return { type: "USE_MOVE", moveIndex: 0 };
-    }
-
-    const picked =
-      validIndices[(state.turnNumber + validIndices.length - 1) % validIndices.length];
-    return { type: "USE_MOVE", moveIndex: picked.idx };
-  }
-
-  selectForcedSwitchIndex(state: BattleState): number {
-    // TODO: Replace with AI or deterministic heuristic engine to pick best counter against player's active Pokémon
-    const nextIdx = state.npc.party.findIndex(
-      (mon, idx) =>
-        idx !== state.npc.activePartyIndex && !mon.isFainted && mon.currentHp > 0
-    );
-    return nextIdx >= 0 ? nextIdx : 0;
-  }
+export function createAdaptiveControllerForNpc(
+  npcId: NpcId,
+  scoutedProfile?: PlayerBattleProfile | null
+): AdaptiveSoftmaxNpcController {
+  // Rival Kai is flashier/cockier (tau=0.55); Leader Astra is razor-sharp (tau=0.35 -> ~0.27 when scouted)
+  const baseTemperature = npcId === "npc-kai" ? 0.55 : 0.35;
+  return new AdaptiveSoftmaxNpcController({
+    temperature: baseTemperature,
+    scoutedProfile: scoutedProfile ?? null,
+  });
 }
 
 export const defaultNpcController: INpcController =
-  new PlaceholderNpcController();
+  new AdaptiveSoftmaxNpcController({ temperature: 0.38 });

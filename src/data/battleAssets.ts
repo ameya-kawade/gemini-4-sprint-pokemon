@@ -1,3 +1,12 @@
+export function getPokemonSpritePaths(type: string, slug: string) {
+  const base = `/assets/pokemon/${type}/${slug}`;
+  return {
+    front: `${base}/front.png`,
+    back: `${base}/back.png`,
+    icon: `${base}/icon.png`,
+  } as const;
+}
+
 export const BATTLE_ASSETS = {
   background: "/assets/creatures/battle-bg.png",
   trainers: {
@@ -6,46 +15,27 @@ export const BATTLE_ASSETS = {
     kaiFront: "/assets/battle/trainers/kai-front.png",
   },
   sprites: {
-    cinder: {
-      front: "/assets/battle/sprites/cinder-front.png",
-      back: "/assets/battle/sprites/cinder-back.png",
-      icon: "/assets/battle/sprites/cinder-icon.png",
-    },
-    magmadon: {
-      front: "/assets/battle/sprites/magmadon-front.png",
-      back: "/assets/battle/sprites/magmadon-back.png",
-      icon: "/assets/battle/sprites/magmadon-icon.png",
-    },
-    brookfin: {
-      front: "/assets/battle/sprites/brookfin-front.png",
-      back: "/assets/battle/sprites/brookfin-back.png",
-      icon: "/assets/battle/sprites/brookfin-icon.png",
-    },
-    tidecrest: {
-      front: "/assets/battle/sprites/tidecrest-front.png",
-      back: "/assets/battle/sprites/tidecrest-back.png",
-      icon: "/assets/battle/sprites/tidecrest-icon.png",
-    },
-    sprout: {
-      front: "/assets/battle/sprites/sprout-front.png",
-      back: "/assets/battle/sprites/sprout-back.png",
-      icon: "/assets/battle/sprites/sprout-icon.png",
-    },
-    leafclaw: {
-      front: "/assets/battle/sprites/leafclaw-front.png",
-      back: "/assets/battle/sprites/leafclaw-back.png",
-      icon: "/assets/battle/sprites/leafclaw-icon.png",
-    },
-    voltviper: {
-      front: "/assets/battle/sprites/voltviper-front.png",
-      back: "/assets/battle/sprites/voltviper-back.png",
-      icon: "/assets/battle/sprites/voltviper-icon.png",
-    },
-    capybash: {
-      front: "/assets/battle/sprites/capybash-front.png",
-      back: "/assets/battle/sprites/capybash-back.png",
-      icon: "/assets/battle/sprites/capybash-icon.png",
-    },
+    // Fire
+    charizard: getPokemonSpritePaths("fire", "charizard"),
+    ninetales: getPokemonSpritePaths("fire", "ninetales"),
+    flareon: getPokemonSpritePaths("fire", "flareon"),
+    // Water
+    poliwrath: getPokemonSpritePaths("water", "poliwrath"),
+    lapras: getPokemonSpritePaths("ice", "lapras"),
+    horsea: getPokemonSpritePaths("water", "horsea"),
+    tentacool: getPokemonSpritePaths("water", "tentacool"),
+    // Grass
+    bulbasaur: getPokemonSpritePaths("grass", "bulbasaur"),
+    venusaur: getPokemonSpritePaths("grass", "venusaur"),
+    exeggutor: getPokemonSpritePaths("grass", "exeggutor"),
+    // Electric
+    raichu: getPokemonSpritePaths("electric", "raichu"),
+    electabuzz: getPokemonSpritePaths("electric", "electabuzz"),
+    zapdos: getPokemonSpritePaths("electric", "zapdos"),
+    // Special / Coverage
+    gengar: getPokemonSpritePaths("ghost", "gengar"),
+    dragonite: getPokemonSpritePaths("dragon", "dragonite"),
+    rhydon: getPokemonSpritePaths("rock", "rhydon"),
   },
   vfx: {
     waterJet: "/assets/battle/vfx/vfx-water-jet.png",

@@ -15,9 +15,13 @@ import { useGameStore } from "@/store/useGameStore";
 const PhaserTown = dynamic(() => import("@/components/PhaserTown"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[480px] w-full items-center justify-center rounded-lg border-2 border-slate-700 bg-slate-900 sm:h-[540px]">
-      <span className="font-pixel pixel-32 text-emerald-300">
-        Loading Town...
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex h-[480px] w-full items-center justify-center rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] sm:h-[540px]"
+    >
+      <span className="font-pixel pixel-32 text-[var(--color-ink-muted)]">
+        Loading Verdant Town…
       </span>
     </div>
   ),
@@ -73,9 +77,13 @@ export default function HomePage() {
   }, [mode]);
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-[1440px] flex-col gap-3 p-3 lg:flex-row lg:items-stretch lg:p-4">
-      {/* Left Pane (~65%): Top HUD + Phaser Canvas + Overlaid GBA Modals + Footer */}
-      <section className="flex w-full flex-col gap-2.5 lg:w-[65%]">
+    <main className="mx-auto flex min-h-screen w-full max-w-[1440px] flex-col gap-4 p-3 lg:flex-row lg:items-stretch lg:p-5">
+      {/* Left Pane (~65%): HUD + Playable Town Viewport + Controls Footer */}
+      <section
+        id="main-viewport"
+        aria-label="Town Overworld"
+        className="flex w-full flex-col gap-3 lg:w-[65%]"
+      >
         <TopHudBar />
 
         <div className="relative w-full">
@@ -87,58 +95,81 @@ export default function HomePage() {
           <GymBattleModal />
         </div>
 
-        <footer className="relative flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-300">
-          <div className="flex flex-wrap items-center gap-3">
-            <span>
-              <strong className="text-emerald-300">Move:</strong> WASD / Arrows
+        <footer className="relative flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-3.5 py-2 text-xs text-[var(--color-ink-muted)]">
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="flex items-center gap-1.5">
+              <kbd className="rounded border border-[var(--color-border-strong)] bg-[var(--color-surface-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-ink)]">
+                WASD
+              </kbd>
+              <span>/ Arrows to move</span>
             </span>
-            <span>
-              <strong className="text-emerald-300">Talk:</strong> E / Space / Enter
+            <span className="flex items-center gap-1.5">
+              <kbd className="rounded border border-[var(--color-border-strong)] bg-[var(--color-surface-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-ink)]">
+                E
+              </kbd>
+              <span>or</span>
+              <kbd className="rounded border border-[var(--color-border-strong)] bg-[var(--color-surface-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-ink)]">
+                Space
+              </kbd>
+              <span>to talk</span>
             </span>
-            <span>
-              <strong className="text-emerald-300">Close:</strong> Esc
+            <span className="flex items-center gap-1.5">
+              <kbd className="rounded border border-[var(--color-border-strong)] bg-[var(--color-surface-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-ink)]">
+                Esc
+              </kbd>
+              <span>to close</span>
             </span>
           </div>
 
           <div className="relative">
             <button
               type="button"
+              aria-expanded={creditsOpen}
+              aria-controls="asset-credits-popover"
               onClick={() => setCreditsOpen((prev) => !prev)}
-              className="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-[11px] text-slate-300 hover:border-slate-500 hover:text-slate-100"
+              className="rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-muted)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
             >
-              Credits (CC BY / CC0)
+              Credits
             </button>
 
             {creditsOpen ? (
-              <div className="absolute right-0 bottom-8 z-40 w-80 rounded-md border-2 border-slate-600 bg-slate-950 p-3 font-mono text-[11px] text-slate-300 shadow-2xl">
-                <div className="mb-1.5 flex items-center justify-between border-b border-slate-800 pb-1">
-                  <span className="font-bold text-emerald-300">
-                    Asset Credits (CREDITS.md)
+              <div
+                id="asset-credits-popover"
+                role="region"
+                aria-label="Asset Credits"
+                className="cartridge-panel absolute right-0 bottom-10 z-40 w-80 rounded-xl p-3.5 text-xs text-[var(--color-ink-muted)]"
+              >
+                <div className="mb-2 flex items-center justify-between border-b border-[var(--color-border-subtle)] pb-1.5">
+                  <span className="font-semibold text-[var(--color-ink)]">
+                    Asset Credits
                   </span>
                   <button
                     type="button"
+                    aria-label="Close credits"
                     onClick={() => setCreditsOpen(false)}
-                    className="text-slate-400 hover:text-slate-100"
+                    className="rounded px-1.5 py-0.5 text-sm text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-ink)]"
                   >
                     &times;
                   </button>
                 </div>
-                <ul className="flex flex-col gap-1">
+                <ul className="flex flex-col gap-1.5 leading-relaxed">
                   <li>
-                    <strong className="text-slate-100">scarloxy</strong> &mdash;
-                    MPWSP01 tileset, sprites, creatures &amp; battle BG
+                    <strong className="text-[var(--color-ink)]">scarloxy</strong>{" "}
+                    &mdash; MPWSP01 tileset, sprites &amp; battle backdrop
                   </li>
                   <li>
-                    <strong className="text-slate-100">khurdbeen</strong> &mdash;
-                    Pixel Emotes &amp; Speech Bubbles Free (CC0)
+                    <strong className="text-[var(--color-ink)]">khurdbeen</strong>{" "}
+                    &mdash; Pixel Emotes &amp; Speech Bubbles (CC0)
                   </li>
                   <li>
-                    <strong className="text-slate-100">Daniel Linssen</strong>{" "}
-                    &mdash; m5x7 pixel font
+                    <strong className="text-[var(--color-ink)]">
+                      Daniel Linssen
+                    </strong>{" "}
+                    &mdash; m5x7 pixel display font
                   </li>
                   <li>
-                    <strong className="text-slate-100">Kenney</strong> &mdash;
-                    Interface Sounds 1.0 (CC0)
+                    <strong className="text-[var(--color-ink)]">Kenney</strong>{" "}
+                    &mdash; Interface Sounds 1.0 (CC0)
                   </li>
                 </ul>
               </div>
@@ -147,8 +178,8 @@ export default function HomePage() {
         </footer>
       </section>
 
-      {/* Right Pane (~35%): 3-Tab Live Inspector */}
-      <section className="flex w-full lg:w-[35%]">
+      {/* Right Pane (~35%): Field Journal / Live AI Inspector */}
+      <section aria-label="Town Intelligence Inspector" className="flex w-full lg:w-[35%]">
         <InspectorPanel />
       </section>
     </main>

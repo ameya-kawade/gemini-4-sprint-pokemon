@@ -26,17 +26,47 @@ export const STAT_LABELS: Record<StatKey, string> = {
 };
 
 const SUPER_EFFECTIVE: Record<string, string[]> = {
-  FIRE: ["GRASS"],
-  WATER: ["FIRE"],
-  GRASS: ["WATER"],
-  ELECTRIC: ["WATER"],
+  FIRE: ["GRASS", "BUG", "ICE", "STEEL"],
+  WATER: ["FIRE", "GROUND", "ROCK"],
+  GRASS: ["WATER", "GROUND", "ROCK"],
+  ELECTRIC: ["WATER", "FLYING"],
+  FLYING: ["GRASS", "FIGHTING", "BUG"],
+  FIGHTING: ["NORMAL", "ICE", "ROCK", "STEEL", "DARK"],
+  POISON: ["GRASS"],
+  STEEL: ["ICE", "ROCK"],
+  ICE: ["GRASS", "GROUND", "FLYING", "DRAGON"],
+  PSYCHIC: ["FIGHTING", "POISON"],
+  GHOST: ["PSYCHIC", "GHOST"],
+  GROUND: ["FIRE", "ELECTRIC", "POISON", "ROCK", "STEEL"],
+  ROCK: ["FIRE", "ICE", "FLYING", "BUG"],
+  DRAGON: ["DRAGON"],
 };
 
 const NOT_VERY_EFFECTIVE: Record<string, string[]> = {
-  FIRE: ["WATER", "FIRE"],
-  WATER: ["GRASS", "WATER"],
-  GRASS: ["FIRE", "GRASS"],
-  ELECTRIC: ["GRASS", "ELECTRIC"],
+  FIRE: ["WATER", "FIRE", "ROCK", "DRAGON"],
+  WATER: ["GRASS", "WATER", "DRAGON"],
+  GRASS: ["FIRE", "GRASS", "POISON", "FLYING", "BUG", "DRAGON", "STEEL"],
+  ELECTRIC: ["GRASS", "ELECTRIC", "DRAGON"],
+  FLYING: ["ELECTRIC", "ROCK", "STEEL"],
+  FIGHTING: ["POISON", "FLYING", "PSYCHIC", "BUG"],
+  POISON: ["POISON", "GROUND", "ROCK", "GHOST"],
+  STEEL: ["FIRE", "WATER", "ELECTRIC", "STEEL"],
+  ICE: ["FIRE", "WATER", "ICE", "STEEL"],
+  PSYCHIC: ["PSYCHIC", "STEEL"],
+  GHOST: ["DARK", "STEEL"],
+  GROUND: ["GRASS", "BUG"],
+  ROCK: ["FIGHTING", "GROUND", "STEEL"],
+  DRAGON: ["STEEL"],
+};
+
+const NO_EFFECT: Record<string, string[]> = {
+  NORMAL: ["GHOST"],
+  ELECTRIC: ["GROUND"],
+  FIGHTING: ["GHOST"],
+  POISON: ["STEEL"],
+  GHOST: ["NORMAL"],
+  GROUND: ["FLYING"],
+  PSYCHIC: ["DARK"],
 };
 
 export function getTypeEffectiveness(
@@ -48,6 +78,10 @@ export function getTypeEffectiveness(
 
   for (const dTypeRaw of defenderTypes) {
     const dType = dTypeRaw.toUpperCase();
+    if (NO_EFFECT[mType]?.includes(dType)) {
+      multiplier = 0;
+      break;
+    }
     if (SUPER_EFFECTIVE[mType]?.includes(dType)) {
       multiplier *= 2;
     } else if (NOT_VERY_EFFECTIVE[mType]?.includes(dType)) {
@@ -56,7 +90,9 @@ export function getTypeEffectiveness(
   }
 
   let message: string | null = null;
-  if (multiplier > 1) {
+  if (multiplier === 0) {
+    message = "It doesn't affect the foe...";
+  } else if (multiplier > 1) {
     message = "It's super effective!";
   } else if (multiplier < 1) {
     message = "It's not very effective...";
@@ -88,6 +124,10 @@ export function calculateDamage(
   const baseDamage = ((levelFactor * move.power * (atkStat / Math.max(1, defStat))) / 50) + 2;
   const stab = attacker.types.includes(move.type.toUpperCase()) ? 1.5 : 1.0;
   const { multiplier, message } = getTypeEffectiveness(move.type, defender.types);
+
+  if (multiplier === 0) {
+    return { damage: 0, effectivenessMessage: message };
+  }
 
   const finalDamage = Math.max(
     1,

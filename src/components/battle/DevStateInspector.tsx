@@ -15,6 +15,7 @@ export default function DevStateInspector({
   onResetBattle,
 }: DevStateInspectorProps) {
   const battle = useBattleStore((s) => s.battle);
+  const lastNpcDecision = useBattleStore((s) => s.lastNpcDecision);
   const isAnimating = useBattleStore((s) => s.isAnimating);
   const debugDealDamage = useBattleStore((s) => s.debugDealDamage);
   const debugFaintPokemon = useBattleStore((s) => s.debugFaintPokemon);
@@ -43,57 +44,85 @@ export default function DevStateInspector({
   };
 
   return (
-    <section className="w-full rounded-lg border-2 border-slate-700 bg-slate-900/95 font-mono text-xs text-slate-200 shadow-xl">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+    <section
+      aria-label="Battle AI and State Inspector"
+      className="cartridge-panel w-full rounded-xl text-xs text-[var(--color-ink)]"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5">
         <button
           type="button"
+          aria-expanded={open}
+          aria-controls="dev-battle-inspector-body"
           onClick={() => setOpen((prev) => !prev)}
-          className="flex items-center gap-2 text-left font-bold uppercase tracking-wider text-emerald-300 hover:text-emerald-200"
+          className="flex min-h-[32px] flex-wrap items-center gap-2 text-left text-xs font-semibold text-[var(--color-ink)] transition-colors hover:text-[#f1d18a]"
         >
-          <span>{open ? "▼" : "▶"}</span>
-          <span>Dev / AI State Inspector</span>
-          <span className="rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-[10px] font-normal text-slate-300">
-            Phase: {battle.phase} | Turn {battle.turnNumber}
+          <span aria-hidden="true" className="text-[var(--color-ink-dim)]">
+            {open ? "▼" : "▶"}
           </span>
+          <span>Battle AI Inspector</span>
+          <span className="rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-2 py-0.5 font-mono text-[11px] font-normal text-[var(--color-ink-muted)] tabular-nums">
+            {battle.phase} &middot; Turn {battle.turnNumber}
+          </span>
+          {lastNpcDecision ? (
+            <span
+              className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums ${
+                lastNpcDecision.outplayTag
+                  ? "border-[var(--color-brass)]/50 bg-[var(--color-brass-soft)] text-[#f1d18a]"
+                  : lastNpcDecision.usedScoutingProfile
+                    ? "border-[var(--color-verdant)]/45 bg-[var(--color-verdant-soft)] text-[#a9e8c8]"
+                    : "border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] text-[var(--color-ink-muted)]"
+              }`}
+            >
+              Softmax τ={lastNpcDecision.temperature}{" "}
+              {lastNpcDecision.outplayTag
+                ? `· ${lastNpcDecision.outplayTag}`
+                : lastNpcDecision.usedScoutingProfile
+                  ? `· Scouted (${lastNpcDecision.archetypeCountered})`
+                  : "· Unscouted"}
+            </span>
+          ) : null}
         </button>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             disabled={isAnimating}
             onClick={() => debugDealDamage("PLAYER", 15)}
-            className="rounded border border-amber-500/50 bg-amber-950/70 px-2 py-0.5 text-[11px] text-amber-200 hover:bg-amber-900/80 disabled:opacity-40"
+            className="min-h-[30px] rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-2 py-1 font-mono text-[11px] text-[var(--color-ink-muted)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)] disabled:opacity-40"
           >
-            -15 Player HP
+            -15 HP
           </button>
           <button
             type="button"
             disabled={isAnimating}
             onClick={() => debugFaintPokemon("PLAYER", 1)}
-            className="rounded border border-rose-500/50 bg-rose-950/70 px-2 py-0.5 text-[11px] text-rose-200 hover:bg-rose-900/80 disabled:opacity-40"
+            className="min-h-[30px] rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-2 py-1 font-mono text-[11px] text-[var(--color-ink-muted)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)] disabled:opacity-40"
           >
-            Faint Bench #2 (Test Revive)
+            Faint Bench #2
           </button>
           <button
             type="button"
             disabled={isAnimating}
             onClick={() => debugModifyStatStage("PLAYER", "atk", 1)}
-            className="rounded border border-sky-500/50 bg-sky-950/70 px-2 py-0.5 text-[11px] text-sky-200 hover:bg-sky-900/80 disabled:opacity-40"
+            className="min-h-[30px] rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-2 py-1 font-mono text-[11px] text-[var(--color-ink-muted)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)] disabled:opacity-40"
           >
-            +1 Player ATK
+            +1 ATK
           </button>
           <button
             type="button"
             onClick={onResetBattle}
-            className="rounded border border-slate-600 bg-slate-800 px-2 py-0.5 text-[11px] text-slate-200 hover:bg-slate-700"
+            className="min-h-[30px] rounded-md border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-ink)] transition-colors hover:bg-[#23342e]"
           >
-            Reset Battle
+            Reset
           </button>
         </div>
       </div>
 
       {open ? (
-        <div className="flex flex-col gap-3 border-t border-slate-800 p-3">
+        <div
+          id="dev-battle-inspector-body"
+          className="flex flex-col gap-3 border-t border-[var(--color-border-subtle)] p-3.5"
+        >
           <div className="flex items-center justify-between gap-2">
             <div className="flex gap-1.5">
               <button
@@ -132,7 +161,84 @@ export default function DevStateInspector({
           </div>
 
           {viewMode === "SUMMARY" ? (
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="flex flex-col gap-3">
+              {/* Softmax NPC Decision Probability Breakdown */}
+              <div className="rounded border border-sky-500/35 bg-slate-950/85 p-2.5">
+                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1">
+                  <span className="font-bold text-sky-300">
+                    ADAPTIVE SOFTMAX AI ({battle.npc.aiProfile ?? "softmax"})
+                  </span>
+                  {lastNpcDecision ? (
+                    <span className="text-[11px] text-slate-300">
+                      Turn {lastNpcDecision.turn} &middot; τ=
+                      {lastNpcDecision.temperature} &middot; Picked{" "}
+                      <strong className="text-emerald-300">
+                        {lastNpcDecision.chosenLabel} (
+                        {Math.round(lastNpcDecision.chosenProbability * 100)}%)
+                      </strong>
+                    </span>
+                  ) : (
+                    <span className="text-[11px] text-slate-500">
+                      Execute Turn 1 to inspect Softmax action probabilities
+                    </span>
+                  )}
+                </div>
+
+                {lastNpcDecision ? (
+                  <div className="flex flex-col gap-1.5">
+                    {lastNpcDecision.candidates.map((cand) => {
+                      const pct = Math.round(cand.probability * 1000) / 10;
+                      const isChosen =
+                        cand.label === lastNpcDecision.chosenLabel;
+                      const isOutplay = cand.reasonTag.startsWith("Outplay:");
+                      return (
+                        <div key={cand.label} className="flex flex-col gap-0.5">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span
+                              className={
+                                isChosen
+                                  ? "font-bold text-emerald-300"
+                                  : "text-slate-300"
+                              }
+                            >
+                              {isChosen ? "▶ " : ""}
+                              {cand.label}
+                            </span>
+                            <div className="flex items-center gap-2">
+                              <span
+                                className={`rounded px-1 py-0.2 text-[10px] ${
+                                  isOutplay
+                                    ? "bg-amber-500/25 font-bold text-amber-200"
+                                    : "bg-slate-800 text-slate-400"
+                                }`}
+                              >
+                                {cand.reasonTag}
+                              </span>
+                              <span className="w-24 text-right text-[10px] text-slate-300">
+                                U={cand.utility.toFixed(2)} | {pct.toFixed(1)}%
+                              </span>
+                            </div>
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden rounded bg-slate-800">
+                            <div
+                              className={`h-full transition-all ${
+                                isOutplay
+                                  ? "bg-amber-400"
+                                  : isChosen
+                                    ? "bg-emerald-400"
+                                    : "bg-sky-500/70"
+                              }`}
+                              style={{ width: `${Math.max(2, pct)}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {/* Player State Card */}
               <div className="rounded border border-emerald-500/30 bg-slate-950/80 p-2.5">
                 <div className="mb-1.5 flex items-center justify-between border-b border-slate-800 pb-1">
@@ -221,6 +327,7 @@ export default function DevStateInspector({
                     .map((i) => `${i.name} x${i.quantity}`)
                     .join(", ")}
                 </div>
+              </div>
               </div>
             </div>
           ) : (

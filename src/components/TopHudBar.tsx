@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { CREATURES } from "@/data/catalog";
+import {
+  PLAYABLE_POKEMON_BY_SLUG,
+  resolvePlayerSquadSpecies,
+} from "@/data/battlePresets";
 import { useGameStore } from "@/store/useGameStore";
 import type { TimeOfDay } from "@/types/game";
 
 const TIME_DOT_CLASS: Record<TimeOfDay, string> = {
-  Morning: "bg-amber-300",
-  Afternoon: "bg-sky-300",
-  Evening: "bg-indigo-400",
+  Morning: "bg-[#e5b85b]",
+  Afternoon: "bg-[#6db8c4]",
+  Evening: "bg-[#8d8cd6]",
 };
 
 export default function TopHudBar() {
@@ -20,7 +23,8 @@ export default function TopHudBar() {
   const leaguePass = useGameStore((s) => s.world.leaguePass);
   const badgeEarned = useGameStore((s) => s.world.badgeEarned);
   const townReputation = useGameStore((s) => s.world.townReputation);
-  const squad = useGameStore((s) => s.world.squad);
+  const world = useGameStore((s) => s.world);
+  const squadSlugs = resolvePlayerSquadSpecies(world);
   const pendingCount = useGameStore((s) => s.world.pendingRumorSeeds.length);
 
   const advanceTimeOfDay = useGameStore((s) => s.advanceTimeOfDay);
@@ -29,67 +33,83 @@ export default function TopHudBar() {
   const isModalOpen = mode !== "OVERWORLD";
 
   return (
-    <header className="flex w-full flex-col gap-2 rounded-lg border-2 border-slate-700 bg-slate-900/95 px-3 py-2.5 shadow-lg">
-      {/* Row 1: Title, Time of Day + Advance button, Mute */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <span className="font-pixel pixel-32 text-emerald-300">
+    <header className="cartridge-panel flex w-full flex-col gap-3 rounded-xl px-4 py-3">
+      {/* Row 1: Brand Title, Time Status, and Primary Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="font-pixel pixel-32 tracking-wide text-[var(--color-ink)]">
             BADGE &amp; BLUFF
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded border border-slate-700 bg-slate-950 px-2.5 py-1 font-mono text-xs text-slate-200">
+          </h1>
+
+          <span
+            className="inline-flex items-center gap-2 rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-muted)]"
+            aria-label={`Time of day: ${timeOfDay}`}
+          >
             <span
               className={`h-2 w-2 rounded-full ${TIME_DOT_CLASS[timeOfDay]}`}
               aria-hidden="true"
             />
             {timeOfDay}
           </span>
+
           {pendingCount > 0 ? (
-            <span className="rounded border border-sky-500/60 bg-sky-950/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-200">
-              {pendingCount} Rumor{pendingCount > 1 ? "s" : ""} Queued
+            <span
+              aria-live="polite"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-brass)]/45 bg-[var(--color-brass-soft)] px-2.5 py-1 text-xs font-semibold text-[#f1d18a] tabular-nums"
+            >
+              {pendingCount} rumor{pendingCount > 1 ? "s" : ""} queued
             </span>
           ) : null}
         </div>
 
-        <div className="flex items-center gap-2">
+        <nav aria-label="Game controls" className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={isModalOpen || isBusy}
+            onClick={(e) => {
+              if (e.detail > 0) e.currentTarget.blur();
+              void advanceTimeOfDay();
+            }}
+            title={
+              isModalOpen
+                ? "Close active dialog before advancing time of day"
+                : "Propagate town rumors and advance time of day"
+            }
+            className="gba-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border-[var(--color-brass)]/75 bg-[#2a3f38] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-brass)] hover:bg-[#334d44] disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <span>Advance Time</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+
           <Link
             href="/battle"
-            className="gba-btn inline-flex items-center gap-1.5 rounded border-amber-400 bg-amber-800/85 px-3 py-1 font-pixel pixel-16 text-amber-50 hover:bg-amber-700"
+            className="gba-btn inline-flex min-h-[36px] items-center rounded-lg border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink-muted)] hover:bg-[#23342e]"
           >
-            <span>Battle Arena</span>
+            Battle Arena
           </Link>
 
           <button
             type="button"
-            disabled={isModalOpen || isBusy}
-            onClick={advanceTimeOfDay}
-            title={
-              isModalOpen
-                ? "Close active modal before advancing time of day"
-                : "Propagate town rumors and advance time of day"
-            }
-            className="gba-btn inline-flex items-center gap-1.5 rounded border-sky-400 bg-sky-900/80 px-3 py-1 font-pixel pixel-16 text-sky-100 hover:bg-sky-800 disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <span>Advance Time of Day</span>
-            <span aria-hidden="true">&rarr;</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => toggleMuted()}
-            aria-label={muted ? "Unmute audio" : "Mute audio"}
-            className={`gba-btn inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-xs ${
+            onClick={(e) => {
+              if (e.detail > 0) e.currentTarget.blur();
+              toggleMuted();
+            }}
+            aria-pressed={muted}
+            aria-label={muted ? "Unmute game audio" : "Mute game audio"}
+            className={`gba-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
               muted
-                ? "border-rose-500/70 bg-rose-950/70 text-rose-200"
-                : "border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700"
+                ? "border-[var(--color-cinnabar)]/70 bg-[var(--color-cinnabar-soft)] text-[#f5b4aa]"
+                : "border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] text-[var(--color-ink-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
             }`}
           >
             {muted ? (
               <svg
-                className="h-3.5 w-3.5"
+                className="h-3.5 w-3.5 shrink-0"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={2}
+                aria-hidden="true"
               >
                 <path d="M11 5L6 9H2v6h4l5 4V5z" />
                 <line x1="23" y1="9" x2="17" y2="15" />
@@ -97,83 +117,95 @@ export default function TopHudBar() {
               </svg>
             ) : (
               <svg
-                className="h-3.5 w-3.5"
+                className="h-3.5 w-3.5 shrink-0"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={2}
+                aria-hidden="true"
               >
                 <path d="M11 5L6 9H2v6h4l5 4V5z" />
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
               </svg>
             )}
-            <span>{muted ? "Muted" : "SFX On"}</span>
+            <span>{muted ? "Muted" : "Sound On"}</span>
           </button>
-        </div>
+        </nav>
       </div>
 
-      {/* Row 2: Player Status Pills + Active Squad Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-2">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-          <span className="rounded border border-amber-500/50 bg-amber-950/60 px-2.5 py-1 text-amber-200">
-            Gold: <strong className="text-amber-100">{gold}G</strong>
-          </span>
+      {/* Row 2: Player Progress Readout + Secret Squad Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border-subtle)] pt-2.5">
+        <dl className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs">
+          <div className="flex items-baseline gap-1.5">
+            <dt className="text-[var(--color-ink-dim)]">Gold</dt>
+            <dd className="font-mono font-semibold text-[#ecd08a] tabular-nums">
+              {gold}G
+            </dd>
+          </div>
 
-          <span
-            className={`rounded border px-2.5 py-1 ${
-              leaguePass
-                ? "border-emerald-500/60 bg-emerald-950/70 text-emerald-200"
-                : "border-slate-700 bg-slate-950 text-slate-400"
-            }`}
-          >
-            League Pass:{" "}
-            <strong>{leaguePass ? "Active" : "Locked"}</strong>
-          </span>
+          <div className="flex items-baseline gap-1.5">
+            <dt className="text-[var(--color-ink-dim)]">League Pass</dt>
+            <dd
+              className={`font-semibold ${
+                leaguePass
+                  ? "text-[var(--color-verdant)]"
+                  : "text-[var(--color-ink-muted)]"
+              }`}
+            >
+              {leaguePass ? "Active" : "Locked"}
+            </dd>
+          </div>
 
-          <span
-            className={`rounded border px-2.5 py-1 ${
-              badgeEarned
-                ? "border-emerald-400 bg-emerald-900/70 text-emerald-100"
-                : "border-slate-700 bg-slate-950 text-slate-400"
-            }`}
-          >
-            Verdant Badge:{" "}
-            <strong>{badgeEarned ? "Earned" : "Locked"}</strong>
-          </span>
+          <div className="flex items-baseline gap-1.5">
+            <dt className="text-[var(--color-ink-dim)]">Verdant Badge</dt>
+            <dd
+              className={`font-semibold ${
+                badgeEarned
+                  ? "text-[#ecd08a]"
+                  : "text-[var(--color-ink-muted)]"
+              }`}
+            >
+              {badgeEarned ? "Earned" : "Locked"}
+            </dd>
+          </div>
 
-          <span className="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-300">
-            Town Rep: <strong className="text-slate-100">{townReputation}</strong>
-          </span>
-        </div>
+          <div className="flex items-baseline gap-1.5">
+            <dt className="text-[var(--color-ink-dim)]">Reputation</dt>
+            <dd className="font-mono font-semibold text-[var(--color-ink)] tabular-nums">
+              {townReputation}
+            </dd>
+          </div>
+        </dl>
 
-        {/* Active Squad Strip */}
+        {/* Active Secret Squad Strip */}
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Squad:
+          <span className="text-xs font-medium text-[var(--color-ink-dim)]">
+            Squad
           </span>
-          <div className="flex items-center gap-1.5">
-            {squad.map((el, index) => {
-              const meta = CREATURES[el];
+          <div className="flex flex-wrap items-center gap-1.5">
+            {squadSlugs.map((slug, index) => {
+              const meta = PLAYABLE_POKEMON_BY_SLUG[slug];
+              if (!meta) return null;
               return (
                 <div
-                  key={el}
-                  className={`flex items-center gap-1.5 rounded border px-2 py-0.5 ${meta.badgeClass}`}
+                  key={slug}
+                  className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-2 py-1"
                 >
                   <img
-                    src={meta.iconPath}
-                    alt={meta.name}
-                    width={32}
-                    height={32}
-                    className="pixelated h-8 w-8 shrink-0"
+                    src={meta.iconSprite}
+                    alt={`${meta.name} (${meta.types.join("/")})`}
+                    width={26}
+                    height={26}
+                    className="pixelated h-6 w-6 shrink-0"
                   />
                   <div className="flex flex-col leading-tight">
-                    <span className="font-pixel pixel-16">{meta.name}</span>
-                    {index === 0 ? (
-                      <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber-200">
-                        Lead
-                      </span>
-                    ) : null}
+                    <span className="text-xs font-semibold text-[var(--color-ink)]">
+                      {meta.name}
+                    </span>
+                    <span className="text-[10px] text-[var(--color-ink-muted)]">
+                      {index === 0 ? `${meta.elementTag} · Lead` : meta.elementTag}
+                    </span>
                   </div>
                 </div>
               );

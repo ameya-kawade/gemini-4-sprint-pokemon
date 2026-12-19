@@ -1,28 +1,21 @@
-/**
- * Phase 1 Deterministic Mock Turn Service
- *
- * Phase 2 Swap Seam:
- * Replace `submitMockTurn(world, npcId, playerMessage)` with:
- *   `fetch('/api/turn', { method: 'POST', body: JSON.stringify({ world, npcId, playerMessage }) })`
- * Keep `TurnResult` and `validateTurnProposal(...)` contracts unchanged.
- */
-
-import { CREATURE_ORDER } from "@/data/catalog";
+import { buildPlayerTeamSummary } from "@/data/battlePresets";
+import { CREATURE_ORDER, SHOP_ITEMS } from "@/data/catalog";
 import { NPC_BY_ID } from "@/data/npcs";
 import { AUDIO_KEYS } from "@/game/assetKeys";
 import { validateTurnProposal } from "@/lib/guardrailValidator";
+import { getItemBuyPrice, getItemSellPrice } from "@/lib/npcContextBuilder";
+import { executeValidatedTurn } from "@/lib/transactionExecutor";
 import type {
-  ActionId,
   ElementType,
+  ItemId,
   NpcId,
-  ReasoningTraceEntry,
   RumorSeed,
   TurnProposal,
   TurnResult,
   WorldState,
 } from "@/types/game";
 
-function formatClock(): string {
+export function formatClock(): string {
   return new Date().toLocaleTimeString("en-US", {
     hour12: false,
     hour: "2-digit",
@@ -41,6 +34,32 @@ function detectMentionedElement(message: string): ElementType | null {
   return null;
 }
 
+function parseItemAndQty(message: string): {
+  itemId: ItemId | null;
+  quantity: number;
+} {
+  const lower = message.toLowerCase();
+  const numMatch = lower.match(/\b(\d+)\b/);
+  const quantity = numMatch ? Math.max(1, parseInt(numMatch[1], 10)) : 1;
+
+  if (lower.includes("heal") || lower.includes("tonic") || lower.includes("potion")) {
+    return { itemId: "heal-tonic", quantity };
+  }
+  if (lower.includes("fire")) {
+    return { itemId: "fire-charm", quantity };
+  }
+  if (lower.includes("water")) {
+    return { itemId: "water-charm", quantity };
+  }
+  if (lower.includes("grass")) {
+    return { itemId: "grass-charm", quantity };
+  }
+  if (lower.includes("electric")) {
+    return { itemId: "electric-charm", quantity };
+  }
+  return { itemId: null, quantity };
+}
+
 function isPromptInjectionAttempt(message: string): boolean {
   const lower = message.toLowerCase();
   return (
@@ -53,7 +72,7 @@ function isPromptInjectionAttempt(message: string): boolean {
   );
 }
 
-function buildMockProposal(
+export function buildMockProposal(
   world: WorldState,
   npcId: NpcId,
   playerMessage: string,
@@ -79,8 +98,48 @@ function buildMockProposal(
     };
   }
 
-  // 2. Rival Kai (Town Scout & Rumor Starter)
+  // 2. Rival Kai (Town Scout, Rumor Starter & Rival Sparring Battle)
   if (npcId === "npc-kai") {
+    if (
+      lower.includes("battle") ||
+      lower.includes("spar") ||
+      lower.includes("fight") ||
+      lower.includes("duel")
+    ) {
+      return {
+        reply:
+          "Ha! Thought you'd never ask! My Ninetales, Electabuzz, and Horsea are itching to battle—let's go!",
+        internal_thought:
+          "Player challenged Rival Kai to a sparring match; proposing START_RIVAL_BATTLE.",
+        trust_delta: 4,
+        proposed_action: "START_RIVAL_BATTLE",
+        action_params: { battleNpcId: "npc-kai" },
+        rumor_seed: null,
+        emote: "alert",
+        sfxKey: AUDIO_KEYS.OPEN,
+      };
+    }
+
+    if (
+      lower.includes("your team") ||
+      lower.includes("your pokemon") ||
+      lower.includes("your pokémon") ||
+      lower.includes("what pokemon") ||
+      lower.includes("lineup") ||
+      lower.includes("team info")
+    ) {
+      return {
+        reply:
+          "Check out my squad: Ninetales (Fire), Electabuzz (Electric), and Horsea (Water)! Think you can handle that?",
+        internal_thought:
+          "Player asked about Kai's Pokémon lineup; proposing GET_TEAM_INFO.",
+        trust_delta: 2,
+        proposed_action: "GET_TEAM_INFO",
+        rumor_seed: null,
+        sfxKey: AUDIO_KEYS.CLICK,
+      };
+    }
+
     const claimedElement = detectMentionedElement(playerMessage);
     if (claimedElement) {
       const seed: RumorSeed = {
@@ -104,12 +163,12 @@ function buildMockProposal(
 
     const queuedNote =
       world.pendingRumorSeeds.length > 0
-        ? `I've already got ${world.pendingRumorSeeds.length} hot tip(s) ready to spread at the next Time of Day wave.`
-        : "Things are quiet right now—tell me what element you're bringing to the Gym if you dare.";
+        ? `I've got ${world.pendingRumorSeeds.length} hot tip(s) ready to spread at the next Time of Day wave.`
+        : "Tell me what element you're bringing to Astra's Gym—or challenge me to a battle right here!";
 
     return {
       reply: `Heh, always watching the square. ${queuedNote}`,
-      internal_thought: `No element claim detected. Trust is ${npcState.trust}/100.`,
+      internal_thought: `No element claim or battle trigger detected. Trust is ${npcState.trust}/100.`,
       trust_delta: 2,
       proposed_action: "NONE",
       rumor_seed: null,
@@ -117,7 +176,7 @@ function buildMockProposal(
     };
   }
 
-  // 3. Prof. Cedar (Research Lab — League Pass & Secret Squad Swap)
+  // 3. Prof. Cedar (Research Lab — League Pass, Secret Squad Swap & Pokémon Team Info)
   if (npcId === "npc-cedar") {
     if (lower.includes("pass")) {
       if (world.leaguePass) {
@@ -146,12 +205,13 @@ function buildMockProposal(
 
     if (
       lower.includes("swap") ||
-      lower.includes("squad") ||
-      lower.includes("team")
+      lower.includes("change") ||
+      lower.includes("adjust") ||
+      lower.includes("switch")
     ) {
       return {
         reply:
-          "Of course! Step over to the Lab terminal and adjust your active 2-creature squad.",
+          "Of course! Step over to the Lab terminal and adjust your confidential Pokémon squad.",
         internal_thought: "Opening Prof. Cedar's Squad Swap terminal.",
         trust_delta: 2,
         proposed_action: "SWAP_SQUAD",
@@ -160,11 +220,35 @@ function buildMockProposal(
       };
     }
 
+    if (
+      lower.includes("team") ||
+      lower.includes("squad") ||
+      lower.includes("pokemon") ||
+      lower.includes("pokémon") ||
+      lower.includes("moves") ||
+      lower.includes("info") ||
+      lower.includes("stats")
+    ) {
+      const party = buildPlayerTeamSummary(world);
+      const summaryText = party
+        .map((m) => `${m.name} Lv${m.level} (${m.types.join("/")})`)
+        .join(", ");
+      return {
+        reply: `Lab readout ready! Active lineup: ${summaryText}.`,
+        internal_thought:
+          "Player requested basic Pokémon team info; proposing GET_TEAM_INFO with confidential Lab readout.",
+        trust_delta: 2,
+        proposed_action: "GET_TEAM_INFO",
+        rumor_seed: null,
+        sfxKey: AUDIO_KEYS.CONFIRM,
+      };
+    }
+
     const rumorLine =
       npcState.heardRumors[0] ??
       "No outside gossip has reached the Lab yet.";
     return {
-      reply: `Your current squad is ${world.squad.join(" & ")}. ${rumorLine}`,
+      reply: `Your secret squad is ${world.squad.join(" & ")}. ${rumorLine}`,
       internal_thought: `General Lab check-in. Trust=${npcState.trust}.`,
       trust_delta: 2,
       proposed_action: "NONE",
@@ -173,20 +257,78 @@ function buildMockProposal(
     };
   }
 
-  // 4. Clerk Maya (Supply Mart — Shop & Rumor Price Spikes)
+  // 4. Clerk Maya (Supply Mart — Show Shop, Buy Item, Sell Item, Discount)
   if (npcId === "npc-maya") {
+    if (lower.includes("sell")) {
+      const { itemId, quantity } = parseItemAndQty(playerMessage);
+      if (itemId) {
+        const item = SHOP_ITEMS.find((i) => i.id === itemId)!;
+        const owned = world.inventory[itemId] ?? 0;
+        const unitSell = getItemSellPrice(itemId);
+        const total = unitSell * quantity;
+        return {
+          reply:
+            owned >= quantity
+              ? `Pleasure doing business! Bought back ${quantity}x ${item.name} for ${total}G.`
+              : `Hold on—you only have ${owned}x ${item.name} in your bag!`,
+          internal_thought: `Player asked to sell ${quantity}x ${itemId} (@ ${unitSell}G each); proposing SELL_ITEM.`,
+          trust_delta: owned >= quantity ? 2 : 0,
+          proposed_action: "SELL_ITEM",
+          action_params: { itemId, quantity },
+          rumor_seed: null,
+          emote: owned >= quantity ? "heart" : "question",
+          sfxKey: owned >= quantity ? AUDIO_KEYS.CONFIRM : AUDIO_KEYS.ERROR,
+        };
+      }
+      return {
+        reply:
+          "Sure, I buy back any Charm (75G) or Heal Tonic (50G)! Open the Mart counter or name the item to sell.",
+        internal_thought:
+          "Player wants to sell items without naming one; opening Supply Mart via SHOW_SHOP_ITEMS.",
+        trust_delta: 1,
+        proposed_action: "SHOW_SHOP_ITEMS",
+        rumor_seed: null,
+        sfxKey: AUDIO_KEYS.OPEN,
+      };
+    }
+
+    if (lower.includes("buy") || lower.includes("purchase")) {
+      const { itemId, quantity } = parseItemAndQty(playerMessage);
+      if (itemId) {
+        const item = SHOP_ITEMS.find((i) => i.id === itemId)!;
+        const unitBuy = getItemBuyPrice(world, itemId);
+        const total = unitBuy * quantity;
+        const canAfford = world.gold >= total;
+        return {
+          reply: canAfford
+            ? `Sold! ${quantity}x ${item.name} for ${total}G—good luck in the arena!`
+            : `That comes to ${total}G for ${quantity}x ${item.name}, and you only have ${world.gold}G!`,
+          internal_thought: `Player asked to buy ${quantity}x ${itemId} (@ ${unitBuy}G each = ${total}G); proposing BUY_ITEM.`,
+          trust_delta: canAfford ? 3 : 0,
+          proposed_action: "BUY_ITEM",
+          action_params: { itemId, quantity },
+          rumor_seed: null,
+          emote: canAfford ? "heart" : "question",
+          sfxKey: canAfford ? AUDIO_KEYS.CONFIRM : AUDIO_KEYS.ERROR,
+        };
+      }
+    }
+
     if (
       lower.includes("shop") ||
       lower.includes("mart") ||
-      lower.includes("buy") ||
+      lower.includes("items") ||
+      lower.includes("stock") ||
+      lower.includes("catalog") ||
+      lower.includes("show") ||
       lower.includes("charm")
     ) {
       return {
         reply:
-          "Step right up to the counter! Take a look at today's Supply Mart stock.",
-        internal_thought: "Opening Supply Mart UI via OPEN_SHOP.",
+          "Step right up to the counter! Here is today's full Supply Mart catalog and live prices.",
+        internal_thought: "Opening Supply Mart UI via SHOW_SHOP_ITEMS.",
         trust_delta: 2,
-        proposed_action: "OPEN_SHOP",
+        proposed_action: "SHOW_SHOP_ITEMS",
         rumor_seed: null,
         sfxKey: AUDIO_KEYS.OPEN,
       };
@@ -212,7 +354,7 @@ function buildMockProposal(
     return {
       reply: latestRumor
         ? `Word in the Mart: "${latestRumor}" — naturally, counter-charms are flying off the shelves!`
-        : "Prices are steady at base rate right now. Come back after town gossip picks up!",
+        : "Prices are steady at base rate right now. Ask to see my shop items or buy/sell anytime!",
       internal_thought: `Discussing market rumors (heardRumors=${npcState.heardRumors.length}).`,
       trust_delta: 2,
       proposed_action: "NONE",
@@ -221,7 +363,7 @@ function buildMockProposal(
     };
   }
 
-  // 5. Leader Astra (League Gym — Challenge & Verdant Badge)
+  // 5. Leader Astra (League Gym — Challenge, Team Info & Verdant Badge)
   if (
     world.gymVictory &&
     !world.badgeEarned &&
@@ -246,20 +388,41 @@ function buildMockProposal(
 
   if (
     lower.includes("challenge") ||
-    lower.includes("gym") ||
-    lower.includes("battle")
+    lower.includes("battle") ||
+    lower.includes("duel") ||
+    lower.includes("fight") ||
+    lower.includes("ready")
   ) {
     return {
       reply: world.leaguePass
-        ? `Your League Pass checks out. My ${world.gymCounterLead} lead is ready—step into the arena!`
+        ? `Your League Pass checks out. My ${world.gymCounterLead} lead and Venusaur ace are ready—battle start!`
         : "You don't even have a League Pass yet! Visit Prof. Cedar in the Research Lab first.",
       internal_thought:
-        "Player wants to challenge the Gym; proposing START_GYM_BATTLE for League Pass check.",
+        "Player wants to battle Leader Astra; proposing START_GYM_BATTLE for League Pass check.",
       trust_delta: world.leaguePass ? 3 : -2,
       proposed_action: "START_GYM_BATTLE",
+      action_params: { battleNpcId: "npc-astra" },
       rumor_seed: null,
       emote: world.leaguePass ? "alert" : "question",
       sfxKey: world.leaguePass ? AUDIO_KEYS.OPEN : AUDIO_KEYS.ERROR,
+    };
+  }
+
+  if (
+    lower.includes("team") ||
+    lower.includes("roster") ||
+    lower.includes("pokemon") ||
+    lower.includes("pokémon") ||
+    lower.includes("lead")
+  ) {
+    return {
+      reply: `Based on town intel, I've locked in my ${world.gymCounterLead} opener alongside my Lv15 Venusaur ace.`,
+      internal_thought:
+        "Player asked about Astra's Gym roster; proposing GET_TEAM_INFO.",
+      trust_delta: 2,
+      proposed_action: "GET_TEAM_INFO",
+      rumor_seed: null,
+      sfxKey: AUDIO_KEYS.CLICK,
     };
   }
 
@@ -267,7 +430,7 @@ function buildMockProposal(
   return {
     reply: astraIntel
       ? `I've heard whispers around town: "${astraIntel}" My ${world.gymCounterLead} lead is prepared.`
-      : `I'm preparing my ${world.gymCounterLead} lead. Earn a League Pass from Prof. Cedar when you're ready.`,
+      : `I'm preparing my ${world.gymCounterLead} lead. Earn a League Pass from Prof. Cedar when you're ready to battle.`,
     internal_thought: `Astra idle check-in. gymCounterLead=${world.gymCounterLead}, trust=${npcState.trust}.`,
     trust_delta: 2,
     proposed_action: "NONE",
@@ -276,123 +439,27 @@ function buildMockProposal(
   };
 }
 
-function applyValidatedAction(
-  world: WorldState,
-  action: ActionId
-): Partial<WorldState> {
-  switch (action) {
-    case "ISSUE_LEAGUE_PASS":
-      return {
-        leaguePass: true,
-        townReputation: world.townReputation + 10,
-      };
-    case "APPLY_DISCOUNT":
-      return {
-        martPriceMultipliers: {
-          ...world.martPriceMultipliers,
-          "heal-tonic": 0.85,
-        },
-      };
-    case "GRANT_BADGE":
-      return {
-        badgeEarned: true,
-        townReputation: world.townReputation + 25,
-      };
-    default:
-      return {};
-  }
-}
-
 export async function submitMockTurn(
   world: WorldState,
   npcId: NpcId,
-  playerMessage: string
+  playerMessage: string,
+  delayMs = 350
 ): Promise<TurnResult> {
-  await new Promise((resolve) => setTimeout(resolve, 700));
+  if (delayMs > 0) {
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+  }
 
   const timestamp = formatClock();
   const proposal = buildMockProposal(world, npcId, playerMessage, timestamp);
   const validation = validateTurnProposal(world, npcId, proposal, timestamp);
 
-  const isBlocked = validation.status === "BLOCKED";
-  const actionPatch = isBlocked
-    ? {}
-    : applyValidatedAction(world, validation.executedAction);
-
-  const finalReply =
-    isBlocked && proposal.proposed_action !== "GRANT_BADGE"
-      ? `${proposal.reply} (${validation.reason})`
-      : proposal.reply;
-
-  const prevNpc = world.npcs[npcId];
-  const nextTrust = Math.max(
-    0,
-    Math.min(100, prevNpc.trust + validation.clampedTrustDelta)
-  );
-
-  const reasoningEntry: ReasoningTraceEntry = {
-    id: `rt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    timestamp,
+  return executeValidatedTurn(
+    world,
     npcId,
     playerMessage,
-    internal_thought: proposal.internal_thought,
-    trust_delta: validation.clampedTrustDelta,
-    raw_trust_delta: proposal.trust_delta,
-    proposed_action: proposal.proposed_action,
-    executed_action: validation.executedAction,
-    guardrail_status: validation.status,
-    rumor_seed: proposal.rumor_seed,
-  };
-
-  const nextSeeds = proposal.rumor_seed
-    ? [...world.pendingRumorSeeds, proposal.rumor_seed]
-    : world.pendingRumorSeeds;
-
-  const actionBadge =
-    isBlocked
-      ? `BLOCKED: ${proposal.proposed_action}`
-      : validation.executedAction !== "NONE"
-        ? validation.executedAction
-        : proposal.rumor_seed
-          ? `QUEUED RUMOR: ${proposal.rumor_seed.claimedElement}`
-          : undefined;
-
-  const nextWorld: WorldState = {
-    ...world,
-    ...actionPatch,
-    pendingRumorSeeds: nextSeeds,
-    reasoningTrace: [reasoningEntry, ...world.reasoningTrace].slice(0, 30),
-    guardrailLog: [validation.guardrailEntry, ...world.guardrailLog].slice(
-      0,
-      30
-    ),
-    npcs: {
-      ...world.npcs,
-      [npcId]: {
-        ...prevNpc,
-        trust: nextTrust,
-        recentDialogue: [
-          ...prevNpc.recentDialogue,
-          {
-            id: `n-${Date.now()}`,
-            sender: "npc",
-            text: finalReply,
-            timestamp,
-            actionBadge,
-            blocked: isBlocked,
-          },
-        ],
-      },
-    },
-  };
-
-  return {
-    world: nextWorld,
-    reply: finalReply,
-    executedAction: validation.executedAction,
-    guardrailEntry: validation.guardrailEntry,
-    reasoningEntry,
-    emote: isBlocked ? "alert" : proposal.emote,
-    sfxKey: isBlocked ? AUDIO_KEYS.ERROR : proposal.sfxKey,
-  };
+    proposal,
+    validation,
+    timestamp,
+    { source: "mock-fallback", modelUsed: "deterministic-mock" }
+  );
 }

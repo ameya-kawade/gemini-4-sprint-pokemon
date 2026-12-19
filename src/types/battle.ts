@@ -127,6 +127,36 @@ export interface BattleLogEntry {
   detail: string;
   hpDelta?: number;
   statChange?: { target: BattleSide; stat: StatKey; delta: number };
+  // Structured telemetry for Player Battle-Style Analyzer
+  moveId?: string;
+  moveType?: string;
+  moveCategory?: "PHYSICAL" | "SPECIAL" | "STATUS";
+  effectivenessMultiplier?: number;
+  itemId?: string;
+  itemEffectType?: ItemEffectType;
+  actorHpRatioBefore?: number;
+  switchedSpecies?: string;
+}
+
+export interface SoftmaxCandidateDebug {
+  label: string;
+  action: BattleAction;
+  utility: number;
+  probability: number;
+  reasonTag: string;
+  outplayCallout?: string;
+}
+
+export interface NpcDecisionTrace {
+  turn: number;
+  temperature: number;
+  usedScoutingProfile: boolean;
+  archetypeCountered?: string;
+  chosenLabel: string;
+  chosenProbability: number;
+  outplayTag?: string;
+  outplayCallout?: string;
+  candidates: SoftmaxCandidateDebug[];
 }
 
 export type AnimationEvent =

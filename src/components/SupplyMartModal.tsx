@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SHOP_ITEMS } from "@/data/catalog";
+import { getItemSellPrice } from "@/lib/npcContextBuilder";
 import { useGameStore } from "@/store/useGameStore";
 import type { ItemId } from "@/types/game";
 
@@ -12,56 +13,67 @@ export default function SupplyMartModal() {
   const multipliers = useGameStore((s) => s.world.martPriceMultipliers);
 
   const buyShopItem = useGameStore((s) => s.buyShopItem);
+  const sellShopItem = useGameStore((s) => s.sellShopItem);
   const returnToDialogue = useGameStore((s) => s.returnToDialogue);
   const closeModal = useGameStore((s) => s.closeModal);
 
-  const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(
-    null
-  );
+  const [feedback, setFeedback] = useState<{
+    ok: boolean;
+    message: string;
+  } | null>(null);
 
   if (mode !== "SHOP") {
     return null;
   }
 
   const handleBuy = (itemId: ItemId) => {
-    const result = buyShopItem(itemId);
-    setFeedback(result);
+    setFeedback(buyShopItem(itemId));
+  };
+
+  const handleSell = (itemId: ItemId) => {
+    setFeedback(sellShopItem(itemId));
   };
 
   return (
     <div
       role="dialog"
-      aria-label="Clerk Maya's Supply Mart"
-      className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/70 p-4"
+      aria-modal="true"
+      aria-labelledby="supply-mart-title"
+      className="absolute inset-0 z-30 flex items-center justify-center bg-[#080d0b]/80 p-4 overscroll-contain"
     >
-      <div className="gba-frame flex w-full max-w-xl flex-col gap-3 rounded-lg p-4">
-        <div className="flex items-center justify-between border-b border-slate-700 pb-2">
+      <div className="gba-frame flex w-full max-w-xl flex-col gap-3.5 rounded-xl p-5">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-3">
           <div>
-            <h2 className="font-pixel pixel-32 text-amber-300">
+            <h2
+              id="supply-mart-title"
+              className="font-pixel pixel-32 text-[var(--color-ink)]"
+            >
               Supply Mart — Clerk Maya
             </h2>
-            <p className="font-mono text-xs text-slate-400">
-              Prices react dynamically to town rumor waves and Merchant trust.
+            <p className="mt-1 text-xs leading-relaxed text-[var(--color-ink-muted)]">
+              Buy charms and tonics at live town rates, or sell owned items back at 50% base value.
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded border border-amber-500/60 bg-amber-950/80 px-2.5 py-1 font-mono text-xs font-bold text-amber-200">
+            <span className="rounded-md border border-[var(--color-brass)]/45 bg-[var(--color-brass-soft)] px-2.5 py-1 font-mono text-xs font-semibold text-[#f1d18a] tabular-nums">
               {gold}G
             </span>
             <button
               type="button"
               onClick={() => closeModal("shop-modal-close")}
-              className="gba-btn rounded border-slate-500 bg-slate-800 px-2.5 py-0.5 font-pixel pixel-16 text-slate-200 hover:bg-slate-700"
+              aria-label="Close Supply Mart"
+              className="gba-btn min-h-[32px] rounded-lg border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
             >
               Esc
             </button>
           </div>
         </div>
 
-        <div className="flex max-h-72 flex-col gap-2 overflow-y-auto pr-1">
+        <div className="flex max-h-72 flex-col divide-y divide-[var(--color-border-subtle)] overflow-y-auto overscroll-contain rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)]">
           {SHOP_ITEMS.map((item) => {
             const mult = multipliers[item.id] ?? 1;
             const livePrice = Math.round(item.basePrice * mult);
+            const sellPrice = getItemSellPrice(item.id);
             const pctDelta = Math.round((mult - 1) * 100);
             const owned = inventory[item.id] ?? 0;
             const canAfford = gold >= livePrice;
@@ -69,62 +81,60 @@ export default function SupplyMartModal() {
             return (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-3 rounded border border-slate-700 bg-slate-950/85 px-3 py-2"
+                className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5"
               >
-                <div className="flex items-center gap-2.5">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
                   <img
                     src={item.iconPath}
                     alt={item.name}
                     width={32}
                     height={32}
-                    className="pixelated h-8 w-8 shrink-0 rounded border border-slate-700 bg-slate-900 p-0.5"
+                    className="pixelated h-8 w-8 shrink-0 rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-0.5"
                   />
-                  <div className="flex flex-col">
+                  <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-pixel pixel-16 text-slate-100">
+                      <span className="text-sm font-semibold text-[var(--color-ink)]">
                         {item.name}
                       </span>
-                      <span className="font-mono text-[10px] text-slate-400">
-                        Owned: {owned}
+                      <span className="font-mono text-[11px] text-[var(--color-ink-dim)] tabular-nums">
+                        Owned: <strong className="text-[var(--color-ink-muted)]">{owned}</strong>
                       </span>
                       {pctDelta > 0 ? (
-                        <span className="rounded border border-rose-500/60 bg-rose-950/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-rose-200">
-                          +{pctDelta}% RUMOR SPIKE
+                        <span className="rounded bg-[var(--color-cinnabar-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#f5b4aa] tabular-nums">
+                          +{pctDelta}% surge
                         </span>
                       ) : pctDelta < 0 ? (
-                        <span className="rounded border border-emerald-500/60 bg-emerald-950/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-200">
-                          {pctDelta}% TRUST DISCOUNT
+                        <span className="rounded bg-[var(--color-verdant-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#a9e8c8] tabular-nums">
+                          {pctDelta}% discount
                         </span>
                       ) : null}
                     </div>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <p className="text-xs text-[var(--color-ink-muted)]">
                       {item.description}
-                    </span>
+                    </p>
                   </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2">
-                  <span
-                    className={`font-mono text-xs font-bold ${
-                      pctDelta > 0
-                        ? "text-rose-300"
-                        : pctDelta < 0
-                          ? "text-emerald-300"
-                          : "text-amber-200"
-                    }`}
-                  >
-                    {livePrice}G
-                  </span>
+                <div className="flex shrink-0 items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => handleBuy(item.id)}
-                    className={`gba-btn rounded px-3 py-1 font-pixel pixel-16 ${
+                    className={`gba-btn min-h-[34px] rounded-lg px-2.5 py-1 font-mono text-xs font-semibold tabular-nums ${
                       canAfford
-                        ? "border-emerald-400 bg-emerald-800 text-emerald-50 hover:bg-emerald-700"
-                        : "border-slate-600 bg-slate-800 text-slate-400 hover:bg-slate-700"
+                        ? "border-[var(--color-verdant)]/70 bg-[#234d39] text-[var(--color-ink)] hover:bg-[#2b5f46]"
+                        : "border-[var(--color-border-subtle)] bg-[var(--color-surface)] text-[var(--color-ink-dim)] hover:text-[var(--color-ink-muted)]"
                     }`}
                   >
-                    Buy
+                    Buy {livePrice}G
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={owned <= 0}
+                    onClick={() => handleSell(item.id)}
+                    className="gba-btn min-h-[34px] rounded-lg border-[var(--color-brass)]/55 bg-[var(--color-brass-soft)] px-2.5 py-1 font-mono text-xs font-semibold text-[#f1d18a] tabular-nums hover:bg-[var(--color-brass)]/25 disabled:cursor-not-allowed disabled:border-[var(--color-border-subtle)] disabled:bg-[var(--color-surface)] disabled:text-[var(--color-ink-dim)]"
+                  >
+                    Sell +{sellPrice}G
                   </button>
                 </div>
               </div>
@@ -134,26 +144,28 @@ export default function SupplyMartModal() {
 
         {feedback ? (
           <div
-            className={`rounded border px-3 py-1.5 font-mono text-xs ${
+            role="status"
+            aria-live="polite"
+            className={`rounded-lg border px-3 py-2 text-xs ${
               feedback.ok
-                ? "border-emerald-500/60 bg-emerald-950/70 text-emerald-200"
-                : "border-rose-500/60 bg-rose-950/70 text-rose-200"
+                ? "border-[var(--color-verdant)]/45 bg-[var(--color-verdant-soft)] text-[#a9e8c8]"
+                : "border-[var(--color-cinnabar)]/45 bg-[var(--color-cinnabar-soft)] text-[#f5b4aa]"
             }`}
           >
             {feedback.message}
           </div>
         ) : null}
 
-        <div className="flex items-center justify-between border-t border-slate-700 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border-subtle)] pt-3">
           <button
             type="button"
             onClick={returnToDialogue}
-            className="gba-btn rounded border-slate-500 bg-slate-800 px-3 py-1 font-pixel pixel-16 text-slate-200 hover:bg-slate-700"
+            className="gba-btn min-h-[36px] rounded-lg border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
           >
-            &larr; Back to Maya
+            &larr; Back to Clerk Maya
           </button>
-          <span className="font-mono text-[11px] text-slate-400">
-            Base Charm: 150G &middot; Heal Tonic: 100G
+          <span className="font-mono text-[11px] text-[var(--color-ink-dim)]">
+            Buy: live rate &middot; Sell: 50% base
           </span>
         </div>
       </div>

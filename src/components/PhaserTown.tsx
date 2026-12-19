@@ -59,7 +59,13 @@ export default function PhaserTown() {
   return (
     <div
       ref={containerRef}
-      className="pixelated relative flex h-[480px] w-full items-center justify-center overflow-hidden rounded-lg border-2 border-slate-700 bg-[#1a2e1a] shadow-2xl sm:h-[540px]"
+      aria-label="Verdant Town interactive overworld canvas"
+      onPointerDown={() => {
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+      }}
+      className="pixelated relative flex h-[480px] w-full items-center justify-center overflow-hidden rounded-xl border border-[var(--color-border-strong)] bg-[#142019] shadow-[0_16px_40px_-18px_rgba(0,0,0,0.85)] sm:h-[540px]"
     />
   );
 }
