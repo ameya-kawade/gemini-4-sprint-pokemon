@@ -1,0 +1,5 @@
+## Required Skills (Load Before Editing)
+- Before writing or modifying any Phaser code (`src/game/**`, tilemaps, sprites, animations, cameras, input, audio), read and follow the relevant installed skills: `phaser4-core`, `v4-new-features`, `game-setup-and-config`, `scenes`, `loading-assets`, `tilemaps`, `sprites-and-images`, `animations`, `cameras`, `scale-and-responsive`, `input-keyboard-mouse-touch`, `audio-and-sound`, `events-system`, `time-and-timers`, `tweens`, and `graphics-and-shapes`.
+- Before writing Next.js App Router files, `"use client"` boundaries, or React UI (`src/app/**`, `src/components/**`), read `next-best-practices` and `vercel-react-best-practices`.
+- Before styling modals, HUD panels, or layouts with Tailwind, read `tailwind-design-system`.
+- When uncertain about a Phaser API, verify against the skill file or `node_modules/phaser` types rather than assuming Phaser 3 signatures.

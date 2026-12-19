@@ -1,0 +1,138 @@
+{
+  "skills": {
+    "animations": {
+      "computedHash": "5021e3a0fece5a78ea6adb6d7d88cebc5cb1f535c27d2570ea0c5ad0e5213cf7",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:b54dbd317ce999298768226174d6664b76dc8d2afacc330e543fef9ac62ef75c"
+    },
+    "audio-and-sound": {
+      "computedHash": "d26ea31c6fcbebc260d2413bfbab3cb2c5e31ecc55cd4f097bdf0c652ec052fd",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:4f07698b400e35747d2e4c61bf87814fe1faffc074eaefd0d38dab4de92bc605"
+    },
+    "cameras": {
+      "computedHash": "6a1a1a24a5d9d6d9a75b5946b98260e9e233c028356599f222688a80df43567c",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:a5a1504da68955a9621853ac5fcc5cefec1548f335428fe35ed8228e1154a322"
+    },
+    "events-system": {
+      "computedHash": "a08c621304c7d52dd08b0e691876dbc6bb543d10a52ad1aa98d2dbde490d4daf",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:e1192cf0067909b5f2b6de0fe49cfa465c34016d1f3fb00930436499e9e0fb1c"
+    },
+    "filters-and-postfx": {
+      "computedHash": "b41af69331ead4f229a1bae4f8b98a15bd4fa06cfed786b0744573ed211373cd",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:68047b242c547557da6fdda6b424057141f8b6a82916f61945d7264bacc40f75"
+    },
+    "game-setup-and-config": {
+      "computedHash": "a45c76586828fa71920657272ec9cf5b7fdbbb626ddc6976d7050e0b26ce2634",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:d2034cb9e67ac74a025f7f584bf90b4276184af5b58edc6e88add52fae849166"
+    },
+    "graphics-and-shapes": {
+      "computedHash": "61baf4c1d11d4547eb98898573e0908f9c0d45ca8e4d81383911db42989531b7",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:90a0fba86e28170eebfeacc87c95a6418d0b551ab8c151b1f187aa6626b8db8b"
+    },
+    "input-keyboard-mouse-touch": {
+      "computedHash": "91a963812304420dfea40b258de7d7ef97226f4af03967215393b3fd2ecdcbe4",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:3d185c603815d92423afadba0746dd1c21974d5bbfedad525d8905e29895e0f7"
+    },
+    "loading-assets": {
+      "computedHash": "8445ae8b93116e92c7ea981cb336b3a1fa232fdb96ddcc1fd06d6dd3c713c258",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:3dc106689b58d34cfa565c97e115c628edfd225062bad69f84da8ef4de11d6e2"
+    },
+    "phaser4-core": {
+      "computedHash": "50e6a37d5bade8c4136b3a7057344b2ec05ee4857cd9ea9629087ec0d2f55217",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:2738597ffe52aafa89c4a6beab05cce33e95cea135b31c639519ba0fc9c73584"
+    },
+    "scale-and-responsive": {
+      "computedHash": "ea8648c699e26c90fef8272ada6c56b486e7c5f33d8222eda3f2f14e0f328fb3",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:03222c0d39b165e4c67e7978fee883fafc73faeea9d5fd1620f87752c546a11c"
+    },
+    "scenes": {
+      "computedHash": "c35dd9b81bedf84ea545cb095951d6f402e07b5baa58e36a90e936a52e156d54",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:1dff9bf2da7f9e41007ae1bfdc36612ddc3c9a5d36ab09e99f2db01525afd36e"
+    },
+    "sprites-and-images": {
+      "computedHash": "fbe907d4153119943c27b3a8510117dd2ed5585e1bdc2b47477023105fb8f897",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:ff2f5aa022349b172421d4202d865a7190fd3f845abb3f5585b827fd9cd50b9d"
+    },
+    "tailwind-design-system": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1",
+      "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "tilemaps": {
+      "computedHash": "dfa684052109bb9e560102b3d45dd70e068f6fbffb7fd0afb9cbb138c99353a5",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:c4e0aa0268b315f3ec0c27db16e5ecfcc25800063823e05a7230a718780e3940"
+    },
+    "time-and-timers": {
+      "computedHash": "6753f071003b18cba451551e4228f087b50197d20a723a888833f3a1c58529df",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:940a908e3e747174ef8a7c49da573a524e316a628a5d55626fd7349b4a57a5d7"
+    },
+    "tweens": {
+      "computedHash": "7a6bb507131c9db9c6ac6e6f22a5fdbcfbefe0b3ebff081049226c6972533ba6",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:8130381a9d8a2e31720fd3b7a79b5f8954445922d92df9851e3d4e8a5ecb7a5f"
+    },
+    "v4-new-features": {
+      "computedHash": "7862ef2d51143fe7579fd09262e5d7fc82144c81c5b8bfd26f3c6b5472b0e948",
+      "source": "phaser.io",
+      "sourceType": "well-known",
+      "sourceUrl": "https://phaser.io/skills/v4.3.0",
+      "wellKnownDigest": "sha256:df601a61c27e55a548008c5f3aed48f9f8aafbdd4266b8f3a1dede95bf3fe81d"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

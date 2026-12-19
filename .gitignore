@@ -1,0 +1,12 @@
+# Unprocessed source asset packs
+assets/
+
+# Dependencies & build
+node_modules/
+.next/
+.next-dev/
+out/
+
+# OS & env
+.DS_Store
+.env*.local
