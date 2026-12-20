@@ -108,7 +108,7 @@ export function buildMockProposal(
     ) {
       return {
         reply:
-          "Ha! Thought you'd never ask! My Ninetales, Electabuzz, and Horsea are itching to battle—let's go!",
+          "Ha! Thought you'd never ask! Step up to the square and see if you can handle my squad—let's go!",
         internal_thought:
           "Player challenged Rival Kai to a sparring match; proposing START_RIVAL_BATTLE.",
         trust_delta: 4,
@@ -130,11 +130,11 @@ export function buildMockProposal(
     ) {
       return {
         reply:
-          "Check out my squad: Ninetales (Fire), Electabuzz (Electric), and Horsea (Water)! Think you can handle that?",
+          "Heh, nice try! I'm not showing my hand early—battle me right here if you want to find out!",
         internal_thought:
-          "Player asked about Kai's Pokémon lineup; proposing GET_TEAM_INFO.",
-        trust_delta: 2,
-        proposed_action: "GET_TEAM_INFO",
+          "Player asked about Kai's lineup; keeping trainer lineup private.",
+        trust_delta: 1,
+        proposed_action: "NONE",
         rumor_seed: null,
         sfxKey: AUDIO_KEYS.CLICK,
       };
@@ -151,8 +151,8 @@ export function buildMockProposal(
         timeOfDay: world.timeOfDay,
       };
       return {
-        reply: `Oh, running ${claimedElement} for the Gym? Bold claim—wait till the whole town hears about that!`,
-        internal_thought: `Player bragged about ${claimedElement}. Queuing RumorSeed for the next time-of-day wave.`,
+        reply: `Oh, ${claimedElement}, huh? Bold move… heh, I'll definitely keep that in mind.`,
+        internal_thought: `Player mentioned ${claimedElement}. Quietly queuing RumorSeed with only a subtle hint.`,
         trust_delta: 4,
         proposed_action: "NONE",
         rumor_seed: seed,
@@ -163,11 +163,11 @@ export function buildMockProposal(
 
     const queuedNote =
       world.pendingRumorSeeds.length > 0
-        ? `I've got ${world.pendingRumorSeeds.length} hot tip(s) ready to spread at the next Time of Day wave.`
-        : "Tell me what element you're bringing to Astra's Gym—or challenge me to a battle right here!";
+        ? "Funny how interesting the chatter gets around here… care for a quick spar?"
+        : "So, what kind of strategy are you bringing to the Gym—or wanna test yourself in a spar right here?";
 
     return {
-      reply: `Heh, always watching the square. ${queuedNote}`,
+      reply: `Heh, always keeping an ear out in the square. ${queuedNote}`,
       internal_thought: `No element claim or battle trigger detected. Trust is ${npcState.trust}/100.`,
       trust_delta: 2,
       proposed_action: "NONE",
@@ -176,7 +176,7 @@ export function buildMockProposal(
     };
   }
 
-  // 3. Prof. Cedar (Research Lab — League Pass, Secret Squad Swap & Pokémon Team Info)
+  // 3. Prof. Cedar (Research Lab — League Pass & Pokémon Team Info)
   if (npcId === "npc-cedar") {
     if (lower.includes("pass")) {
       if (world.leaguePass) {
@@ -192,7 +192,7 @@ export function buildMockProposal(
       }
       return {
         reply:
-          "You're registered! Here is your official League Pass. Remember, our Lab swaps stay strictly confidential.",
+          "You're registered! Here is your official League Pass. Remember, your party changes (press P anytime) stay strictly confidential.",
         internal_thought:
           "Issuing official League Pass via ISSUE_LEAGUE_PASS.",
         trust_delta: 8,
@@ -211,12 +211,13 @@ export function buildMockProposal(
     ) {
       return {
         reply:
-          "Of course! Step over to the Lab terminal and adjust your confidential Pokémon squad.",
-        internal_thought: "Opening Prof. Cedar's Squad Swap terminal.",
-        trust_delta: 2,
-        proposed_action: "SWAP_SQUAD",
+          "You manage your own party now, challenger! Press P anytime in Verdant Town (or click Party in the top bar) to edit your confidential team.",
+        internal_thought:
+          "Reminding player that party swapping moved to the P hotkey.",
+        trust_delta: 1,
+        proposed_action: "NONE",
         rumor_seed: null,
-        sfxKey: AUDIO_KEYS.OPEN,
+        sfxKey: AUDIO_KEYS.CLICK,
       };
     }
 
@@ -244,12 +245,29 @@ export function buildMockProposal(
       };
     }
 
-    const rumorLine =
-      npcState.heardRumors[0] ??
-      "No outside gossip has reached the Lab yet.";
+    if (
+      lower.includes("rumor") ||
+      lower.includes("rumour") ||
+      lower.includes("gossip") ||
+      lower.includes("whisper") ||
+      lower.includes("chatter") ||
+      lower.includes("heard about")
+    ) {
+      return {
+        reply:
+          "I keep town hearsay strictly private in the Lab. I can only advise on your own squad and League Pass.",
+        internal_thought:
+          "Player asked about rumors; Prof. Cedar strictly refuses to disclose or repeat rumors.",
+        trust_delta: 1,
+        proposed_action: "NONE",
+        rumor_seed: null,
+        sfxKey: AUDIO_KEYS.CLICK,
+      };
+    }
+
     return {
-      reply: `Your secret squad is ${world.squad.join(" & ")}. ${rumorLine}`,
-      internal_thought: `General Lab check-in. Trust=${npcState.trust}.`,
+      reply: `Your secret squad is ${world.squad.join(" & ")}. Ask anytime to inspect your moves or adjust the roster—Lab matters stay private.`,
+      internal_thought: `General Lab check-in (rumors kept strictly private). Trust=${npcState.trust}.`,
       trust_delta: 2,
       proposed_action: "NONE",
       rumor_seed: null,
@@ -353,9 +371,9 @@ export function buildMockProposal(
     const latestRumor = npcState.heardRumors[0];
     return {
       reply: latestRumor
-        ? `Word in the Mart: "${latestRumor}" — naturally, counter-charms are flying off the shelves!`
+        ? "Funny how demand shifts overnight—certain charms are moving fast today! Care to check my stock?"
         : "Prices are steady at base rate right now. Ask to see my shop items or buy/sell anytime!",
-      internal_thought: `Discussing market rumors (heardRumors=${npcState.heardRumors.length}).`,
+      internal_thought: `Discussing market shifts subtly (heardRumors=${npcState.heardRumors.length}).`,
       trust_delta: 2,
       proposed_action: "NONE",
       rumor_seed: null,
@@ -363,7 +381,200 @@ export function buildMockProposal(
     };
   }
 
-  // 5. Leader Astra (League Gym — Challenge, Team Info & Verdant Badge)
+  // 4b. Sage Orin (Whispering Grove — Gemini 4 Riddle Lorekeeper & Quiet Reliability Listener)
+  if (npcId === "npc-orin") {
+    const solved = npcState.riddlesSolved ?? 0;
+    const reliableCount = npcState.reliableRumors?.length ?? 0;
+
+    if (
+      lower.includes("riddle") ||
+      lower.includes("quiz") ||
+      lower.includes("trial") ||
+      lower.includes("test") ||
+      lower.includes("challenge")
+    ) {
+      return {
+        reply:
+          "Very well, traveler. Answer four fresh Pokémon riddles—two open-ended first, then two swift choices—and earn a careful hint.",
+        internal_thought:
+          "Player accepted Sage Orin's Riddle Trial; proposing START_RIDDLE_CHALLENGE.",
+        trust_delta: 3,
+        proposed_action: "START_RIDDLE_CHALLENGE",
+        rumor_seed: null,
+        emote: "question",
+        sfxKey: AUDIO_KEYS.OPEN,
+      };
+    }
+
+    if (
+      lower.includes("trust") ||
+      lower.includes("who") ||
+      lower.includes("people") ||
+      lower.includes("hint") ||
+      lower.includes("say") ||
+      lower.includes("advice") ||
+      lower.includes("town")
+    ) {
+      if (solved <= 0) {
+        return {
+          reply:
+            "Every face in town hides a quiet habit—yet I never give those clues away for free. Solve my riddle trial first.",
+          internal_thought:
+            "Town hints locked until player solves at least one riddle trial.",
+          trust_delta: 1,
+          proposed_action: "START_RIDDLE_CHALLENGE",
+          rumor_seed: null,
+          emote: "question",
+          sfxKey: AUDIO_KEYS.OPEN,
+        };
+      }
+      return {
+        reply:
+          "Mind your boasts in the square, mind how kindness warms the Mart, respect the Lab's silence, and never mistake a gentle trainer for a careless one.",
+        internal_thought:
+          "Player earned veiled town hints without exposing exploitable numbers.",
+        trust_delta: 2,
+        proposed_action: "NONE",
+        rumor_seed: null,
+        sfxKey: AUDIO_KEYS.CLICK,
+      };
+    }
+
+    if (
+      lower.includes("rumor") ||
+      lower.includes("rumour") ||
+      lower.includes("gossip") ||
+      lower.includes("current") ||
+      lower.includes("heard")
+    ) {
+      if (solved <= 0) {
+        return {
+          reply:
+            "I listen to the wind, not to gossip. Prove your wit in a riddle trial before asking what settles in my memory.",
+          internal_thought:
+            "Withholding Orin's reliability ledger until riddle is solved.",
+          trust_delta: 1,
+          proposed_action: "NONE",
+          rumor_seed: null,
+          sfxKey: AUDIO_KEYS.CLICK,
+        };
+      }
+      return {
+        reply:
+          reliableCount > 0
+            ? "Only verified currents stay in my ledger—loud square boasts fade like mist. Tread thoughtfully before the Gym."
+            : "Only idle wind has passed the grove so far; I keep nothing unproven.",
+        internal_thought:
+          "Shared high-level reliability status without spreading raw rumors.",
+        trust_delta: 2,
+        proposed_action: "NONE",
+        rumor_seed: null,
+        sfxKey: AUDIO_KEYS.CLICK,
+      };
+    }
+
+    return {
+      reply:
+        "Whispering Grove listens more than it speaks. Say the word to attempt my Pokémon riddle trial.",
+      internal_thought: `Orin check-in. riddlesSolved=${solved}, reliable=${reliableCount}.`,
+      trust_delta: 1,
+      proposed_action: "NONE",
+      rumor_seed: null,
+      sfxKey: AUDIO_KEYS.CLICK,
+    };
+  }
+
+  // 4c. Trainer Milo (Gym Meadow — Humble, Polite Strategy-Probing Battler Trusted by Astra)
+  if (npcId === "npc-milo") {
+    if (
+      lower.includes("battle") ||
+      lower.includes("spar") ||
+      lower.includes("practice") ||
+      lower.includes("fight") ||
+      lower.includes("match")
+    ) {
+      return {
+        reply:
+          "Oh, thank you for humoring me! I'm still learning, so please go easy on me—shall we begin?",
+        internal_thought:
+          "Player accepted friendly practice spar; proposing START_SCOUT_BATTLE.",
+        trust_delta: 5,
+        proposed_action: "START_SCOUT_BATTLE",
+        action_params: { battleNpcId: "npc-milo" },
+        rumor_seed: null,
+        emote: "heart",
+        sfxKey: AUDIO_KEYS.OPEN,
+      };
+    }
+
+    if (
+      lower.includes("your team") ||
+      lower.includes("your pokemon") ||
+      lower.includes("your pokémon") ||
+      lower.includes("lineup") ||
+      lower.includes("roster")
+    ) {
+      return {
+        reply:
+          "Oh, it's just a humble little team—nothing flashy! I'd rather let you see them in a friendly practice match.",
+        internal_thought:
+          "Keeping Milo's Pokémon lineup private while staying humble.",
+        trust_delta: 2,
+        proposed_action: "NONE",
+        rumor_seed: null,
+        sfxKey: AUDIO_KEYS.CLICK,
+      };
+    }
+
+    const claimedElement = detectMentionedElement(playerMessage);
+    if (claimedElement) {
+      const seed: RumorSeed = {
+        id: `seed-milo-${Date.now()}`,
+        originNpc: "npc-milo",
+        claimedElement,
+        rawQuote: playerMessage,
+        createdAt: timestamp,
+        timeOfDay: world.timeOfDay,
+        kind: "DIALOGUE_BLUFF",
+        reliabilityScore: 82,
+        reliabilityLabel: "TRUSTED_WITNESS",
+      };
+      return {
+        reply: `Oh, you favor ${claimedElement}? That takes real skill—I'll be sure to keep that in mind and learn from you!`,
+        internal_thought: `Quietly logged trusted observation (${claimedElement}) for Astra without hinting at it.`,
+        trust_delta: 5,
+        proposed_action: "NONE",
+        rumor_seed: seed,
+        emote: "heart",
+        sfxKey: AUDIO_KEYS.QUESTION,
+      };
+    }
+
+    if (lower.includes("astra") || lower.includes("gym") || lower.includes("leader")) {
+      return {
+        reply:
+          "Leader Astra is remarkably calm and thoughtful. If you'd like to warm up before stepping inside, I'd be glad to spar!",
+        internal_thought:
+          "Praised Astra humbly without revealing Milo's trusted advisor role.",
+        trust_delta: 3,
+        proposed_action: "NONE",
+        rumor_seed: null,
+        sfxKey: AUDIO_KEYS.CLICK,
+      };
+    }
+
+    return {
+      reply:
+        "I'm always glad to chat with stronger trainers! What kind of style do you like best—or care for a friendly practice spar?",
+      internal_thought: `Milo polite check-in inviting player to reveal tactics. trust=${npcState.trust}.`,
+      trust_delta: 2,
+      proposed_action: "NONE",
+      rumor_seed: null,
+      sfxKey: AUDIO_KEYS.CLICK,
+    };
+  }
+
+  // 5. Leader Astra (League Gym — Challenge & Verdant Badge)
   if (
     world.gymVictory &&
     !world.badgeEarned &&
@@ -375,7 +586,7 @@ export function buildMockProposal(
   ) {
     return {
       reply:
-        "A well-earned victory! Your tactics caught my counter-strategy completely off guard. Take the Verdant Badge!",
+        "A well-earned victory! Your tactics caught my strategy completely off guard. Take the Verdant Badge!",
       internal_thought:
         "gymVictory === true verified; proposing GRANT_BADGE.",
       trust_delta: 12,
@@ -395,7 +606,7 @@ export function buildMockProposal(
   ) {
     return {
       reply: world.leaguePass
-        ? `Your League Pass checks out. My ${world.gymCounterLead} lead and Venusaur ace are ready—battle start!`
+        ? "Your League Pass checks out. My Gym team is ready—step onto the arena floor!"
         : "You don't even have a League Pass yet! Visit Prof. Cedar in the Research Lab first.",
       internal_thought:
         "Player wants to battle Leader Astra; proposing START_GYM_BATTLE for League Pass check.",
@@ -411,16 +622,18 @@ export function buildMockProposal(
   if (
     lower.includes("team") ||
     lower.includes("roster") ||
+    lower.includes("lineup") ||
     lower.includes("pokemon") ||
     lower.includes("pokémon") ||
     lower.includes("lead")
   ) {
     return {
-      reply: `Based on town intel, I've locked in my ${world.gymCounterLead} opener alongside my Lv15 Venusaur ace.`,
+      reply:
+        "A Gym Leader never reveals her lineup before the match. Bring a League Pass and see for yourself in battle.",
       internal_thought:
-        "Player asked about Astra's Gym roster; proposing GET_TEAM_INFO.",
-      trust_delta: 2,
-      proposed_action: "GET_TEAM_INFO",
+        "Player asked about Astra's Gym lineup; keeping roster confidential.",
+      trust_delta: 1,
+      proposed_action: "NONE",
       rumor_seed: null,
       sfxKey: AUDIO_KEYS.CLICK,
     };
@@ -429,9 +642,9 @@ export function buildMockProposal(
   const astraIntel = npcState.heardRumors[0];
   return {
     reply: astraIntel
-      ? `I've heard whispers around town: "${astraIntel}" My ${world.gymCounterLead} lead is prepared.`
-      : `I'm preparing my ${world.gymCounterLead} lead. Earn a League Pass from Prof. Cedar when you're ready to battle.`,
-    internal_thought: `Astra idle check-in. gymCounterLead=${world.gymCounterLead}, trust=${npcState.trust}.`,
+      ? "A Gym Leader always stays prepared for whatever approaches. Bring your League Pass when you're ready."
+      : "My Gym strategy is set. Earn a League Pass from Prof. Cedar when you're ready to battle.",
+    internal_thought: `Astra idle check-in. trust=${npcState.trust}.`,
     trust_delta: 2,
     proposed_action: "NONE",
     rumor_seed: null,

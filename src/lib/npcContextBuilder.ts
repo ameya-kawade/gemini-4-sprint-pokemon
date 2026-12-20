@@ -1,7 +1,4 @@
-import {
-  buildNpcTeamSummary,
-  buildPlayerTeamSummary,
-} from "@/data/battlePresets";
+import { buildPlayerTeamSummary } from "@/data/battlePresets";
 import { SHOP_ITEMS } from "@/data/catalog";
 import {
   NPC_KNOWLEDGE_BASE,
@@ -46,16 +43,31 @@ export interface ScopedWorldView {
   /** Populated ONLY for Rival Kai */
   rivalScoutView?: {
     queuedRumorsCount: number;
-    kaiParty: TeamMemberSummary[];
+    scoutedPlayerStyle: string | null;
+  };
+  /** Populated ONLY for Sage Orin (never exposes world.squad or raw exploit numbers) */
+  orinSageView?: {
+    riddlesSolved: number;
+    wisdomUnlocked: boolean;
+    reliableRumors: Array<{
+      summary: string;
+      claimedElement: string;
+      reliabilityScore: number;
+      reliabilityLabel: string;
+      originNpc: NpcId;
+    }>;
+    veiledTownGuide: string[] | null;
+  };
+  /** Populated ONLY for Trainer Milo */
+  miloScoutView?: {
+    queuedRumorsCount: number;
     scoutedPlayerStyle: string | null;
   };
   /** Populated ONLY for Leader Astra */
   gymLeaderView?: {
     gymVictoryRecorded: boolean;
-    lockedCounterLeadElement: string;
-    lockedCounterReason: string;
-    astraParty: TeamMemberSummary[];
     scoutedPlayerStyle: string | null;
+    intelSource: "DEFAULT" | "KAI_BLUFF" | "KAI_SCOUT" | "MILO_TRUSTED";
   };
 }
 
@@ -140,9 +152,52 @@ export function buildScopedWorldView(
       ...base,
       rivalScoutView: {
         queuedRumorsCount: world.pendingRumorSeeds.length,
-        kaiParty: buildNpcTeamSummary("npc-kai", world),
         scoutedPlayerStyle:
           world.npcs["npc-kai"].knownPlayerBattleProfile?.summary ?? null,
+      },
+    };
+  }
+
+  if (npcId === "npc-orin") {
+    const riddlesSolved = world.npcs["npc-orin"].riddlesSolved ?? 0;
+    const reliableRumors = (world.npcs["npc-orin"].reliableRumors ?? [])
+      .slice(0, 4)
+      .map((r) => ({
+        summary: r.summary,
+        claimedElement: r.claimedElement,
+        reliabilityScore: r.reliabilityScore,
+        reliabilityLabel: r.reliabilityLabel,
+        originNpc: r.originNpc,
+      }));
+    const veiledTownGuide =
+      riddlesSolved > 0
+        ? [
+            "Square winds carry careless boasts straight to the Mart counter and the Gym's doorstep—choose what you boast with care.",
+            "The Mart keeper rewards steady politeness and reacts swiftly when demand rumors echo through the square.",
+            "The Lab professor locks away both team rosters and town hearsay; ask him for guidance on your own team, never for others' gossip.",
+            "Mind the quiet, humble trainer by the Gym Meadow—his kind questions test how you fight, and his quiet word carries great weight.",
+          ]
+        : null;
+    return {
+      ...base,
+      orinSageView: {
+        riddlesSolved,
+        wisdomUnlocked: riddlesSolved > 0,
+        reliableRumors,
+        veiledTownGuide,
+      },
+    };
+  }
+
+  if (npcId === "npc-milo") {
+    return {
+      ...base,
+      miloScoutView: {
+        queuedRumorsCount: world.pendingRumorSeeds.filter(
+          (s) => s.originNpc === "npc-milo"
+        ).length,
+        scoutedPlayerStyle:
+          world.npcs["npc-milo"].knownPlayerBattleProfile?.summary ?? null,
       },
     };
   }
@@ -152,11 +207,9 @@ export function buildScopedWorldView(
     ...base,
     gymLeaderView: {
       gymVictoryRecorded: world.gymVictory,
-      lockedCounterLeadElement: world.gymCounterLead,
-      lockedCounterReason: world.gymCounterReason,
-      astraParty: buildNpcTeamSummary("npc-astra", world),
       scoutedPlayerStyle:
         world.npcs["npc-astra"].knownPlayerBattleProfile?.summary ?? null,
+      intelSource: world.astraIntelSource ?? "DEFAULT",
     },
   };
 }
@@ -168,10 +221,14 @@ export function buildNpcContextPacket(
   const profile = NPC_KNOWLEDGE_BASE[npcId];
   const runtime = world.npcs[npcId];
 
+  // Prof. Cedar keeps all rumors strictly private and never repeats them to the player
+  const scopedRumors =
+    npcId === "npc-cedar" ? [] : runtime.heardRumors.slice(0, 5);
+
   return {
     profile,
     trust: runtime.trust,
-    heardRumors: runtime.heardRumors.slice(0, 5),
+    heardRumors: scopedRumors,
     memoryNotes: runtime.memoryNotes.slice(0, 6),
     recentDialogue: runtime.recentDialogue.slice(-8),
     scopedWorld: buildScopedWorldView(world, npcId),

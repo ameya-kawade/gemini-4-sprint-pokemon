@@ -1,4 +1,9 @@
 import { BATTLE_ASSETS } from "@/data/battleAssets";
+import {
+  COUNTER_ELEMENT_MAP,
+  formatMartSalesSummary,
+} from "@/data/catalog";
+import { getTypeEffectiveness } from "@/lib/battle/battleEngine";
 import { createDefaultStatStages } from "@/lib/battle/battleSelectors";
 import type {
   BagItem,
@@ -7,6 +12,8 @@ import type {
   PokemonInstance,
 } from "@/types/battle";
 import type {
+  AstraCounterItemFocus,
+  AstraDualStrategyPlan,
   ElementType,
   NpcId,
   PlayerBattleProfile,
@@ -378,152 +385,167 @@ export function createPlayerBagPresets(): BagItem[] {
   ];
 }
 
-export function createNpcBagPresets(): BagItem[] {
-  return [
-    {
-      id: "potion",
-      name: "POTION",
-      category: "MEDICINE",
-      effectType: "HEAL_HP",
-      description: "Restores 20 HP.",
-      quantity: 2,
-      healAmount: 20,
-    },
-    {
-      id: "x-defense",
-      name: "X DEFENSE",
-      category: "BATTLE_ITEMS",
-      effectType: "BOOST_STAT",
-      description: "Raises DEFENSE by 1 stage.",
-      quantity: 1,
-      icon: BATTLE_ASSETS.icons.xDefense,
-      statEffect: { stat: "def", stages: 1 },
-    },
-    {
-      id: "revive",
-      name: "REVIVE",
-      category: "MEDICINE",
-      effectType: "REVIVE",
-      description: "Revives fainted POKéMON to half HP.",
-      quantity: 1,
-      reviveHpRatio: 0.5,
-    },
-  ];
+export function enforceNpcBagCap(
+  bag: BagItem[],
+  maxTotalItems: number
+): BagItem[] {
+  let remaining = Math.max(0, maxTotalItems);
+  const capped: BagItem[] = [];
+  for (const item of bag) {
+    if (remaining <= 0) break;
+    if (item.effectType === "REVIVE") continue; // Keep NPC battles fair (no Revive stalling)
+    const qty = Math.min(Math.max(0, item.quantity), remaining);
+    if (qty > 0) {
+      capped.push({ ...item, quantity: qty });
+      remaining -= qty;
+    }
+  }
+  return capped;
 }
 
-/**
- * Dynamically adapts an NPC's battle bag once they have scouted the player's
- * playstyle (either first-hand in a prior match or via a town scouting rumor).
- */
-export function buildAdaptiveNpcBag(
-  scoutedProfile?: PlayerBattleProfile | null
-): BagItem[] {
-  const bag = createNpcBagPresets();
-  if (!scoutedProfile) {
-    return bag;
-  }
-
-  const addOrIncrement = (item: BagItem) => {
-    const existing = bag.find((b) => b.id === item.id);
-    if (existing) {
-      existing.quantity += item.quantity;
-    } else {
-      bag.push({ ...item });
-    }
-  };
-
-  // Scouted trainers pack a Super Potion for clutch mid-battle recovery
-  addOrIncrement({
-    id: "super-potion",
-    name: "SUPER POTION",
-    category: "MEDICINE",
-    effectType: "HEAL_HP",
-    description: "Restores 50 HP.",
-    quantity: 1,
-    healAmount: 50,
-  });
-
-  if (scoutedProfile.physicalRatio >= 0.58) {
-    addOrIncrement({
-      id: "x-defense",
-      name: "X DEFENSE",
-      category: "BATTLE_ITEMS",
-      effectType: "BOOST_STAT",
-      description: "Raises DEFENSE by 1 stage.",
-      quantity: 1,
-      icon: BATTLE_ASSETS.icons.xDefense,
-      statEffect: { stat: "def", stages: 1 },
-    });
-  }
-
-  switch (scoutedProfile.archetype) {
-    case "POTION_STALLER":
-      addOrIncrement({
-        id: "x-attack",
-        name: "X ATTACK",
-        category: "BATTLE_ITEMS",
-        effectType: "BOOST_STAT",
-        description: "Raises ATTACK by 1 stage.",
-        quantity: 1,
-        icon: BATTLE_ASSETS.icons.xAttack,
-        statEffect: { stat: "atk", stages: 1 },
-      });
-      addOrIncrement({
-        id: "x-sp-atk",
-        name: "X SP. ATK",
-        category: "BATTLE_ITEMS",
-        effectType: "BOOST_STAT",
-        description: "Raises SP. ATK by 1 stage.",
-        quantity: 1,
-        icon: BATTLE_ASSETS.icons.xSpAtk,
-        statEffect: { stat: "spAtk", stages: 1 },
-      });
-      break;
-
-    case "SETUP_SWEEPER":
-      addOrIncrement({
-        id: "x-speed",
-        name: "X SPEED",
-        category: "BATTLE_ITEMS",
-        effectType: "BOOST_STAT",
-        description: "Raises SPEED by 1 stage.",
-        quantity: 1,
-        icon: BATTLE_ASSETS.icons.xSpeed,
-        statEffect: { stat: "spd", stages: 1 },
-      });
-      break;
-
-    case "HYPER_AGGRO":
-      addOrIncrement({
+function makeNpcItem(
+  id: "potion" | "super-potion" | "x-attack" | "x-defense" | "x-speed" | "x-sp-atk",
+  quantity = 1
+): BagItem {
+  switch (id) {
+    case "potion":
+      return {
         id: "potion",
         name: "POTION",
         category: "MEDICINE",
         effectType: "HEAL_HP",
         description: "Restores 20 HP.",
-        quantity: 1,
+        quantity,
         healAmount: 20,
-      });
-      break;
-
-    case "TACTICAL_PIVOT":
-    case "TYPE_SPECIALIST":
-      addOrIncrement({
+      };
+    case "super-potion":
+      return {
+        id: "super-potion",
+        name: "SUPER POTION",
+        category: "MEDICINE",
+        effectType: "HEAL_HP",
+        description: "Restores 50 HP.",
+        quantity,
+        healAmount: 50,
+      };
+    case "x-attack":
+      return {
+        id: "x-attack",
+        name: "X ATTACK",
+        category: "BATTLE_ITEMS",
+        effectType: "BOOST_STAT",
+        description: "Raises ATTACK by 1 stage.",
+        quantity,
+        icon: BATTLE_ASSETS.icons.xAttack,
+        statEffect: { stat: "atk", stages: 1 },
+      };
+    case "x-defense":
+      return {
+        id: "x-defense",
+        name: "X DEFENSE",
+        category: "BATTLE_ITEMS",
+        effectType: "BOOST_STAT",
+        description: "Raises DEFENSE by 1 stage.",
+        quantity,
+        icon: BATTLE_ASSETS.icons.xDefense,
+        statEffect: { stat: "def", stages: 1 },
+      };
+    case "x-speed":
+      return {
+        id: "x-speed",
+        name: "X SPEED",
+        category: "BATTLE_ITEMS",
+        effectType: "BOOST_STAT",
+        description: "Raises SPEED by 1 stage.",
+        quantity,
+        icon: BATTLE_ASSETS.icons.xSpeed,
+        statEffect: { stat: "spd", stages: 1 },
+      };
+    case "x-sp-atk":
+      return {
         id: "x-sp-atk",
         name: "X SP. ATK",
         category: "BATTLE_ITEMS",
         effectType: "BOOST_STAT",
         description: "Raises SP. ATK by 1 stage.",
-        quantity: 1,
+        quantity,
         icon: BATTLE_ASSETS.icons.xSpAtk,
         statEffect: { stat: "spAtk", stages: 1 },
-      });
-      break;
+      };
+  }
+}
 
+export function createNpcBagPresets(): BagItem[] {
+  return enforceNpcBagCap([makeNpcItem("potion", 1), makeNpcItem("x-defense", 1)], 2);
+}
+
+/**
+ * Strictly capped adaptive NPC bag (max 2 items total, 0 Revives) for Rival Kai.
+ */
+export function buildAdaptiveNpcBag(
+  scoutedProfile?: PlayerBattleProfile | null
+): BagItem[] {
+  if (!scoutedProfile) {
+    return createNpcBagPresets();
+  }
+
+  let statItem: BagItem = makeNpcItem("x-defense", 1);
+  if (scoutedProfile.archetype === "POTION_STALLER") {
+    statItem = makeNpcItem("x-attack", 1);
+  } else if (scoutedProfile.archetype === "SETUP_SWEEPER") {
+    statItem = makeNpcItem("x-speed", 1);
+  } else if (
+    scoutedProfile.archetype === "TACTICAL_PIVOT" ||
+    scoutedProfile.archetype === "TYPE_SPECIALIST"
+  ) {
+    statItem = makeNpcItem("x-sp-atk", 1);
+  } else if (scoutedProfile.physicalRatio >= 0.58) {
+    statItem = makeNpcItem("x-defense", 1);
+  }
+
+  return enforceNpcBagCap([makeNpcItem("potion", 1), statItem], 2);
+}
+
+/**
+ * Strictly capped Gym Leader Astra bag (max 3 items total: 1 heal + 2 tactical X-Items, 0 Revives).
+ */
+export function buildAstraGymBag(
+  world: WorldState,
+  plan?: AstraDualStrategyPlan | null
+): BagItem[] {
+  const focus: AstraCounterItemFocus =
+    plan?.counterStrategy.counterItemFocus ?? "BALANCED";
+  const sales = world.martSalesLedger;
+
+  let itemA: BagItem;
+  let itemB: BagItem;
+  switch (focus) {
+    case "OFFENSE_BREAK":
+      itemA = makeNpcItem("x-sp-atk", 1);
+      itemB = makeNpcItem("x-attack", 1);
+      break;
+    case "PHYSICAL_WALL":
+      itemA = makeNpcItem("x-defense", 1);
+      itemB = makeNpcItem("x-sp-atk", 1);
+      break;
+    case "SPEED_CONTROL":
+      itemA = makeNpcItem("x-speed", 1);
+      itemB = makeNpcItem("x-defense", 1);
+      break;
+    case "BALANCED":
     default:
+      itemA =
+        (sales?.["heal-tonic"] ?? 0) > 0
+          ? makeNpcItem("x-sp-atk", 1)
+          : makeNpcItem("x-defense", 1);
+      itemB =
+        (sales?.["fire-charm"] ?? 0) > 0 || (sales?.["electric-charm"] ?? 0) > 0
+          ? makeNpcItem("x-speed", 1)
+          : makeNpcItem("x-attack", 1);
       break;
   }
 
-  return bag;
+  return enforceNpcBagCap([makeNpcItem("super-potion", 1), itemA, itemB], 3);
 }
 
 function buildCharizard(uid: string, level = 14): PokemonInstance {
@@ -1048,6 +1070,9 @@ export const PLAYABLE_POKEMON_ROSTER: readonly PlayablePokemonMeta[] = [
 export const PLAYABLE_POKEMON_BY_SLUG: Record<string, PlayablePokemonMeta> =
   Object.fromEntries(PLAYABLE_POKEMON_ROSTER.map((p) => [p.slug, p]));
 
+export const PLAYABLE_POKEMON_SLUGS: readonly PokemonSlug[] =
+  PLAYABLE_POKEMON_ROSTER.map((p) => p.slug);
+
 const DEFAULT_SLUG_BY_ELEMENT: Record<ElementType, PokemonSlug> = {
   Fire: "charizard",
   Water: "poliwrath",
@@ -1097,6 +1122,7 @@ function getRotationIndex(world: WorldState): number {
         : 2;
   const battleCount =
     (world.npcs["npc-kai"]?.knownPlayerBattleProfile?.sampleBattles ?? 0) +
+    (world.npcs["npc-milo"]?.knownPlayerBattleProfile?.sampleBattles ?? 0) +
     (world.npcs["npc-astra"]?.knownPlayerBattleProfile?.sampleBattles ?? 0);
   return timeIdx + battleCount;
 }
@@ -1127,6 +1153,13 @@ const KAI_TEAM_ALTERNATIVES: readonly (readonly [PokemonSlug, PokemonSlug, Pokem
   ["flareon", "gengar", "lapras"],
   ["rhydon", "exeggutor", "electabuzz"],
   ["charizard", "tentacool", "dragonite"],
+];
+
+const MILO_TEAM_ALTERNATIVES: readonly (readonly [PokemonSlug, PokemonSlug, PokemonSlug])[] = [
+  ["ninetales", "lapras", "gengar"],
+  ["lapras", "exeggutor", "rhydon"],
+  ["poliwrath", "ninetales", "electabuzz"],
+  ["exeggutor", "lapras", "flareon"],
 ];
 
 function toTeamSummary(mon: PokemonInstance): TeamMemberSummary {
@@ -1204,29 +1237,145 @@ export function buildPlayerTeamSummary(world: WorldState): TeamMemberSummary[] {
   return buildPlayerBattleParty(world).map(toTeamSummary);
 }
 
-function buildAstraGymParty(world: WorldState): PokemonInstance[] {
+/**
+ * Pure client-safe deterministic builder for Leader Astra's dual strategy plan:
+ * - Plan A (COUNTER): hard counter to the peerTrust-selected rumor + Mart shelf sales.
+ * - Plan B (VERSATILE): adaptive damage-minimizing fallback when the player pulls a clever play.
+ */
+export function buildDeterministicAstraStrategyPlan(
+  world: WorldState
+): AstraDualStrategyPlan {
   const rot = getRotationIndex(world);
-  const leadPool = ELEMENT_LEAD_ALTERNATIVES[world.gymCounterLead];
-  const leadSlug = leadPool[rot % leadPool.length];
+  const astraState = world.npcs["npc-astra"];
+  const astraProfile = astraState?.knownPlayerBattleProfile;
+  const lastRumor = astraState?.lastUsedRumor;
+  const trustedInformant = lastRumor?.sourceNpc ?? null;
+  const informantTrustScore =
+    trustedInformant && astraState?.peerTrust
+      ? astraState.peerTrust[trustedInformant] ?? null
+      : null;
 
-  const pivotSlug =
-    ASTRA_PIVOT_ALTERNATIVES.find(
-      (_, i) => ASTRA_PIVOT_ALTERNATIVES[(rot + i) % ASTRA_PIVOT_ALTERNATIVES.length] !== leadSlug
-    ) !== undefined
-      ? ASTRA_PIVOT_ALTERNATIVES.filter((s) => s !== leadSlug)[
-          rot % ASTRA_PIVOT_ALTERNATIVES.filter((s) => s !== leadSlug).length
-        ]
-      : "lapras";
+  const targetCounterLead: ElementType = world.gymCounterLead;
+  const targetElementCountered: ElementType =
+    lastRumor?.claimedElement ?? COUNTER_ELEMENT_MAP[targetCounterLead];
+
+  const leadPool = ELEMENT_LEAD_ALTERNATIVES[targetCounterLead];
+  const leadSlug: PokemonSlug = leadPool[rot % leadPool.length]!;
+
+  const pivotCandidates = ASTRA_PIVOT_ALTERNATIVES.filter(
+    (s) => s !== leadSlug
+  );
+  let safePivotSlug: PokemonSlug =
+    pivotCandidates[rot % Math.max(1, pivotCandidates.length)] ?? "lapras";
+
+  if (astraProfile) {
+    const domType = astraProfile.dominantMoveType.toUpperCase();
+    const resistPivot = pivotCandidates.find((slug) => {
+      const candidate = buildPokemonBySlug(slug, `check-${slug}`);
+      return getTypeEffectiveness(domType, candidate.types).multiplier <= 0.5;
+    });
+    if (resistPivot) {
+      safePivotSlug = resistPivot;
+    }
+  }
 
   const aceCandidates = ASTRA_ACE_ALTERNATIVES.filter(
-    (s) => s !== leadSlug && s !== pivotSlug
+    (s) => s !== leadSlug && s !== safePivotSlug
   );
-  const aceSlug = aceCandidates[rot % aceCandidates.length] ?? "venusaur";
+  const aceSlug: PokemonSlug =
+    aceCandidates[rot % aceCandidates.length] ?? "venusaur";
+
+  // Infer tactical item focus from Maya's anonymized Mart shelf sales + scouting profile
+  const sales = world.martSalesLedger;
+  let counterItemFocus: AstraCounterItemFocus = "BALANCED";
+  if ((sales?.["heal-tonic"] ?? 0) >= 2 || astraProfile?.archetype === "POTION_STALLER") {
+    counterItemFocus = "OFFENSE_BREAK";
+  } else if (
+    (astraProfile?.physicalRatio ?? 0) >= 0.58 ||
+    (sales?.["water-charm"] ?? 0) >= 2
+  ) {
+    counterItemFocus = "PHYSICAL_WALL";
+  } else if (
+    (sales?.["electric-charm"] ?? 0) >= 1 ||
+    (sales?.["fire-charm"] ?? 0) >= 1 ||
+    astraProfile?.archetype === "SETUP_SWEEPER"
+  ) {
+    counterItemFocus = "SPEED_CONTROL";
+  }
+
+  const martSalesSummary = formatMartSalesSummary(sales);
+
+  return {
+    id: `astra-plan-det-${Date.now()}`,
+    generatedAt: new Date().toLocaleTimeString("en-US", {
+      hour12: false,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    }),
+    source: "mock-fallback",
+    modelUsed: "deterministic-strategist",
+    trustedInformant,
+    informantTrustScore,
+    martSalesVersion: world.martSalesVersion ?? 0,
+    martSalesSummary,
+    switchTriggerSummary:
+      "Switches to Versatile plan if lead faints by T4, HP lags >=14%, or player lands 2+ clever plays.",
+    counterStrategy: {
+      name: `${targetCounterLead} Vanguard`,
+      summary: `Pressures expected ${targetElementCountered} threats with ${leadSlug.toUpperCase()} and closes with ${aceSlug.toUpperCase()} (${counterItemFocus}).`,
+      leadSlug,
+      aceSlug,
+      targetElementCountered,
+      counterItemFocus,
+      temperature: 0.22,
+      aggressionBoost: 0.55,
+    },
+    versatileStrategy: {
+      name: "Iron-Pivot Contingency",
+      summary: `Pivots to ${safePivotSlug.toUpperCase()}, lowers opponent output, favors reliable neutral hits, and heals early to curb losses.`,
+      safePivotSlug,
+      temperature: 0.3,
+      damageMinimizationBoost: 1.45,
+      neutralCoverageBoost: 0.85,
+      earlyHealThreshold: 0.52,
+      switchHpLossThreshold: 0.38,
+    },
+  };
+}
+
+function buildAstraGymParty(
+  world: WorldState,
+  planOverride?: AstraDualStrategyPlan | null
+): PokemonInstance[] {
+  const plan =
+    planOverride ??
+    world.astraStrategyPlan ??
+    buildDeterministicAstraStrategyPlan(world);
+
+  const normalizeSlug = (raw: string, fallback: PokemonSlug): PokemonSlug =>
+    (raw in PLAYABLE_POKEMON_BY_SLUG ? raw : fallback) as PokemonSlug;
+
+  const chosen: PokemonSlug[] = [];
+  const pushUnique = (slug: PokemonSlug) => {
+    if (!chosen.includes(slug)) {
+      chosen.push(slug);
+    }
+  };
+
+  pushUnique(normalizeSlug(plan.counterStrategy.leadSlug, "bulbasaur"));
+  pushUnique(normalizeSlug(plan.versatileStrategy.safePivotSlug, "lapras"));
+  pushUnique(normalizeSlug(plan.counterStrategy.aceSlug, "venusaur"));
+
+  for (const backup of ASTRA_PIVOT_ALTERNATIVES) {
+    if (chosen.length >= 3) break;
+    pushUnique(backup);
+  }
 
   return [
-    buildPokemonBySlug(leadSlug, `gym-npc-lead-${leadSlug}`),
-    buildPokemonBySlug(pivotSlug, `gym-npc-pivot-${pivotSlug}`),
-    buildPokemonBySlug(aceSlug, `gym-npc-ace-${aceSlug}`),
+    buildPokemonBySlug(chosen[0]!, `gym-npc-lead-${chosen[0]}`),
+    buildPokemonBySlug(chosen[1]!, `gym-npc-pivot-${chosen[1]}`),
+    buildPokemonBySlug(chosen[2]!, `gym-npc-ace-${chosen[2]}`),
   ];
 }
 
@@ -1238,6 +1387,23 @@ function buildKaiRivalParty(world: WorldState): PokemonInstance[] {
   );
 }
 
+function buildMiloScoutParty(world: WorldState): PokemonInstance[] {
+  const rot = getRotationIndex(world);
+  const trio = MILO_TEAM_ALTERNATIVES[rot % MILO_TEAM_ALTERNATIVES.length];
+  return trio.map((slug, idx) =>
+    buildPokemonBySlug(slug, `scout-milo-${slug}-${idx}`)
+  );
+}
+
+/**
+ * Strictly capped Trainer Milo probing bag (max 2 items total, 0 Revives).
+ */
+export function buildMiloProbingBag(
+  _scoutedProfile?: PlayerBattleProfile | null
+): BagItem[] {
+  return enforceNpcBagCap([makeNpcItem("potion", 1), makeNpcItem("x-defense", 1)], 2);
+}
+
 export function buildNpcTeamSummary(
   npcId: NpcId,
   world: WorldState
@@ -1247,6 +1413,9 @@ export function buildNpcTeamSummary(
   }
   if (npcId === "npc-kai") {
     return buildKaiRivalParty(world).map(toTeamSummary);
+  }
+  if (npcId === "npc-milo") {
+    return buildMiloScoutParty(world).map(toTeamSummary);
   }
   return [];
 }
@@ -1293,10 +1462,11 @@ export function createDefaultBattleState(): BattleState {
 }
 
 export function createGymBattleState(world: WorldState): BattleState {
+  const plan =
+    world.astraStrategyPlan ?? buildDeterministicAstraStrategyPlan(world);
   const playerParty = buildPlayerBattleParty(world);
-  const npcParty = buildAstraGymParty(world);
+  const npcParty = buildAstraGymParty(world, plan);
   const bag = buildPlayerBagFromWorld(world);
-  const astraScoutedProfile = world.npcs["npc-astra"]?.knownPlayerBattleProfile;
 
   return {
     phase: "INTRO",
@@ -1316,13 +1486,11 @@ export function createGymBattleState(world: WorldState): BattleState {
       name: "ASTRA",
       title: "LEADER",
       isNpc: true,
-      aiProfile: astraScoutedProfile
-        ? `adaptive-softmax:${astraScoutedProfile.archetype}`
-        : "softmax-gym-leader",
+      aiProfile: `dual:${plan.counterStrategy.name} / ${plan.versatileStrategy.name}`,
       sprite: BATTLE_ASSETS.trainers.astraFront,
       party: npcParty,
       activePartyIndex: 0,
-      bag: buildAdaptiveNpcBag(astraScoutedProfile),
+      bag: buildAstraGymBag(world, plan),
     },
     selectedItemId: null,
     dialogueQueue: [],
@@ -1372,12 +1540,55 @@ export function createRivalBattleState(world: WorldState): BattleState {
   };
 }
 
+export function createMiloBattleState(world: WorldState): BattleState {
+  const playerParty = buildPlayerBattleParty(world);
+  const npcParty = buildMiloScoutParty(world);
+  const bag = buildPlayerBagFromWorld(world);
+  const miloScoutedProfile = world.npcs["npc-milo"]?.knownPlayerBattleProfile;
+
+  return {
+    phase: "INTRO",
+    turnNumber: 1,
+    player: {
+      id: "player-challenger",
+      name: "RED",
+      title: "TRAINER",
+      isNpc: false,
+      sprite: BATTLE_ASSETS.trainers.playerBack,
+      party: playerParty,
+      activePartyIndex: 0,
+      bag,
+    },
+    npc: {
+      id: "npc-milo",
+      name: "MILO",
+      title: "TRAINER",
+      isNpc: true,
+      aiProfile: miloScoutedProfile
+        ? `probing-softmax:${miloScoutedProfile.archetype}`
+        : "probing-softmax-tactician",
+      sprite: BATTLE_ASSETS.trainers.miloFront,
+      party: npcParty,
+      activePartyIndex: 0,
+      bag: buildMiloProbingBag(miloScoutedProfile),
+    },
+    selectedItemId: null,
+    dialogueQueue: [],
+    activeAnimation: null,
+    battleLog: [],
+    winner: null,
+  };
+}
+
 export function createBattleStateForNpc(
   npcId: NpcId,
   world: WorldState
 ): BattleState {
   if (npcId === "npc-kai") {
     return createRivalBattleState(world);
+  }
+  if (npcId === "npc-milo") {
+    return createMiloBattleState(world);
   }
   return createGymBattleState(world);
 }

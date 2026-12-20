@@ -203,19 +203,21 @@ export function analyzePlayerBattle(
 }
 
 /**
- * Exponential Moving Average (EMA) merge (`0.65 * latest + 0.35 * prev`)
+ * Exponential Moving Average (EMA) merge (`newWeight * latest + (1 - newWeight) * prev`)
  * so NPCs adapt rapidly when the player changes tactics across battles.
+ * Defaults to 0.65; Leader Astra passes 0.85 for Trainer Milo's trusted scouting reports.
  */
 export function mergeBattleProfiles(
   prev: PlayerBattleProfile | null | undefined,
-  latest: PlayerBattleProfile
+  latest: PlayerBattleProfile,
+  newWeight = 0.65
 ): PlayerBattleProfile {
   if (!prev) {
     return latest;
   }
 
-  const wNew = 0.65;
-  const wOld = 0.35;
+  const wNew = Math.max(0.1, Math.min(0.95, newWeight));
+  const wOld = 1 - wNew;
 
   const allTypes = new Set([
     ...Object.keys(prev.moveTypeDistribution),

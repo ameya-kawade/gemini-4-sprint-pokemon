@@ -72,33 +72,25 @@ export const ACTION_RULES: Record<Exclude<ActionId, "OPEN_SHOP">, ActionRule> = 
 
   SWAP_SQUAD: {
     owner: "npc-cedar",
-    check: (_world, npcId) =>
-      npcId === "npc-cedar"
-        ? { ok: true, reason: "Prof. Cedar Lab squad swap permitted." }
-        : {
-            ok: false,
-            reason: `Only npc-cedar can open SWAP_SQUAD (got ${npcId}).`,
-          },
+    check: () => ({
+      ok: false,
+      reason:
+        "Party swapping is managed directly by the player (press P), not through Prof. Cedar or NPC actions.",
+    }),
   },
 
   GET_TEAM_INFO: {
-    owner: ["npc-cedar", "npc-kai", "npc-astra"],
-    check: (_world, npcId) => {
-      if (
-        npcId === "npc-cedar" ||
-        npcId === "npc-kai" ||
-        npcId === "npc-astra"
-      ) {
-        return {
-          ok: true,
-          reason: `${npcId} authorized to provide scoped Pokémon team info.`,
-        };
-      }
-      return {
-        ok: false,
-        reason: `${npcId} does not have Pokémon team scouting records.`,
-      };
-    },
+    owner: "npc-cedar",
+    check: (_world, npcId) =>
+      npcId === "npc-cedar"
+        ? {
+            ok: true,
+            reason: "Prof. Cedar authorized to display the player's Lab team info.",
+          }
+        : {
+            ok: false,
+            reason: `Only npc-cedar can execute GET_TEAM_INFO (got ${npcId}); rival and Gym trainers keep their lineups private.`,
+          },
   },
 
   SHOW_SHOP_ITEMS: {
@@ -236,6 +228,39 @@ export const ACTION_RULES: Record<Exclude<ActionId, "OPEN_SHOP">, ActionRule> = 
         ok: true,
         reason: "Rival Kai sparring challenge accepted (no League Pass required).",
         normalizedParams: { battleNpcId: "npc-kai" },
+      };
+    },
+  },
+
+  START_SCOUT_BATTLE: {
+    owner: "npc-milo",
+    check: (_world, npcId) => {
+      if (npcId !== "npc-milo") {
+        return {
+          ok: false,
+          reason: `Only npc-milo can execute START_SCOUT_BATTLE (got ${npcId}).`,
+        };
+      }
+      return {
+        ok: true,
+        reason: "Trainer Milo friendly practice battle accepted (no League Pass required).",
+        normalizedParams: { battleNpcId: "npc-milo" },
+      };
+    },
+  },
+
+  START_RIDDLE_CHALLENGE: {
+    owner: "npc-orin",
+    check: (_world, npcId) => {
+      if (npcId !== "npc-orin") {
+        return {
+          ok: false,
+          reason: `Only npc-orin can execute START_RIDDLE_CHALLENGE (got ${npcId}).`,
+        };
+      }
+      return {
+        ok: true,
+        reason: "Sage Orin Pokémon Riddle Trial started.",
       };
     },
   },

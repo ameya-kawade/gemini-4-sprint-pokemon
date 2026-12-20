@@ -2,9 +2,10 @@
 
 import {
   PLAYABLE_POKEMON_BY_SLUG,
+  buildDeterministicAstraStrategyPlan,
   resolvePlayerSquadSpecies,
 } from "@/data/battlePresets";
-import { CREATURES } from "@/data/catalog";
+import { CREATURES, formatMartSalesSummary } from "@/data/catalog";
 import { useGameStore } from "@/store/useGameStore";
 
 export default function GymStubModal() {
@@ -26,13 +27,16 @@ export default function GymStubModal() {
   }
 
   const astraLead = CREATURES[gymCounterLead];
+  const astraPlan =
+    world.astraStrategyPlan ?? buildDeterministicAstraStrategyPlan(world);
+  const martSalesSummary = formatMartSalesSummary(world.martSalesLedger);
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="verdant-gym-title"
-      className="absolute inset-0 z-30 flex items-center justify-center bg-[#080d0b]/80 p-4 overscroll-contain"
+      className="absolute inset-0 z-30 flex items-center justify-center bg-[#1a241f]/50 p-4 backdrop-blur-[2px] overscroll-contain"
     >
       <div className="gba-frame flex w-full max-w-xl flex-col gap-3.5 rounded-xl p-5">
         <div
@@ -44,7 +48,7 @@ export default function GymStubModal() {
           }}
         >
           <div
-            className="absolute inset-0 bg-[#0d1613]/82"
+            className="absolute inset-0 bg-[#faf7f0]/86"
             aria-hidden="true"
           />
           <div className="relative z-10">
@@ -70,7 +74,7 @@ export default function GymStubModal() {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-2.5 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] p-3.5">
-            <span className="text-xs font-semibold text-[#f5b4aa]">
+            <span className="text-xs font-semibold text-[var(--color-cinnabar-ink)]">
               Astra’s Locked Opener
             </span>
             <div className="flex items-center gap-3">
@@ -93,10 +97,27 @@ export default function GymStubModal() {
             <p className="text-xs leading-relaxed text-[var(--color-ink-muted)]">
               “{gymCounterReason}”
             </p>
+            <div className="flex flex-col gap-1 border-t border-[var(--color-border-subtle)] pt-2 text-[11px]">
+              <div>
+                <span className="font-semibold text-[var(--color-verdant-ink)]">Plan A: </span>
+                <span className="text-[var(--color-ink)]">
+                  {astraPlan.counterStrategy.name}
+                </span>
+              </div>
+              <div>
+                <span className="font-semibold text-[var(--color-brass-ink)]">Plan B: </span>
+                <span className="text-[var(--color-ink)]">
+                  {astraPlan.versatileStrategy.name}
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-[var(--color-ink-dim)]">
+                Mart trend: {martSalesSummary}
+              </span>
+            </div>
           </div>
 
           <div className="flex flex-col gap-2.5 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] p-3.5">
-            <span className="text-xs font-semibold text-[#a9e8c8]">
+            <span className="text-xs font-semibold text-[var(--color-verdant-ink)]">
               Your Confidential Squad
             </span>
             <div className="flex flex-col gap-2">
@@ -121,7 +142,7 @@ export default function GymStubModal() {
                           {meta.name}
                         </span>
                         {idx === 0 ? (
-                          <span className="rounded bg-[var(--color-brass-soft)] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#f1d18a]">
+                          <span className="rounded bg-[var(--color-brass-soft)] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[var(--color-brass-ink)]">
                             LEAD
                           </span>
                         ) : null}
@@ -141,7 +162,7 @@ export default function GymStubModal() {
           <div
             role="status"
             aria-live="polite"
-            className="rounded-lg border border-[var(--color-verdant)]/45 bg-[var(--color-verdant-soft)] px-3 py-2 text-xs text-[#a9e8c8]"
+            className="rounded-lg border border-[var(--color-verdant)]/40 bg-[var(--color-verdant-soft)] px-3 py-2 text-xs text-[var(--color-verdant-ink)]"
           >
             {badgeEarned
               ? "Victory and Verdant Badge recorded! You conquered Verdant Gym."
@@ -162,7 +183,7 @@ export default function GymStubModal() {
             <button
               type="button"
               onClick={() => openBattleWithNpc("npc-astra")}
-              className="gba-btn min-h-[36px] rounded-lg border-[var(--color-brass)]/75 bg-[#364d3e] px-4 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-brass)] hover:bg-[#3f5b49]"
+              className="gba-btn min-h-[36px] rounded-lg border-[#16653e] bg-[#1d8050] px-4 py-1.5 text-xs font-semibold text-[#faf7f0] hover:bg-[#176b42]"
             >
               Launch Gym Battle
             </button>

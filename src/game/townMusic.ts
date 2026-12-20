@@ -24,9 +24,37 @@ export class TownChiptunePlayer {
   private stepIndex = 0;
   private started = false;
   private muted = false;
+  private focusPaused = false;
 
   constructor(scene: Phaser.Scene) {
     this.scene = scene;
+  }
+
+  private canPlayAudio(): boolean {
+    if (this.muted || this.focusPaused) {
+      return false;
+    }
+    if (typeof document !== "undefined") {
+      if (document.hidden || !document.hasFocus()) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private syncGain(): void {
+    if (
+      this.musicGain &&
+      this.scene.sound instanceof Phaser.Sound.WebAudioSoundManager
+    ) {
+      const ctx = this.scene.sound.context;
+      if (ctx) {
+        this.musicGain.gain.setValueAtTime(
+          this.muted || this.focusPaused ? 0 : 1,
+          ctx.currentTime
+        );
+      }
+    }
   }
 
   start(): void {
@@ -44,12 +72,12 @@ export class TownChiptunePlayer {
       return;
     }
 
-    if (ctx.state === "suspended") {
+    if (ctx.state === "suspended" && this.canPlayAudio()) {
       void ctx.resume();
     }
 
     this.musicGain = ctx.createGain();
-    this.musicGain.gain.value = this.muted ? 0 : 1;
+    this.musicGain.gain.value = this.muted || this.focusPaused ? 0 : 1;
     this.musicGain.connect(soundManager.masterVolumeNode);
 
     this.started = true;
@@ -71,10 +99,21 @@ export class TownChiptunePlayer {
 
   setMuted(muted: boolean): void {
     this.muted = muted;
-    if (this.musicGain && this.scene.sound instanceof Phaser.Sound.WebAudioSoundManager) {
+    this.syncGain();
+  }
+
+  setFocusPaused(paused: boolean): void {
+    this.focusPaused = paused;
+    this.syncGain();
+    if (
+      !paused &&
+      this.started &&
+      this.canPlayAudio() &&
+      this.scene.sound instanceof Phaser.Sound.WebAudioSoundManager
+    ) {
       const ctx = this.scene.sound.context;
-      if (ctx) {
-        this.musicGain.gain.setValueAtTime(muted ? 0 : 1, ctx.currentTime);
+      if (ctx && ctx.state === "suspended") {
+        void ctx.resume();
       }
     }
   }
@@ -96,7 +135,7 @@ export class TownChiptunePlayer {
   }
 
   private playStep(ctx: AudioContext): void {
-    if (!this.musicGain || this.muted || ctx.state !== "running") {
+    if (!this.musicGain || !this.canPlayAudio() || ctx.state !== "running") {
       this.stepIndex = (this.stepIndex + 1) % MELODY_HZ.length;
       return;
     }

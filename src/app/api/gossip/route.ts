@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
+import { generateAstraDualStrategyWithGemini } from "@/lib/astraStrategyService";
 import {
   generateGeminiGossipQuotes,
   getGeminiApiKey,
 } from "@/lib/geminiClient";
 import { runMockGossipWave } from "@/lib/mockGossipService";
-import type { GossipWaveResult, WorldState } from "@/types/game";
+import type { GossipWaveResult, NpcId, WorldState } from "@/types/game";
 
 interface GossipRequestBody {
   world?: WorldState;
@@ -20,75 +21,139 @@ export async function POST(request: Request) {
       );
     }
 
-    // Run deterministic base wave first so counter-lead & price math never drift
+    // Run deterministic base wave first so trust scores, counter-lead, & price math never drift
     const deterministic = runMockGossipWave(body.world);
+    const hasMartSales = Object.values(
+      deterministic.world.martSalesLedger ?? {}
+    ).some((v) => v > 0);
 
     if (
-      body.world.pendingRumorSeeds.length > 0 &&
       getGeminiApiKey() &&
-      deterministic.handoffs.length === 4
+      (deterministic.handoffs.length > 0 || hasMartSales)
     ) {
-      const latestSeed =
+      const miloSeed = [...body.world.pendingRumorSeeds]
+        .reverse()
+        .find((s) => s.originNpc === "npc-milo");
+      const primarySeed =
+        miloSeed ??
         body.world.pendingRumorSeeds[body.world.pendingRumorSeeds.length - 1];
+
       try {
-        const quotes = await generateGeminiGossipQuotes(body.world, latestSeed);
-        const enrichedHandoffs = [
-          { ...deterministic.handoffs[0], distortedQuote: quotes.astraQuote },
-          { ...deterministic.handoffs[1], distortedQuote: quotes.mayaQuote },
-          { ...deterministic.handoffs[2], distortedQuote: quotes.cedarQuote },
-          {
-            ...deterministic.handoffs[3],
-            distortedQuote: quotes.astraFollowupQuote,
-          },
-        ];
+        const shouldQuoteHops =
+          Boolean(primarySeed) && deterministic.handoffs.length > 0;
+
+        const [quotesResult, strategyResult] = await Promise.all([
+          shouldQuoteHops
+            ? generateGeminiGossipQuotes(
+                body.world,
+                primarySeed!,
+                deterministic.handoffs.map((h) => ({
+                  from: h.from,
+                  to: h.to,
+                  distortionBias: h.distortionBias,
+                  claimedElement: h.claimedElement,
+                  effectSummary: h.effectSummary,
+                }))
+              ).catch((err) => {
+                console.warn(
+                  "[/api/gossip] Gemini gossip quote generation failed:",
+                  err instanceof Error ? err.message : err
+                );
+                return null;
+              })
+            : Promise.resolve(null),
+          generateAstraDualStrategyWithGemini(deterministic.world).catch(
+            (err) => {
+              console.warn(
+                "[/api/gossip] Gemini 4 Astra dual strategy generation failed:",
+                err instanceof Error ? err.message : err
+              );
+              return null;
+            }
+          ),
+        ]);
+
+        const enrichedHandoffs = quotesResult
+          ? deterministic.handoffs.map((hop, idx) => ({
+              ...hop,
+              distortedQuote: quotesResult.hopQuotes[idx] || hop.distortedQuote,
+            }))
+          : deterministic.handoffs;
+
+        const nextNpcs = { ...deterministic.world.npcs };
+        let nextGymReason = deterministic.world.gymCounterReason;
+
+        if (quotesResult) {
+          for (const hop of enrichedHandoffs) {
+            const targetId: NpcId = hop.to;
+            const prevHeard = body.world.npcs[targetId]?.heardRumors ?? [];
+            if (targetId === "npc-astra" && hop.distortedQuote) {
+              nextGymReason = hop.distortedQuote;
+            }
+            nextNpcs[targetId] = {
+              ...nextNpcs[targetId],
+              heardRumors: [hop.distortedQuote, ...prevHeard].slice(0, 6),
+            };
+
+            if (
+              targetId === "npc-orin" &&
+              nextNpcs["npc-orin"].reliableRumors?.length
+            ) {
+              const top = nextNpcs["npc-orin"].reliableRumors[0]!;
+              if (
+                top.originNpc === hop.from &&
+                top.claimedElement === hop.claimedElement
+              ) {
+                nextNpcs["npc-orin"] = {
+                  ...nextNpcs["npc-orin"],
+                  reliableRumors: [
+                    { ...top, summary: hop.distortedQuote },
+                    ...nextNpcs["npc-orin"].reliableRumors.slice(1),
+                  ],
+                };
+              }
+            }
+          }
+        }
 
         const enrichedWorld: WorldState = {
           ...deterministic.world,
-          gymCounterReason: quotes.astraQuote,
+          gymCounterReason: nextGymReason,
+          astraStrategyPlan:
+            strategyResult?.plan ?? deterministic.world.astraStrategyPlan,
           lastHandoffs: enrichedHandoffs,
-          npcs: {
-            ...deterministic.world.npcs,
-            "npc-astra": {
-              ...deterministic.world.npcs["npc-astra"],
-              heardRumors: [
-                quotes.astraQuote,
-                ...body.world.npcs["npc-astra"].heardRumors,
-              ].slice(0, 6),
-            },
-            "npc-maya": {
-              ...deterministic.world.npcs["npc-maya"],
-              heardRumors: [
-                quotes.mayaQuote,
-                ...body.world.npcs["npc-maya"].heardRumors,
-              ].slice(0, 6),
-            },
-            "npc-cedar": {
-              ...deterministic.world.npcs["npc-cedar"],
-              heardRumors: [
-                quotes.cedarQuote,
-                ...body.world.npcs["npc-cedar"].heardRumors,
-              ].slice(0, 6),
-            },
-          },
+          npcs: nextNpcs,
         };
+
+        const modelUsed =
+          strategyResult?.modelUsed ??
+          quotesResult?.modelUsed ??
+          "deterministic-mock";
+        const latencyMs = Math.max(
+          strategyResult?.latencyMs ?? 0,
+          quotesResult?.latencyMs ?? 0
+        );
 
         const liveResult: GossipWaveResult = {
           ...deterministic,
           world: enrichedWorld,
           handoffs: enrichedHandoffs,
-          source: "gemini-4",
-          modelUsed: quotes.modelUsed,
+          source:
+            strategyResult?.plan.source === "gemini-4" || quotesResult
+              ? "gemini-4"
+              : "mock-fallback",
+          modelUsed,
         };
         return NextResponse.json(liveResult, {
           headers: {
-            "Server-Timing": `gemini;dur=${quotes.latencyMs};desc="${quotes.modelUsed}"`,
-            "X-Gemini-Model": quotes.modelUsed,
-            "X-Gemini-Latency-Ms": String(quotes.latencyMs),
+            "Server-Timing": `gemini;dur=${latencyMs};desc="${modelUsed}"`,
+            "X-Gemini-Model": modelUsed,
+            "X-Gemini-Latency-Ms": String(latencyMs),
           },
         });
       } catch (err) {
         console.warn(
-          "[/api/gossip] Gemini 4 gossip generation failed, using deterministic quotes:",
+          "[/api/gossip] Gemini enrichment failed, using deterministic:",
           err instanceof Error ? err.message : err
         );
       }

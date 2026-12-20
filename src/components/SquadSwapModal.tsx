@@ -8,6 +8,8 @@ import {
   type PokemonSlug,
   type RosterCategory,
 } from "@/data/battlePresets";
+import { EventBus } from "@/game/EventBus";
+import { AUDIO_KEYS } from "@/game/assetKeys";
 import { useGameStore } from "@/store/useGameStore";
 import type { ElementType } from "@/types/game";
 
@@ -26,7 +28,6 @@ export default function SquadSwapModal() {
   const mode = useGameStore((s) => s.mode);
   const world = useGameStore((s) => s.world);
   const commitSquad = useGameStore((s) => s.commitSquad);
-  const returnToDialogue = useGameStore((s) => s.returnToDialogue);
   const closeModal = useGameStore((s) => s.closeModal);
 
   const worldRef = useRef(world);
@@ -87,7 +88,7 @@ export default function SquadSwapModal() {
     ).slice(0, 2);
 
     commitSquad(elements, draft);
-    // Close the Squad Swap dialog right after confirming the new team
+    EventBus.emit("audio-play", { key: AUDIO_KEYS.CONFIRM, volume: 0.7 });
     closeModal("squad-saved");
   };
 
@@ -96,7 +97,7 @@ export default function SquadSwapModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="squad-swap-title"
-      className="absolute inset-0 z-30 flex items-center justify-center bg-[#080d0b]/82 p-3 sm:p-4 overscroll-contain"
+      className="absolute inset-0 z-30 flex items-center justify-center bg-[#1a241f]/50 p-3 backdrop-blur-[2px] sm:p-4 overscroll-contain"
     >
       <div className="gba-frame flex max-h-[94%] w-full max-w-2xl flex-col gap-3 rounded-xl p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-2.5">
@@ -105,10 +106,10 @@ export default function SquadSwapModal() {
               id="squad-swap-title"
               className="font-pixel pixel-32 text-[var(--color-ink)]"
             >
-              Research Lab — Team Builder
+              Pokémon Party Manager
             </h2>
             <p className="mt-0.5 text-xs leading-relaxed text-[var(--color-ink-muted)]">
-              Build a confidential team of up to 3 Pokémon. Changes are never leaked to town rivals.
+              Press P anytime in Verdant Town to build a confidential team of up to 3 Pokémon. Changes are never leaked to town rivals.
             </p>
           </div>
           <button
@@ -144,7 +145,7 @@ export default function SquadSwapModal() {
                 <span className="text-xs font-semibold text-[var(--color-ink)]">
                   {mon.name}
                 </span>
-                <span className="font-mono text-[10px] text-[#f1d18a]">
+                <span className="font-mono text-[10px] font-semibold text-[var(--color-brass-ink)]">
                   {idx === 0 ? "LEAD" : `#${idx + 1}`}
                 </span>
               </div>
@@ -164,7 +165,7 @@ export default function SquadSwapModal() {
                 onClick={() => setFilter(tab)}
                 className={`min-h-[30px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? "border-[var(--color-brass)] bg-[var(--color-brass-soft)] text-[#f1d18a]"
+                    ? "border-[var(--color-brass)] bg-[var(--color-brass-soft)] text-[var(--color-brass-ink)]"
                     : "border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] text-[var(--color-ink-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
                 }`}
               >
@@ -212,7 +213,7 @@ export default function SquadSwapModal() {
                         Lv{mon.level}
                       </span>
                       {isLead ? (
-                        <span className="rounded bg-[var(--color-brass-soft)] px-1 py-0.5 font-mono text-[9px] font-semibold text-[#f1d18a]">
+                        <span className="rounded bg-[var(--color-brass-soft)] px-1 py-0.5 font-mono text-[9px] font-semibold text-[var(--color-brass-ink)]">
                           LEAD
                         </span>
                       ) : isSelected ? (
@@ -234,7 +235,7 @@ export default function SquadSwapModal() {
                   <button
                     type="button"
                     onClick={() => makeLead(mon.slug)}
-                    className="min-h-[28px] shrink-0 rounded-md border border-[var(--color-brass)]/60 bg-[var(--color-brass-soft)] px-2 py-0.5 text-[10px] font-semibold text-[#f1d18a] transition-colors hover:bg-[var(--color-brass)]/25"
+                    className="min-h-[28px] shrink-0 rounded-md border border-[var(--color-brass)]/55 bg-[var(--color-brass-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--color-brass-ink)] transition-colors hover:bg-[var(--color-brass)]/25"
                   >
                     Lead
                   </button>
@@ -247,16 +248,16 @@ export default function SquadSwapModal() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border-subtle)] pt-2.5">
           <button
             type="button"
-            onClick={returnToDialogue}
+            onClick={() => closeModal("squad-modal-cancel")}
             className="gba-btn min-h-[36px] rounded-lg border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
           >
-            &larr; Back to Prof. Cedar
+            Cancel
           </button>
 
           <button
             type="button"
             onClick={handleSave}
-            className="gba-btn min-h-[36px] rounded-lg border-[var(--color-verdant)]/70 bg-[#234d39] px-4 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:bg-[#2b5f46]"
+            className="gba-btn min-h-[36px] rounded-lg border-[#16653e] bg-[#1d8050] px-4 py-1.5 text-xs font-semibold text-[#faf7f0] hover:bg-[#176b42]"
           >
             Confirm Team &amp; Close
           </button>

@@ -1,7 +1,13 @@
 import type { EmoteKind, NpcSpriteKey } from "@/game/assetKeys";
 import { SPRITE_KEYS } from "@/game/assetKeys";
 
-export type NpcId = "npc-cedar" | "npc-maya" | "npc-kai" | "npc-astra";
+export type NpcId =
+  | "npc-cedar"
+  | "npc-maya"
+  | "npc-kai"
+  | "npc-orin"
+  | "npc-milo"
+  | "npc-astra";
 
 export type FacingDirection = "up" | "down" | "left" | "right";
 
@@ -40,7 +46,7 @@ export const NPCS: readonly NpcDefinition[] = [
     wanderDelay: 1800,
     interactEmote: "question",
     greeting:
-      "Hello challenger! I'm Prof. Cedar—ask me for your League Pass, check your team's moves, or swap your Pokémon squad.",
+      "Hello challenger! I'm Prof. Cedar—ask me for your League Pass or review your Pokémon team's moves and matchups.",
   },
   {
     id: "npc-maya",
@@ -68,7 +74,35 @@ export const NPCS: readonly NpcDefinition[] = [
     wanderDelay: 1400,
     interactEmote: "question",
     greeting:
-      "Yo, I'm Kai! Wanna battle me right here, check out my Pokémon lineup, or tell me what type you're bringing to the Gym?",
+      "Yo, I'm Kai! Wanna battle me right here in Town Square, or tell me what kind of team you're bringing to the Gym?",
+  },
+  {
+    id: "npc-orin",
+    name: "Sage Orin",
+    role: "Lorekeeper",
+    location: "Whispering Grove",
+    spriteKey: SPRITE_KEYS.NPC_ORIN,
+    spawn: { x: 12, y: 4 },
+    facing: "down",
+    patrolRadius: 1,
+    wanderDelay: 2200,
+    interactEmote: "question",
+    greeting:
+      "Hmm… this town speaks in riddles, traveler. Solve mine and perhaps I'll tell you whose ears to mind.",
+  },
+  {
+    id: "npc-milo",
+    name: "Trainer Milo",
+    role: "Meadow Trainer",
+    location: "Gym Meadow",
+    spriteKey: SPRITE_KEYS.NPC_MILO,
+    spawn: { x: 21, y: 13 },
+    facing: "left",
+    patrolRadius: 1,
+    wanderDelay: 1900,
+    interactEmote: "heart",
+    greeting:
+      "Oh, hello there! I'm still learning, myself—care for a friendly practice battle in the meadow?",
   },
   {
     id: "npc-astra",
@@ -82,7 +116,7 @@ export const NPCS: readonly NpcDefinition[] = [
     wanderDelay: 0,
     interactEmote: "alert",
     greeting:
-      "Welcome to the Verdant Gym! Challenge me to a Gym battle with your League Pass, ask about my lineup, or claim your badge.",
+      "Welcome to the Verdant Gym! Challenge me to a Gym battle with your League Pass, or claim your badge after victory.",
   },
 ] as const;
 
@@ -90,5 +124,7 @@ export const NPC_BY_ID: Record<NpcId, NpcDefinition> = {
   "npc-cedar": NPCS[0],
   "npc-maya": NPCS[1],
   "npc-kai": NPCS[2],
-  "npc-astra": NPCS[3],
+  "npc-orin": NPCS[3],
+  "npc-milo": NPCS[4],
+  "npc-astra": NPCS[5],
 };

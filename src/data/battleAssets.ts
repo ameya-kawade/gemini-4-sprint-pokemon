@@ -13,6 +13,7 @@ export const BATTLE_ASSETS = {
     playerBack: "/assets/battle/trainers/player-back.png",
     astraFront: "/assets/battle/trainers/astra-front.png",
     kaiFront: "/assets/battle/trainers/kai-front.png",
+    miloFront: "/assets/battle/trainers/milo-front.png",
   },
   sprites: {
     // Fire

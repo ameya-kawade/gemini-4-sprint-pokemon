@@ -65,7 +65,7 @@ export default function PhaserTown() {
           document.activeElement.blur();
         }
       }}
-      className="pixelated relative flex h-[480px] w-full items-center justify-center overflow-hidden rounded-xl border border-[var(--color-border-strong)] bg-[#142019] shadow-[0_16px_40px_-18px_rgba(0,0,0,0.85)] sm:h-[540px]"
+      className="pixelated relative flex h-[480px] w-full items-center justify-center overflow-hidden rounded-xl border-2 border-[var(--color-border-strong)] bg-[#203028] shadow-[0_14px_30px_-14px_rgba(38,32,20,0.32)] sm:h-[540px]"
     />
   );
 }

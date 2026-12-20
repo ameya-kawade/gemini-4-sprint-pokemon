@@ -1,7 +1,4 @@
-import {
-  buildNpcTeamSummary,
-  buildPlayerTeamSummary,
-} from "@/data/battlePresets";
+import { buildPlayerTeamSummary } from "@/data/battlePresets";
 import { SHOP_ITEMS } from "@/data/catalog";
 import { NPC_BY_ID } from "@/data/npcs";
 import { AUDIO_KEYS } from "@/game/assetKeys";
@@ -22,24 +19,11 @@ import type {
 } from "@/types/game";
 
 function buildTeamInfoPayload(
-  world: WorldState,
-  npcId: NpcId
+  world: WorldState
 ): { ownerLabel: string; members: TeamMemberSummary[] } {
-  if (npcId === "npc-cedar") {
-    return {
-      ownerLabel: `Your Lab Squad (${world.squad.join(" + ")})`,
-      members: buildPlayerTeamSummary(world),
-    };
-  }
-  if (npcId === "npc-kai") {
-    return {
-      ownerLabel: "Rival Kai's Sparring Team",
-      members: buildNpcTeamSummary("npc-kai", world),
-    };
-  }
   return {
-    ownerLabel: `Leader Astra's Gym Roster (Lead: ${world.gymCounterLead})`,
-    members: buildNpcTeamSummary("npc-astra", world),
+    ownerLabel: `Your Lab Squad (${world.squad.join(" + ")})`,
+    members: buildPlayerTeamSummary(world),
   };
 }
 
@@ -117,6 +101,8 @@ export function executeValidatedTurn(
   let nextTownRep = world.townReputation;
   let nextInventory = { ...world.inventory };
   let nextMultipliers = { ...world.martPriceMultipliers };
+  let nextMartSalesLedger = { ...world.martSalesLedger };
+  let nextMartSalesVersion = world.martSalesVersion ?? 0;
   let receipt: TransactionReceipt | undefined;
   let teamInfo:
     | { ownerLabel: string; members: TeamMemberSummary[] }
@@ -148,6 +134,9 @@ export function executeValidatedTurn(
         nextGold -= totalGold;
         nextInventory[params.itemId] =
           (nextInventory[params.itemId] ?? 0) + qty;
+        nextMartSalesLedger[params.itemId] =
+          (nextMartSalesLedger[params.itemId] ?? 0) + qty;
+        nextMartSalesVersion += 1;
         receipt = {
           kind: "BUY",
           itemId: params.itemId,
@@ -184,7 +173,9 @@ export function executeValidatedTurn(
       break;
 
     case "GET_TEAM_INFO":
-      teamInfo = buildTeamInfoPayload(world, npcId);
+      if (npcId === "npc-cedar") {
+        teamInfo = buildTeamInfoPayload(world);
+      }
       break;
 
     case "START_GYM_BATTLE":
@@ -193,6 +184,14 @@ export function executeValidatedTurn(
 
     case "START_RIVAL_BATTLE":
       ledgerNote = `[${timestamp}] Accepted sparring match in Town Square.`;
+      break;
+
+    case "START_SCOUT_BATTLE":
+      ledgerNote = `[${timestamp}] Accepted friendly practice match in Gym Meadow.`;
+      break;
+
+    case "START_RIDDLE_CHALLENGE":
+      ledgerNote = `[${timestamp}] Opened a fresh 4-part Pokémon Riddle Trial.`;
       break;
 
     case "GRANT_BADGE":
@@ -264,6 +263,8 @@ export function executeValidatedTurn(
     townReputation: nextTownRep,
     inventory: nextInventory,
     martPriceMultipliers: nextMultipliers,
+    martSalesLedger: nextMartSalesLedger,
+    martSalesVersion: nextMartSalesVersion,
     pendingRumorSeeds: proposal.rumor_seed
       ? [...world.pendingRumorSeeds, proposal.rumor_seed]
       : world.pendingRumorSeeds,
@@ -292,7 +293,9 @@ export function executeValidatedTurn(
       : validation.executedAction === "SHOW_SHOP_ITEMS" ||
           validation.executedAction === "SWAP_SQUAD" ||
           validation.executedAction === "START_GYM_BATTLE" ||
-          validation.executedAction === "START_RIVAL_BATTLE"
+          validation.executedAction === "START_RIVAL_BATTLE" ||
+          validation.executedAction === "START_SCOUT_BATTLE" ||
+          validation.executedAction === "START_RIDDLE_CHALLENGE"
         ? AUDIO_KEYS.OPEN
         : proposal.sfxKey;
 

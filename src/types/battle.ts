@@ -152,6 +152,8 @@ export interface NpcDecisionTrace {
   temperature: number;
   usedScoutingProfile: boolean;
   archetypeCountered?: string;
+  strategyMode?: "COUNTER" | "VERSATILE";
+  strategyName?: string;
   chosenLabel: string;
   chosenProbability: number;
   outplayTag?: string;

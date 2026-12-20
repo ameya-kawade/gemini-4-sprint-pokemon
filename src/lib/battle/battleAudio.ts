@@ -13,7 +13,12 @@ export function isBattleAudioMuted(): boolean {
 }
 
 export function playBattleSfx(key: BattleSfxKey, volume = 0.55): void {
-  if (audioMuted || typeof window === "undefined") {
+  if (
+    audioMuted ||
+    typeof window === "undefined" ||
+    document.hidden ||
+    !document.hasFocus()
+  ) {
     return;
   }
   const src = BATTLE_ASSETS.audio[key];

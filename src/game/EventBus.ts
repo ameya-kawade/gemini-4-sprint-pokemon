@@ -25,6 +25,8 @@ export type GameEventMap = {
       from: NpcId;
       to: NpcId;
       emote?: EmoteKind;
+      label?: string;
+      accepted?: boolean;
     }>;
   };
   "player-moved": {

@@ -9,9 +9,9 @@ import { useGameStore } from "@/store/useGameStore";
 import type { TimeOfDay } from "@/types/game";
 
 const TIME_DOT_CLASS: Record<TimeOfDay, string> = {
-  Morning: "bg-[#e5b85b]",
-  Afternoon: "bg-[#6db8c4]",
-  Evening: "bg-[#8d8cd6]",
+  Morning: "bg-[#d49222]",
+  Afternoon: "bg-[#2b8a99]",
+  Evening: "bg-[#6563b8]",
 };
 
 export default function TopHudBar() {
@@ -28,6 +28,7 @@ export default function TopHudBar() {
   const pendingCount = useGameStore((s) => s.world.pendingRumorSeeds.length);
 
   const advanceTimeOfDay = useGameStore((s) => s.advanceTimeOfDay);
+  const openSubModal = useGameStore((s) => s.openSubModal);
   const toggleMuted = useGameStore((s) => s.toggleMuted);
 
   const isModalOpen = mode !== "OVERWORLD";
@@ -55,7 +56,7 @@ export default function TopHudBar() {
           {pendingCount > 0 ? (
             <span
               aria-live="polite"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-brass)]/45 bg-[var(--color-brass-soft)] px-2.5 py-1 text-xs font-semibold text-[#f1d18a] tabular-nums"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-brass)]/45 bg-[var(--color-brass-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-brass-ink)] tabular-nums"
             >
               {pendingCount} rumor{pendingCount > 1 ? "s" : ""} queued
             </span>
@@ -75,15 +76,22 @@ export default function TopHudBar() {
                 ? "Close active dialog before advancing time of day"
                 : "Propagate town rumors and advance time of day"
             }
-            className="gba-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border-[var(--color-brass)]/75 bg-[#2a3f38] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-brass)] hover:bg-[#334d44] disabled:cursor-not-allowed disabled:opacity-45"
+            className="gba-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border-[#16653e] bg-[#1d8050] px-3.5 py-1.5 text-xs font-semibold text-[#faf7f0] hover:border-[#125232] hover:bg-[#176b42] disabled:cursor-not-allowed disabled:opacity-45"
           >
             <span>Advance Time</span>
             <span aria-hidden="true">&rarr;</span>
           </button>
 
           <Link
+            href="/"
+            className="gba-btn inline-flex min-h-[36px] items-center rounded-lg border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
+          >
+            Overview
+          </Link>
+
+          <Link
             href="/battle"
-            className="gba-btn inline-flex min-h-[36px] items-center rounded-lg border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink-muted)] hover:bg-[#23342e]"
+            className="gba-btn inline-flex min-h-[36px] items-center rounded-lg border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-ink-muted)] hover:bg-[var(--color-surface-inset)]"
           >
             Battle Arena
           </Link>
@@ -98,7 +106,7 @@ export default function TopHudBar() {
             aria-label={muted ? "Unmute game audio" : "Mute game audio"}
             className={`gba-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
               muted
-                ? "border-[var(--color-cinnabar)]/70 bg-[var(--color-cinnabar-soft)] text-[#f5b4aa]"
+                ? "border-[var(--color-cinnabar)]/55 bg-[var(--color-cinnabar-soft)] text-[var(--color-cinnabar-ink)]"
                 : "border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] text-[var(--color-ink-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
             }`}
           >
@@ -139,7 +147,7 @@ export default function TopHudBar() {
         <dl className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs">
           <div className="flex items-baseline gap-1.5">
             <dt className="text-[var(--color-ink-dim)]">Gold</dt>
-            <dd className="font-mono font-semibold text-[#ecd08a] tabular-nums">
+            <dd className="font-mono font-semibold text-[var(--color-brass-ink)] tabular-nums">
               {gold}G
             </dd>
           </div>
@@ -149,7 +157,7 @@ export default function TopHudBar() {
             <dd
               className={`font-semibold ${
                 leaguePass
-                  ? "text-[var(--color-verdant)]"
+                  ? "text-[var(--color-verdant-ink)]"
                   : "text-[var(--color-ink-muted)]"
               }`}
             >
@@ -162,7 +170,7 @@ export default function TopHudBar() {
             <dd
               className={`font-semibold ${
                 badgeEarned
-                  ? "text-[#ecd08a]"
+                  ? "text-[var(--color-brass-ink)]"
                   : "text-[var(--color-ink-muted)]"
               }`}
             >
@@ -179,10 +187,26 @@ export default function TopHudBar() {
         </dl>
 
         {/* Active Secret Squad Strip */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-[var(--color-ink-dim)]">
-            Squad
-          </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={isModalOpen || isBusy}
+            onClick={(e) => {
+              if (e.detail > 0) e.currentTarget.blur();
+              openSubModal("SQUAD_SWAP");
+            }}
+            title={
+              isModalOpen
+                ? "Close active dialog before editing your party"
+                : "Change your Pokémon party (shortcut: P)"
+            }
+            className="gba-btn inline-flex min-h-[30px] items-center gap-1.5 rounded-lg border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-2.5 py-1 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-brass)] hover:bg-[var(--color-brass-soft)] hover:text-[var(--color-brass-ink)] disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <span>Party</span>
+            <kbd className="rounded border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-1 py-0 font-mono text-[10px] font-medium text-[var(--color-ink-muted)]">
+              P
+            </kbd>
+          </button>
           <div className="flex flex-wrap items-center gap-1.5">
             {squadSlugs.map((slug, index) => {
               const meta = PLAYABLE_POKEMON_BY_SLUG[slug];

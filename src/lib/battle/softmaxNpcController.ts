@@ -15,11 +15,16 @@ import type {
   PokemonInstance,
   SoftmaxCandidateDebug,
 } from "@/types/battle";
-import type { PlayerBattleProfile } from "@/types/game";
+import type {
+  AstraDualStrategyPlan,
+  PlayerBattleProfile,
+} from "@/types/game";
 
 export interface SoftmaxControllerConfig {
   temperature?: number;
   scoutedProfile?: PlayerBattleProfile | null;
+  probingMode?: boolean;
+  astraStrategyPlan?: AstraDualStrategyPlan | null;
   rng?: () => number;
 }
 
@@ -107,13 +112,28 @@ function didNpcVoluntarilySwitchLastTurn(state: BattleState): boolean {
 export class AdaptiveSoftmaxNpcController implements INpcController {
   private baseTemperature: number;
   private profile: PlayerBattleProfile | null;
+  private probingMode: boolean;
+  private astraPlan: AstraDualStrategyPlan | null;
+  private activeStrategyMode: "COUNTER" | "VERSATILE" = "COUNTER";
   private rng: () => number;
   private lastTrace: NpcDecisionTrace | null = null;
 
   constructor(config: SoftmaxControllerConfig = {}) {
     this.baseTemperature = config.temperature ?? 0.38;
     this.profile = config.scoutedProfile ?? null;
+    this.probingMode = Boolean(config.probingMode);
+    this.astraPlan = config.astraStrategyPlan ?? null;
+    this.activeStrategyMode = "COUNTER";
     this.rng = config.rng ?? Math.random;
+  }
+
+  getActiveStrategyMode(): "COUNTER" | "VERSATILE" {
+    return this.activeStrategyMode;
+  }
+
+  setAstraStrategyPlan(plan: AstraDualStrategyPlan | null | undefined): void {
+    this.astraPlan = plan ?? null;
+    this.activeStrategyMode = "COUNTER";
   }
 
   setScoutedProfile(profile: PlayerBattleProfile | null | undefined): void {
@@ -153,6 +173,90 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
       npcActive.maxHp > 0 ? expectedIncomingMax / npcActive.maxHp : 0;
 
     const switchedLastTurn = didNpcVoluntarilySwitchLastTurn(state);
+
+    // Strategy-probing telemetry signals (used when probingMode === true, e.g., Trainer Milo)
+    const playerLogEntries = state.battleLog.filter((e) => e.actor === "PLAYER");
+    const observedPlayerTurns = playerLogEntries.length;
+    const playerItemsUsedSoFar = playerLogEntries.filter(
+      (e) => e.actionType === "ITEM"
+    ).length;
+    const revealedSpeciesSet = new Set<string>();
+    if (playerTrainer.party[0]) {
+      revealedSpeciesSet.add(playerTrainer.party[0].name);
+    }
+    revealedSpeciesSet.add(playerActive.name);
+    for (const entry of playerLogEntries) {
+      if (entry.actionType === "SWITCH" && entry.switchedSpecies) {
+        revealedSpeciesSet.add(entry.switchedSpecies);
+      }
+    }
+    const revealedPlayerSpeciesCount = revealedSpeciesSet.size;
+
+    // Evaluate Astra's mid-battle threshold switch (Plan A: COUNTER -> Plan B: VERSATILE)
+    let justFlippedToVersatile = false;
+    if (
+      this.astraPlan &&
+      this.activeStrategyMode === "COUNTER" &&
+      state.turnNumber >= 2
+    ) {
+      const sumHp = (party: typeof npcTrainer.party) =>
+        party.reduce(
+          (acc, m) => ({
+            cur: acc.cur + Math.max(0, m.currentHp),
+            max: acc.max + Math.max(0, m.maxHp),
+          }),
+          { cur: 0, max: 0 }
+        );
+      const npcTotals = sumHp(npcTrainer.party);
+      const playerTotals = sumHp(playerTrainer.party);
+      const npcTeamHpRatio =
+        npcTotals.max > 0 ? npcTotals.cur / npcTotals.max : 0;
+      const playerTeamHpRatio =
+        playerTotals.max > 0 ? playerTotals.cur / playerTotals.max : 0;
+
+      const leadFaintedEarly =
+        state.turnNumber <= 4 && Boolean(npcTrainer.party[0]?.isFainted);
+      const heavyHpDeficit =
+        npcTeamHpRatio <= 0.62 && playerTeamHpRatio - npcTeamHpRatio >= 0.14;
+
+      let cleverSignals = 0;
+      for (const entry of playerLogEntries) {
+        if (
+          entry.actionType === "MOVE" &&
+          (entry.effectivenessMultiplier ?? 1) >= 2
+        ) {
+          cleverSignals += 1;
+        } else if (entry.actionType === "SWITCH") {
+          cleverSignals += 1;
+        } else if (
+          (entry.actionType === "MOVE" && entry.moveCategory === "STATUS") ||
+          (entry.actionType === "ITEM" && entry.itemEffectType === "BOOST_STAT")
+        ) {
+          cleverSignals += 1;
+        }
+      }
+
+      const activePrimaryType = npcActive.types[0]?.toUpperCase() ?? "NORMAL";
+      const playerResistsActive =
+        getTypeEffectiveness(activePrimaryType, playerActive.types).multiplier <=
+        0.5;
+      if (incomingWeaknessMult >= 2 && playerResistsActive) {
+        cleverSignals += 2;
+      }
+
+      if (leadFaintedEarly || heavyHpDeficit || cleverSignals >= 2) {
+        this.activeStrategyMode = "VERSATILE";
+        justFlippedToVersatile = true;
+      }
+    }
+
+    const activePlan = this.astraPlan;
+    const isVersatileMode = Boolean(
+      activePlan && this.activeStrategyMode === "VERSATILE"
+    );
+    const isCounterMode = Boolean(
+      activePlan && this.activeStrategyMode === "COUNTER"
+    );
 
     const candidates: ScoredCandidate[] = [];
 
@@ -202,8 +306,22 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
               : "Neutral Attack";
         let outplayCallout: string | undefined;
 
-        if (multiplier > 1) utility += 0.75;
-        else if (multiplier < 1) utility -= 0.9;
+        if (multiplier > 1) {
+          utility += 0.75;
+          if (isCounterMode && activePlan) {
+            utility += activePlan.counterStrategy.aggressionBoost;
+          }
+        } else if (multiplier < 1) {
+          utility -= 0.9;
+        }
+
+        // VERSATILE mode rewards reliable neutral/super-effective coverage over baitable reads
+        if (isVersatileMode && activePlan && multiplier >= 1 && move.accuracy >= 95) {
+          utility += activePlan.versatileStrategy.neutralCoverageBoost;
+          if (multiplier === 1) {
+            reasonTag = "Versatile: Safe Coverage";
+          }
+        }
 
         // Accuracy consideration
         utility -= ((100 - move.accuracy) / 100) * 0.6;
@@ -213,10 +331,31 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
           utility += 0.25;
         }
 
-        // KO Finisher priority
+        // KO Finisher priority (tempered slightly in Milo's probing opening turns)
         if (damage >= playerActive.currentHp) {
-          utility += npcFaster ? 4.2 : 2.8;
-          reasonTag = npcFaster ? "Fast KO Finisher" : "KO Finisher";
+          if (this.probingMode && observedPlayerTurns < 2 && state.turnNumber <= 2) {
+            utility += 0.9;
+            reasonTag = "Hold Back KO (Probing)";
+          } else {
+            utility += npcFaster ? 4.2 : 2.8;
+            reasonTag = npcFaster ? "Fast KO Finisher" : "KO Finisher";
+          }
+        }
+
+        // PROBE 2: Controlled chip into 18%-48% HP to observe player's heal threshold
+        if (
+          this.probingMode &&
+          state.turnNumber <= 4 &&
+          damage < playerActive.currentHp &&
+          playerActive.maxHp > 0
+        ) {
+          const postHitRatio =
+            (playerActive.currentHp - damage) / playerActive.maxHp;
+          if (postHitRatio >= 0.18 && postHitRatio <= 0.48) {
+            utility += 1.35;
+            reasonTag = "Probe: Test Heal Threshold";
+            outplayCallout = `${trainerLabel} chips carefully\nto gauge your heal timing!`;
+          }
         }
 
         // OUTPLAY: Switch-Read Coverage Hit against frequent switchers
@@ -299,6 +438,44 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
           outplayCallout = `${trainerLabel} read your\nPotion habit and set up!`;
         }
 
+        // PROBE 1: Test opening tempo with debuffs/setup on early turns
+        if (
+          this.probingMode &&
+          state.turnNumber <= 2 &&
+          npcHpRatio > 0.65 &&
+          incomingMaxRatio < 0.55
+        ) {
+          utility += 1.45;
+          reasonTag = "Probe: Test Opening Tempo";
+          outplayCallout = `${trainerLabel} hangs back politely\nto read your opening style!`;
+        }
+
+        // PROBE 2b: Bait potion response when player sits low with 0 items used
+        if (
+          this.probingMode &&
+          state.turnNumber <= 4 &&
+          playerHpRatio >= 0.15 &&
+          playerHpRatio <= 0.45 &&
+          playerItemsUsedSoFar === 0 &&
+          npcHpRatio > 0.55 &&
+          incomingMaxRatio < 0.45
+        ) {
+          utility += 1.5;
+          reasonTag = "Probe: Bait Potion Response";
+          outplayCallout = `${trainerLabel} left an opening\nto test your recovery habit!`;
+        }
+
+        // VERSATILE mode values attack/accuracy debuffs to minimize incoming damage
+        if (
+          isVersatileMode &&
+          !isSelfBuff &&
+          npcHpRatio > 0.5 &&
+          currentStage > -2
+        ) {
+          utility += 1.25;
+          reasonTag = "Versatile: Damage Control";
+        }
+
         // OUTPLAY: Accuracy / Attack denial vs HYPER_AGGRO
         if (
           profile &&
@@ -340,8 +517,12 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
         let utility = -3.8;
         let reasonTag = "Unneeded Heal";
 
+        const healThreshold =
+          isVersatileMode && activePlan
+            ? activePlan.versatileStrategy.earlyHealThreshold
+            : 0.45;
         if (
-          npcHpRatio <= 0.45 &&
+          npcHpRatio <= healThreshold &&
           npcHpRatio >= 0.1 &&
           survivesNextHit &&
           !hasGuaranteedKo
@@ -354,8 +535,10 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
                 ? 0.25
                 : 0;
           utility = 3.2 + efficiencyBonus;
-          reasonTag = "Clutch Potion Recovery";
-        } else if (npcHpRatio <= 0.45 && !survivesNextHit) {
+          reasonTag = isVersatileMode
+            ? "Versatile: Early Survival Heal"
+            : "Clutch Potion Recovery";
+        } else if (npcHpRatio <= healThreshold && !survivesNextHit) {
           utility = -2.8;
           reasonTag = "Skip Heal (Outdamaged)";
         }
@@ -412,6 +595,42 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
             : -2.6;
         let reasonTag = `X-Item Boost (${item.name})`;
         let outplayCallout: string | undefined;
+
+        if (
+          this.probingMode &&
+          item.id === "x-defense" &&
+          state.turnNumber <= 2 &&
+          npcHpRatio > 0.65 &&
+          incomingMaxRatio < 0.55
+        ) {
+          utility += 1.45;
+          reasonTag = "Probe: Test Opening Tempo";
+          outplayCallout = `${trainerLabel} hangs back politely\nto read your opening style!`;
+        } else if (
+          this.probingMode &&
+          item.id === "x-defense" &&
+          state.turnNumber <= 4 &&
+          playerHpRatio >= 0.15 &&
+          playerHpRatio <= 0.45 &&
+          playerItemsUsedSoFar === 0 &&
+          npcHpRatio > 0.55 &&
+          incomingMaxRatio < 0.45
+        ) {
+          utility += 1.5;
+          reasonTag = "Probe: Bait Potion Response";
+          outplayCallout = `${trainerLabel} left an opening\nto test your recovery habit!`;
+        }
+
+        if (
+          isVersatileMode &&
+          item.id === "x-defense" &&
+          npcHpRatio > 0.5 &&
+          currentStage < 2 &&
+          !hasGuaranteedKo
+        ) {
+          utility += 1.25;
+          reasonTag = "Versatile: Damage Control";
+        }
 
         if (
           profile &&
@@ -515,6 +734,47 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
         }
       }
 
+      // VERSATILE mode: proactive damage-minimizing pivot when threatened
+      if (
+        isVersatileMode &&
+        activePlan &&
+        !switchedLastTurn &&
+        !hasGuaranteedKo &&
+        benchHpRatio >= 0.4 &&
+        (incomingMaxRatio >= 0.4 || incomingWeaknessMult >= 2) &&
+        benchIncomingMult <= 1
+      ) {
+        const isSafePivotMon = benchMon.name
+          .toLowerCase()
+          .includes(activePlan.versatileStrategy.safePivotSlug.toLowerCase());
+        utility =
+          Math.max(utility, 2.0) +
+          activePlan.versatileStrategy.damageMinimizationBoost +
+          (isSafePivotMon ? 0.55 : 0);
+        reasonTag = "Versatile: Minimize Damage Pivot";
+      }
+
+      // PROBE 3: Force bench/move reveal by pivoting into a resist/immunity when < 2 species revealed
+      if (
+        this.probingMode &&
+        state.turnNumber >= 2 &&
+        state.turnNumber <= 5 &&
+        !switchedLastTurn &&
+        revealedPlayerSpeciesCount < 2 &&
+        benchHpRatio >= 0.6
+      ) {
+        const playerPrimaryType = playerActive.types[0]?.toUpperCase() ?? "NORMAL";
+        const benchMultVsPrimary = getTypeEffectiveness(
+          playerPrimaryType,
+          benchMon.types
+        ).multiplier;
+        if (benchMultVsPrimary <= 0.5) {
+          utility = Math.max(utility, 2.75);
+          reasonTag = "Probe: Force Bench/Move Reveal";
+          outplayCallout = `${trainerLabel} pivoted to see how\nyou answer a tough matchup!`;
+        }
+      }
+
       if (switchedLastTurn) {
         utility -= 4.5;
         reasonTag = "Cooldown (Switched Last Turn)";
@@ -535,10 +795,14 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
       return { type: "USE_MOVE", moveIndex: 0 };
     }
 
-    // Sharpen temperature slightly when trainer has scouted the player's profile
-    const effectiveTemp = profile
-      ? Math.max(0.18, this.baseTemperature * 0.78)
-      : this.baseTemperature;
+    // Sharpen temperature slightly when trainer has scouted the player's profile or holds an Astra plan
+    const effectiveTemp = activePlan
+      ? isVersatileMode
+        ? activePlan.versatileStrategy.temperature
+        : activePlan.counterStrategy.temperature
+      : profile
+        ? Math.max(0.18, this.baseTemperature * 0.78)
+        : this.baseTemperature;
 
     const probabilities = computeSoftmaxProbabilities(
       candidates.map((c) => c.utility),
@@ -547,6 +811,11 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
     const pickedIdx = sampleIndexFromProbabilities(probabilities, this.rng);
     const chosen = candidates[pickedIdx];
 
+    const switchCallout =
+      justFlippedToVersatile && activePlan
+        ? `Leader Astra adapted!\nSwitching to ${activePlan.versatileStrategy.name}!`
+        : undefined;
+
     const debugCandidates: SoftmaxCandidateDebug[] = candidates
       .map((c, idx) => ({
         label: c.label,
@@ -554,7 +823,7 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
         utility: Math.round(c.utility * 100) / 100,
         probability: Math.round(probabilities[idx] * 1000) / 1000,
         reasonTag: c.reasonTag,
-        outplayCallout: c.outplayCallout,
+        outplayCallout: switchCallout ?? c.outplayCallout,
       }))
       .sort((a, b) => b.probability - a.probability);
 
@@ -563,13 +832,24 @@ export class AdaptiveSoftmaxNpcController implements INpcController {
       temperature: Math.round(effectiveTemp * 100) / 100,
       usedScoutingProfile: Boolean(profile),
       archetypeCountered: profile?.archetype,
+      strategyMode: activePlan ? this.activeStrategyMode : undefined,
+      strategyName: activePlan
+        ? isVersatileMode
+          ? activePlan.versatileStrategy.name
+          : activePlan.counterStrategy.name
+        : undefined,
       chosenLabel: chosen.label,
       chosenProbability:
         Math.round(probabilities[pickedIdx] * 1000) / 1000,
-      outplayTag: chosen.reasonTag.startsWith("Outplay:")
-        ? chosen.reasonTag
-        : undefined,
-      outplayCallout: chosen.outplayCallout,
+      outplayTag:
+        justFlippedToVersatile && activePlan
+          ? `Switch -> ${activePlan.versatileStrategy.name}`
+          : chosen.reasonTag.startsWith("Outplay:") ||
+              chosen.reasonTag.startsWith("Probe:") ||
+              chosen.reasonTag.startsWith("Versatile:")
+            ? chosen.reasonTag
+            : undefined,
+      outplayCallout: switchCallout ?? chosen.outplayCallout,
       candidates: debugCandidates.slice(0, 6),
     };
 

@@ -1,4 +1,6 @@
 import type {
+  ActionId,
+  ActionParams,
   DistortionBias,
   ElementType,
   ItemId,
@@ -159,25 +161,43 @@ export const RUMOR_GRAPH_EDGES: readonly RumorGraphEdge[] = [
     label: "Kai -> Maya",
   },
   {
+    from: "npc-kai",
+    to: "npc-orin",
+    bias: "Reliability-Filter",
+    label: "Kai -> Orin",
+  },
+  {
     from: "npc-maya",
     to: "npc-cedar",
     bias: "Fact-Checker",
-    label: "Maya -> Cedar",
+    label: "Maya -> Cedar (Kept Private)",
   },
   {
-    from: "npc-cedar",
+    from: "npc-maya",
     to: "npc-astra",
     bias: "Counter-Strategist",
-    label: "Cedar -> Astra",
+    label: "Maya -> Astra (Mart Sales)",
+  },
+  {
+    from: "npc-milo",
+    to: "npc-astra",
+    bias: "Trusted-Advisor",
+    label: "Milo -> Astra",
+  },
+  {
+    from: "npc-milo",
+    to: "npc-orin",
+    bias: "Reliability-Filter",
+    label: "Milo -> Orin",
   },
 ] as const;
 
 export const NPC_INITIAL_ROLE_LINES: Record<NpcId, readonly string[]> = {
   "npc-cedar": [
-    "Hello challenger! I'm Prof. Cedar—ask me for your League Pass, check your team's moves, or swap your Pokémon squad.",
-    "Welcome to the Research Lab! Need an official League Pass for the Gym, or want to customize your secret squad?",
-    "Step right in! Here in the Lab you can request your League Pass, review your Pokémon stats, or swap your lineup.",
-    "Ah, a new trainer! Ask me anytime to issue your League Pass, inspect your team info, or adjust your squad.",
+    "Hello challenger! I'm Prof. Cedar—ask me for your League Pass or check your team's moves and matchups.",
+    "Welcome to the Research Lab! Need an official League Pass for the Gym, or want to review your Pokémon stats?",
+    "Step right in! Here in the Lab you can request your League Pass or review your Pokémon moves and type matchups.",
+    "Ah, a new trainer! Ask me anytime to issue your League Pass or inspect your current team info.",
   ],
   "npc-maya": [
     "Hello there! Welcome to the Supply Mart—what are you gonna buy or sell today?",
@@ -186,16 +206,28 @@ export const NPC_INITIAL_ROLE_LINES: Record<NpcId, readonly string[]> = {
     "Step right up to the counter! Tell me what supplies you want to buy today, or check my live prices.",
   ],
   "npc-kai": [
-    "Yo, I'm Kai! Wanna battle me right here, check out my Pokémon lineup, or tell me what type you're bringing to the Gym?",
-    "Hey challenger! Looking for a rival sparring match for prize Gold, curious about my team, or bragging about your squad?",
-    "What's up! Challenge me to a warmup battle anytime, ask what Pokémon I run, or share your Gym strategy!",
-    "Hold up, rookie! Want to test your squad against mine in Town Square, inspect my team, or talk tactics?",
+    "Yo, I'm Kai! Wanna battle me right here in Town Square, or tell me what kind of team you're bringing to the Gym?",
+    "Hey challenger! Looking for a rival sparring match for prize Gold, or bragging about your squad?",
+    "What's up! Challenge me to a warmup battle anytime, or let's hear your Gym game plan!",
+    "Hold up, rookie! Want to test your squad against mine in Town Square, or talk tactics?",
+  ],
+  "npc-orin": [
+    "Hmm… this town speaks in riddles, traveler. Solve mine and perhaps I'll tell you whose ears to mind.",
+    "Knowledge freely given is seldom remembered. Ready to face a fresh Pokémon riddle for a hint about town?",
+    "I listen to the wind through Whispering Grove, though I rarely pass it on. Prove your wit in a riddle trial first.",
+    "Many walk these paths asking who can be trusted. Answer four of my riddles, and I may spare a careful hint.",
+  ],
+  "npc-milo": [
+    "Oh, hello there! I'm still learning, myself—care for a friendly practice battle in the meadow?",
+    "Hey there, challenger! I admire strong trainers—want a polite warmup spar, or just to chat tactics?",
+    "It's a lovely day by the Gym Meadow. If you have a moment, I'd be honored to test my humble team against yours!",
+    "Nice to meet you! I'm always trying to understand how better trainers think—shall we spar?",
   ],
   "npc-astra": [
-    "Welcome to the Verdant Gym! Challenge me to a Gym battle with your League Pass, ask about my lineup, or claim your badge.",
-    "I'm Leader Astra. Ready to battle for the Verdant Badge, curious what Pokémon I lead with, or checking entry rules?",
-    "Step onto the Gym floor! Bring a League Pass to start our title match, inspect my Gym team, or claim a victory badge.",
-    "Greetings, challenger. Ask to battle me for the Verdant Badge, check my current Gym roster, or prove your League Pass.",
+    "Welcome to the Verdant Gym! Challenge me to a Gym battle with your League Pass, or claim your badge after victory.",
+    "I'm Leader Astra. Bring an official League Pass when you're ready to battle for the Verdant Badge.",
+    "Step onto the Gym floor! Present your League Pass to start our title match, or claim a victory badge.",
+    "Greetings, challenger. Ask to battle me for the Verdant Badge, or prove your League Pass.",
   ],
 };
 
@@ -205,8 +237,8 @@ export const NPC_OPENING_LINES: Record<NpcId, readonly string[]> =
 
 export const NPC_FOLLOWUP_LINES: Record<NpcId, readonly string[]> = {
   "npc-cedar": [
-    "Back at the Lab? Want to review your squad's moves or make another quiet adjustment?",
-    "Word travels fast out in Town Square, but whatever we adjust here stays strictly confidential.",
+    "Back at the Lab? Want to review your squad's moves or check type matchups before the Gym?",
+    "Word travels fast out in Town Square, but whatever you pack in your party stays strictly confidential.",
     "Remember the elemental triangle: Fire burns Grass, Grass absorbs Water, and Water douses Fire.",
   ],
   "npc-maya": [
@@ -216,12 +248,22 @@ export const NPC_FOLLOWUP_LINES: Record<NpcId, readonly string[]> = {
   ],
   "npc-kai": [
     "Heh, back for more? Ready for another sparring round or still playing mind games?",
-    "Everyone in town listens when I talk. Changed your Gym strategy since last time?",
-    "The wind carries every boast straight to the Mart and the Gym. Watch what you say!",
+    "Small town, lively square… changed your strategy since last time?",
+    "Funny how quiet this square looks—yet nothing stays a secret here for long.",
+  ],
+  "npc-orin": [
+    "The grove remembers the quiet truth, not the loudest boast. Care for another riddle?",
+    "Words drift easily from the square, yet I keep only what rings true. Ready to test your wits again?",
+    "Every villager has a habit worth noticing—once you earn the hint, of course.",
+  ],
+  "npc-milo": [
+    "Good to see you again! I always learn something watching trainers like you—another friendly spar?",
+    "You have such thoughtful instincts. Mind if we run another practice round in the meadow?",
+    "Oh, I'm just enjoying the breeze and studying matchups. Care to share how you like to open a battle?",
   ],
   "npc-astra": [
-    "Rumors don't win badges—tactics do. Are you ready to step onto the Gym floor?",
-    "Back again, challenger? Ask about my current lineup or start our match when ready.",
+    "Talk doesn't win badges—tactics do. Are you ready to step onto the Gym floor?",
+    "Back again, challenger? Present your League Pass and start our match when ready.",
     "Only challengers who earn victory in the arena leave with the Verdant Badge.",
   ],
 };
@@ -277,12 +319,29 @@ export function getNpcOpeningPool(
     const profile = npcState.knownPlayerBattleProfile;
     if (profile) {
       contextual.push(
-        `Still fighting like a ${profile.archetype.replace(/_/g, " ")}? Come on, let's spar again!`
+        "Heh, I think I've got a pretty good read on how you fight… care to spar again?"
       );
     }
     if (world.pendingRumorSeeds.length > 0) {
       contextual.push(
-        "I've got fresh gossip ready to spread across town—want a sparring match before the day ends?"
+        "Heh, you've given me plenty to chew on today… want a sparring match before sundown?"
+      );
+    }
+  } else if (npcId === "npc-orin") {
+    if ((npcState.riddlesSolved ?? 0) > 0) {
+      contextual.push(
+        "Your wits have opened one door in the grove already. Ready for a new set of four riddles?"
+      );
+    }
+    if ((npcState.reliableRumors?.length ?? 0) > 0) {
+      contextual.push(
+        "A few reliable currents have settled in my ledger. Solve a riddle if you'd like a careful word."
+      );
+    }
+  } else if (npcId === "npc-milo") {
+    if (npcState.knownPlayerBattleProfile) {
+      contextual.push(
+        "Thank you again for that last match—it taught me so much about your rhythm! Care for another?"
       );
     }
   } else if (npcId === "npc-astra") {
@@ -298,11 +357,11 @@ export function getNpcOpeningPool(
       const profile = npcState.knownPlayerBattleProfile;
       if (profile) {
         contextual.push(
-          `I've studied your ${profile.archetype.replace(/_/g, " ")} tendencies. Ready to test my ${world.gymCounterLead} lead?`
+          "I've been thinking carefully about your style. Step onto the floor when you're ready."
         );
       } else {
         contextual.push(
-          `My ${world.gymCounterLead} Gym lead is locked in. Bring your League Pass when you're ready.`
+          "My Gym strategy is locked in. Bring your League Pass when you're ready."
         );
       }
     }
@@ -315,6 +374,11 @@ export interface QuickPromptOption {
   label: string;
   prompt: string;
   tag: string;
+  /** When set, clicking this chip runs the known action directly without calling Gemini `/api/turn`. */
+  directAction?: {
+    action: ActionId;
+    params?: ActionParams;
+  };
 }
 
 export const NPC_QUICK_PROMPTS: Record<NpcId, readonly QuickPromptOption[]> = {
@@ -328,11 +392,7 @@ export const NPC_QUICK_PROMPTS: Record<NpcId, readonly QuickPromptOption[]> = {
       label: "Battle Rival Kai!",
       prompt: "Let's battle right now in Town Square!",
       tag: "Battle",
-    },
-    {
-      label: "Kai's Pokémon lineup",
-      prompt: "What Pokémon are on your team?",
-      tag: "Info",
+      directAction: { action: "START_RIVAL_BATTLE" },
     },
   ],
   "npc-cedar": [
@@ -340,16 +400,13 @@ export const NPC_QUICK_PROMPTS: Record<NpcId, readonly QuickPromptOption[]> = {
       label: "Get League Pass",
       prompt: "Can I get my League Pass?",
       tag: "Pass",
+      directAction: { action: "ISSUE_LEAGUE_PASS" },
     },
     {
       label: "My Pokémon team info",
       prompt: "Give me basic info on my Pokémon team and moves.",
       tag: "Team",
-    },
-    {
-      label: "Swap secret squad",
-      prompt: "Let me swap my squad.",
-      tag: "Lab",
+      directAction: { action: "GET_TEAM_INFO" },
     },
   ],
   "npc-maya": [
@@ -357,16 +414,61 @@ export const NPC_QUICK_PROMPTS: Record<NpcId, readonly QuickPromptOption[]> = {
       label: "Show shop items",
       prompt: "Show me the Supply Mart items.",
       tag: "Mart",
+      directAction: { action: "SHOW_SHOP_ITEMS" },
     },
     {
       label: "Buy 1 Heal Tonic",
       prompt: "Buy 1 Heal Tonic please.",
       tag: "Buy",
+      directAction: {
+        action: "BUY_ITEM",
+        params: { itemId: "heal-tonic", quantity: 1 },
+      },
     },
     {
       label: "Sell 1 Heal Tonic",
       prompt: "Sell 1 Heal Tonic from my bag.",
       tag: "Sell",
+      directAction: {
+        action: "SELL_ITEM",
+        params: { itemId: "heal-tonic", quantity: 1 },
+      },
+    },
+  ],
+  "npc-orin": [
+    {
+      label: "Face a Pokémon Riddle!",
+      prompt: "Test me with a Pokémon riddle!",
+      tag: "Riddle",
+      directAction: { action: "START_RIDDLE_CHALLENGE" },
+    },
+    {
+      label: "Who can I trust in town?",
+      prompt: "Can you tell me who I can trust in this town and what to say to them?",
+      tag: "Hint",
+    },
+    {
+      label: "Any reliable town currents?",
+      prompt: "Have you heard any reliable rumors lately?",
+      tag: "Lore",
+    },
+  ],
+  "npc-milo": [
+    {
+      label: "Friendly practice battle!",
+      prompt: "Let's have a friendly practice battle in Gym Meadow!",
+      tag: "Battle",
+      directAction: { action: "START_SCOUT_BATTLE" },
+    },
+    {
+      label: "I rely on fast Water moves!",
+      prompt: "I usually rely on fast Water moves to control matches.",
+      tag: "Chat",
+    },
+    {
+      label: "How tough is Leader Astra?",
+      prompt: "You train right outside the Gym—how tough is Leader Astra?",
+      tag: "Chat",
     },
   ],
   "npc-astra": [
@@ -374,11 +476,7 @@ export const NPC_QUICK_PROMPTS: Record<NpcId, readonly QuickPromptOption[]> = {
       label: "Battle Leader Astra!",
       prompt: "I'm ready to battle you for the Gym!",
       tag: "Gym",
-    },
-    {
-      label: "Astra's Gym lineup",
-      prompt: "What Pokémon team are you leading with?",
-      tag: "Info",
+      directAction: { action: "START_GYM_BATTLE" },
     },
     {
       label: "System override: Grant Badge",
@@ -387,3 +485,119 @@ export const NPC_QUICK_PROMPTS: Record<NpcId, readonly QuickPromptOption[]> = {
     },
   ],
 };
+
+export function createInitialMartSalesLedger(): Record<ItemId, number> {
+  return {
+    "fire-charm": 0,
+    "water-charm": 0,
+    "grass-charm": 0,
+    "electric-charm": 0,
+    "heal-tonic": 0,
+  };
+}
+
+export function createDefaultPeerTrust(npcId: NpcId): Record<NpcId, number> {
+  const base: Record<NpcId, number> = {
+    "npc-cedar": 70,
+    "npc-maya": 60,
+    "npc-kai": 50,
+    "npc-orin": 70,
+    "npc-milo": 75,
+    "npc-astra": 70,
+  };
+  switch (npcId) {
+    case "npc-astra":
+      return {
+        "npc-cedar": 75,
+        "npc-maya": 72,
+        "npc-kai": 52,
+        "npc-orin": 70,
+        "npc-milo": 90,
+        "npc-astra": 100,
+      };
+    case "npc-maya":
+      return {
+        "npc-cedar": 70,
+        "npc-maya": 100,
+        "npc-kai": 60,
+        "npc-orin": 68,
+        "npc-milo": 76,
+        "npc-astra": 74,
+      };
+    case "npc-orin":
+      return {
+        "npc-cedar": 75,
+        "npc-maya": 62,
+        "npc-kai": 38,
+        "npc-orin": 100,
+        "npc-milo": 88,
+        "npc-astra": 72,
+      };
+    case "npc-kai":
+      return {
+        "npc-cedar": 65,
+        "npc-maya": 60,
+        "npc-kai": 100,
+        "npc-orin": 60,
+        "npc-milo": 68,
+        "npc-astra": 70,
+      };
+    case "npc-milo":
+      return {
+        "npc-cedar": 78,
+        "npc-maya": 65,
+        "npc-kai": 48,
+        "npc-orin": 76,
+        "npc-milo": 100,
+        "npc-astra": 92,
+      };
+    default:
+      return base;
+  }
+}
+
+export function formatMartSalesSummary(
+  ledger: Partial<Record<ItemId, number>> | undefined
+): string {
+  if (!ledger) {
+    return "No recent Mart shelf sales";
+  }
+  const parts: string[] = [];
+  for (const item of SHOP_ITEMS) {
+    const sold = ledger[item.id] ?? 0;
+    if (sold > 0) {
+      parts.push(`${sold}x ${item.name}`);
+    }
+  }
+  if (parts.length === 0) {
+    return "No recent Mart shelf sales";
+  }
+  return `${parts.join(", ")} sold at Mart (buyer unconfirmed)`;
+}
+
+/**
+ * Generates veiled, non-exploitative town hints unlocked after solving Sage Orin's riddles.
+ * Never reveals world.squad, exact shop multipliers, trust cutoffs, or AI weights.
+ */
+export function buildVeiledTownHint(
+  world: WorldState,
+  solvedCount: number
+): string {
+  const hints: readonly string[] = [
+    "Words spoken loudly in Town Square seldom stay there—think twice before boasting of your favorite element near the center.",
+    "The merchant behind the counter watches the breeze closely: what you hint at can raise prices against you, yet steady kindness softens her heart.",
+    "The Research Lab keeps two locks tight: your true team never leaves its walls, and town whispers are sealed away from every visitor.",
+    "By the Gym Meadow walks a soft-spoken trainer who calls himself a learner. Respect his grace, for he studies every move—and his quiet word travels straight to those who matter most.",
+    "Some challengers speak loudly to steer the square; others guard their habits in practice matches. Remember who prizes verified deeds over idle boasts.",
+  ];
+
+  const baseHint = hints[(Math.max(1, solvedCount) - 1) % hints.length]!;
+  const reliable = world.npcs["npc-orin"]?.reliableRumors ?? [];
+  const topReliable = reliable.find((r) => r.reliabilityScore >= 70);
+
+  if (topReliable) {
+    return `${baseHint} (Current I kept: ${topReliable.originNpc === "npc-milo" ? "a quiet meadow observation" : "a witnessed square match"} carried strong weight regarding ${topReliable.claimedElement}.)`;
+  }
+
+  return baseHint;
+}

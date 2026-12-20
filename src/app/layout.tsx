@@ -17,13 +17,13 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Badge & Bluff — Verdant Town",
+  title: "Badge & Bluff — Adaptive AI Town RPG Powered by Gemini 4",
   description:
-    "Playable GBA-inspired social deduction and Pokémon battle town powered by adaptive NPC intelligence.",
+    "A GBA-inspired social-deduction Pokémon town RPG where NPCs gossip, enforce deterministic guardrails, and build Gemini 4 dual-plan counter-strategies. Explore the mechanics or jump straight into Verdant Town.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e1513",
+  themeColor: "#ece6d8",
 };
 
 export default function RootLayout({
@@ -35,14 +35,14 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${sansFont.variable} ${monoFont.variable}`}
-      style={{ colorScheme: "dark" }}
+      style={{ colorScheme: "light" }}
     >
-      <body className="min-h-screen bg-[var(--color-canvas)] font-sans text-[var(--color-ink)] antialiased selection:bg-[#d4a94e]/30 selection:text-[#f8f4e8]">
+      <body className="min-h-screen bg-[var(--color-canvas)] font-sans text-[var(--color-ink)] antialiased selection:bg-[#b87c18]/25 selection:text-[#1a241f]">
         <a
-          href="#main-viewport"
+          href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:border-2 focus:border-[var(--color-brass)] focus:bg-[var(--color-surface-elevated)] focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--color-ink)] focus:shadow-lg"
         >
-          Skip to game viewport
+          Skip to main content
         </a>
         {children}
       </body>

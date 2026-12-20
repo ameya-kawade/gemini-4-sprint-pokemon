@@ -73,6 +73,8 @@ export class TownScene extends Phaser.Scene {
   public gridEngine!: GridEngine;
 
   private isModalOpen = false;
+  private isControlsGuideOpen = false;
+  private isGameFocused = true;
   private isMuted = false;
 
   private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -96,6 +98,11 @@ export class TownScene extends Phaser.Scene {
 
   init(): void {
     this.isModalOpen = false;
+    this.isControlsGuideOpen = false;
+    this.isGameFocused =
+      typeof document === "undefined"
+        ? true
+        : !document.hidden && document.hasFocus();
     this.isMuted = false;
     this.interactKeys = [];
     this.characterSprites = new Map();
@@ -232,8 +239,29 @@ export class TownScene extends Phaser.Scene {
     }
 
     // 5. EventBus Listeners
-    const onModalOpen = () => this.setModalLock(true);
-    const onModalClose = () => this.setModalLock(false);
+    const syncAudioFocus = () => {
+      const focused =
+        typeof document === "undefined"
+          ? true
+          : !document.hidden && document.hasFocus();
+      this.isGameFocused = focused;
+      this.townMusic?.setFocusPaused(!focused || this.isControlsGuideOpen);
+    };
+
+    const onModalOpen = (payload?: GameEventMap["ui-modal-open"]) => {
+      if (payload?.reason === "controls-guide") {
+        this.isControlsGuideOpen = true;
+        syncAudioFocus();
+      }
+      this.setModalLock(true);
+    };
+    const onModalClose = (payload?: GameEventMap["ui-modal-close"]) => {
+      if (payload?.reason === "controls-guide") {
+        this.isControlsGuideOpen = false;
+        syncAudioFocus();
+      }
+      this.setModalLock(false);
+    };
     const onTriggerEmote = ({
       characterId,
       emote,
@@ -271,9 +299,15 @@ export class TownScene extends Phaser.Scene {
     EventBus.on("audio-play", onAudioPlay);
     EventBus.on("audio-mute-changed", onMuteChanged);
 
-    // 5b. Built-in Web Audio Town Chiptune (starts immediately or on first user gesture)
+    // 5b. Built-in Web Audio Town Chiptune (plays only when game is focused and not on Controls guide)
+    if (this.sound) {
+      this.sound.pauseOnBlur = true;
+    }
     this.townMusic = new TownChiptunePlayer(this);
+    syncAudioFocus();
+
     const onSoundUnlocked = () => {
+      syncAudioFocus();
       this.townMusic?.start();
     };
     if (this.sound.locked) {
@@ -281,6 +315,31 @@ export class TownScene extends Phaser.Scene {
     } else {
       this.townMusic.start();
     }
+
+    const onWindowBlur = () => {
+      this.isGameFocused = false;
+      this.townMusic?.setFocusPaused(true);
+    };
+    const onWindowFocus = () => {
+      syncAudioFocus();
+    };
+    const onVisibilityChange = () => {
+      syncAudioFocus();
+    };
+    const onPageHide = () => {
+      this.isGameFocused = false;
+      this.townMusic?.stop();
+      this.sound?.stopAll();
+    };
+
+    this.game.events.on(Phaser.Core.Events.BLUR, onWindowBlur);
+    this.game.events.on(Phaser.Core.Events.FOCUS, onWindowFocus);
+    this.game.events.on(Phaser.Core.Events.HIDDEN, onWindowBlur);
+    this.game.events.on(Phaser.Core.Events.VISIBLE, onWindowFocus);
+    window.addEventListener("blur", onWindowBlur);
+    window.addEventListener("focus", onWindowFocus);
+    window.addEventListener("pagehide", onPageHide);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     // 6. Clean up all external listeners & subscriptions on SHUTDOWN and DESTROY
     // (game.destroy(true) emits DESTROY without emitting SHUTDOWN first in Phaser 4)
@@ -294,9 +353,19 @@ export class TownScene extends Phaser.Scene {
       this.events.off(Phaser.Scenes.Events.SHUTDOWN, cleanup);
       this.events.off(Phaser.Scenes.Events.DESTROY, cleanup);
 
+      this.game.events.off(Phaser.Core.Events.BLUR, onWindowBlur);
+      this.game.events.off(Phaser.Core.Events.FOCUS, onWindowFocus);
+      this.game.events.off(Phaser.Core.Events.HIDDEN, onWindowBlur);
+      this.game.events.off(Phaser.Core.Events.VISIBLE, onWindowFocus);
+      window.removeEventListener("blur", onWindowBlur);
+      window.removeEventListener("focus", onWindowFocus);
+      window.removeEventListener("pagehide", onPageHide);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+
       this.sound?.off(Phaser.Sound.Events.UNLOCKED, onSoundUnlocked);
       this.townMusic?.stop();
       this.townMusic = null;
+      this.sound?.stopAll();
 
       EventBus.off("ui-modal-open", onModalOpen);
       EventBus.off("ui-modal-close", onModalClose);
@@ -543,47 +612,182 @@ export class TownScene extends Phaser.Scene {
     this.activeEmotes.set(characterId, { sprite, timer: holdTimer });
   }
 
+  private getGossipHopStyle(hop: {
+    from: NpcId;
+    to: NpcId;
+    label?: string;
+    accepted: boolean;
+  }): { stroke: number; orbFill: number; textColor: string; dashed: boolean } {
+    if (!hop.accepted) {
+      return {
+        stroke: 0x94a3b8,
+        orbFill: 0xcbd5e1,
+        textColor: "#cbd5e1",
+        dashed: true,
+      };
+    }
+
+    const label = hop.label ?? "";
+    if (
+      (hop.from === "npc-milo" && hop.to === "npc-astra") ||
+      label.startsWith("Trusted:") ||
+      label.startsWith("Stored:")
+    ) {
+      return {
+        stroke: 0x34d399,
+        orbFill: 0xa7f3d0,
+        textColor: "#a7f3d0",
+        dashed: false,
+      };
+    }
+
+    if (label === "Mart Sales" || label.includes("Price")) {
+      return {
+        stroke: 0xf59e0b,
+        orbFill: 0xfde68a,
+        textColor: "#fde68a",
+        dashed: false,
+      };
+    }
+
+    if (label === "Sealed Note") {
+      return {
+        stroke: 0x5fa8b0,
+        orbFill: 0xb6e3e8,
+        textColor: "#b6e3e8",
+        dashed: true,
+      };
+    }
+
+    return {
+      stroke: 0x38bdf8,
+      orbFill: 0xfef08a,
+      textColor: "#e0f2fe",
+      dashed: false,
+    };
+  }
+
   private playGossipWave(
-    hops?: Array<{ from: NpcId; to: NpcId; emote?: EmoteKind }>
+    hops?: Array<{
+      from: NpcId;
+      to: NpcId;
+      emote?: EmoteKind;
+      label?: string;
+      accepted?: boolean;
+    }>
   ): void {
-    const sequence: Array<{ from: NpcId; to: NpcId; emote: EmoteKind }> =
+    const sequence: Array<{
+      from: NpcId;
+      to: NpcId;
+      emote: EmoteKind;
+      label?: string;
+      accepted: boolean;
+    }> =
       hops && hops.length > 0
         ? hops.map((h) => ({
             from: h.from,
             to: h.to,
             emote: h.emote ?? "alert",
+            label: h.label,
+            accepted: h.accepted ?? true,
           }))
         : [
-            { from: "npc-kai", to: "npc-astra", emote: "alert" },
-            { from: "npc-kai", to: "npc-maya", emote: "question" },
-            { from: "npc-maya", to: "npc-cedar", emote: "alert" },
+            {
+              from: "npc-kai",
+              to: "npc-astra",
+              emote: "alert",
+              label: "Claim",
+              accepted: true,
+            },
+            {
+              from: "npc-kai",
+              to: "npc-maya",
+              emote: "question",
+              label: "Price+",
+              accepted: true,
+            },
+            {
+              from: "npc-maya",
+              to: "npc-cedar",
+              emote: "alert",
+              label: "Sealed Note",
+              accepted: true,
+            },
           ];
 
     this.playSfx(AUDIO_KEYS.CHIME, 0.75);
+    const bounds = this.cameras.main.getBounds();
+    const mapMaxX = bounds.width > 0 ? bounds.width : 448;
+    const mapMaxY = bounds.height > 0 ? bounds.height : 320;
 
     sequence.forEach((hop, index) => {
-      const delayTimer = this.time.delayedCall(index * 250, () => {
+      const delayTimer = this.time.delayedCall(index * 520, () => {
         const fromSprite = this.characterSprites.get(hop.from);
         const toSprite = this.characterSprites.get(hop.to);
         if (!fromSprite || !toSprite) {
           return;
         }
 
+        const style = this.getGossipHopStyle(hop);
         const fromCenter = this.getSpriteCenter(fromSprite);
         const toCenter = this.getSpriteCenter(toSprite);
         const p0 = new Phaser.Math.Vector2(fromCenter.x, fromCenter.y - 6);
         const p2 = new Phaser.Math.Vector2(toCenter.x, toCenter.y - 6);
         const p1 = new Phaser.Math.Vector2(
           (p0.x + p2.x) / 2,
-          Math.max(12, Math.min(p0.y, p2.y) - 34)
+          Math.max(14, Math.min(p0.y, p2.y) - 34)
         );
         const curve = new Phaser.Curves.QuadraticBezier(p0, p1, p2);
 
         const arcGraphics = this.add.graphics().setDepth(25);
         const orb = this.add
-          .circle(p0.x, p0.y, 3, 0xfef08a)
-          .setStrokeStyle(1, 0x38bdf8)
+          .circle(p0.x, p0.y, 3, style.orbFill)
+          .setStrokeStyle(1, style.stroke)
           .setDepth(26);
+
+        let pillBg: Phaser.GameObjects.Graphics | null = null;
+        let pillText: Phaser.GameObjects.Text | null = null;
+
+        if (hop.label && hop.label.trim().length > 0) {
+          const textX = Phaser.Math.Clamp(p1.x, 38, mapMaxX - 38);
+          const textY = Phaser.Math.Clamp(p1.y - 6, 12, mapMaxY - 12);
+
+          pillText = this.add
+            .text(textX, textY, hop.label, {
+              fontFamily: '"m5x7", monospace',
+              fontSize: "11px",
+              color: style.textColor,
+              align: "center",
+              resolution: 2,
+            })
+            .setOrigin(0.5, 0.5)
+            .setDepth(28)
+            .setAlpha(0);
+
+          const padX = 5;
+          const padY = 2;
+          const w = pillText.width + padX * 2;
+          const h = pillText.height + padY * 2;
+          const clampedX = Phaser.Math.Clamp(
+            textX,
+            w / 2 + 4,
+            mapMaxX - w / 2 - 4
+          );
+          const clampedY = Phaser.Math.Clamp(
+            textY,
+            h / 2 + 4,
+            mapMaxY - h / 2 - 4
+          );
+          pillText.setPosition(clampedX, clampedY);
+
+          pillBg = this.add.graphics().setDepth(27).setAlpha(0);
+          pillBg.fillStyle(0x0e1513, 0.92);
+          pillBg.lineStyle(1, style.stroke, hop.accepted ? 0.9 : 0.7);
+          pillBg.fillRoundedRect(clampedX - w / 2, clampedY - h / 2, w, h, 3);
+          pillBg.strokeRoundedRect(clampedX - w / 2, clampedY - h / 2, w, h, 3);
+        }
+
+        let pillShown = false;
 
         this.tweens.addCounter({
           from: 0,
@@ -592,34 +796,85 @@ export class TownScene extends Phaser.Scene {
           ease: "Sine.easeInOut",
           onUpdate: (tween) => {
             const t = tween.getValue() ?? 0;
-            arcGraphics.clear();
-            arcGraphics.lineStyle(2, 0x38bdf8, 0.85);
-            const steps = 20;
-            const maxStep = Math.max(1, Math.floor(steps * t));
-            arcGraphics.beginPath();
-            const startPt = curve.getPoint(0);
-            arcGraphics.moveTo(startPt.x, startPt.y);
-            for (let i = 1; i <= maxStep; i++) {
-              const pt = curve.getPoint((i / steps) * t / Math.max(t, 0.0001));
-              arcGraphics.lineTo(pt.x, pt.y);
+            if (!arcGraphics.isDestroyed) {
+              arcGraphics.clear();
+              arcGraphics.lineStyle(
+                style.dashed ? 1.5 : 2,
+                style.stroke,
+                style.dashed ? 0.75 : 0.88
+              );
+              const steps = 20;
+              const maxStep = Math.max(1, Math.floor(steps * t));
+              if (style.dashed) {
+                for (let i = 0; i < maxStep; i += 2) {
+                  const a = curve.getPoint(i / steps);
+                  const b = curve.getPoint(Math.min(i + 1, maxStep) / steps);
+                  arcGraphics.beginPath();
+                  arcGraphics.moveTo(a.x, a.y);
+                  arcGraphics.lineTo(b.x, b.y);
+                  arcGraphics.strokePath();
+                }
+              } else {
+                arcGraphics.beginPath();
+                const startPt = curve.getPoint(0);
+                arcGraphics.moveTo(startPt.x, startPt.y);
+                for (let i = 1; i <= maxStep; i++) {
+                  const pt = curve.getPoint(i / steps);
+                  arcGraphics.lineTo(pt.x, pt.y);
+                }
+                const headPt = curve.getPoint(t);
+                arcGraphics.lineTo(headPt.x, headPt.y);
+                arcGraphics.strokePath();
+              }
             }
-            const headPt = curve.getPoint(t);
-            arcGraphics.lineTo(headPt.x, headPt.y);
-            arcGraphics.strokePath();
 
-            orb.setPosition(headPt.x, headPt.y);
+            if (!orb.isDestroyed) {
+              const headPt = curve.getPoint(t);
+              orb.setPosition(headPt.x, headPt.y);
+            }
+
+            if (!pillShown && t >= 0.3 && pillBg && pillText) {
+              pillShown = true;
+              this.tweens.add({
+                targets: [pillBg, pillText],
+                alpha: 1,
+                duration: 160,
+                ease: "Quad.easeOut",
+              });
+            }
           },
           onComplete: () => {
             this.showEmote(hop.to, hop.emote);
             this.tweens.add({
               targets: [arcGraphics, orb],
               alpha: 0,
-              duration: 300,
+              duration: 320,
               onComplete: () => {
                 if (!arcGraphics.isDestroyed) arcGraphics.destroy();
                 if (!orb.isDestroyed) orb.destroy();
               },
             });
+
+            if (pillBg && pillText) {
+              const bgRef = pillBg;
+              const textRef = pillText;
+              const holdTimer = this.time.delayedCall(1100, () => {
+                if (bgRef.isDestroyed && textRef.isDestroyed) {
+                  return;
+                }
+                const targets = [bgRef, textRef].filter((o) => !o.isDestroyed);
+                this.tweens.add({
+                  targets,
+                  alpha: 0,
+                  duration: 300,
+                  onComplete: () => {
+                    if (!bgRef.isDestroyed) bgRef.destroy();
+                    if (!textRef.isDestroyed) textRef.destroy();
+                  },
+                });
+              });
+              this.gossipTimers.push(holdTimer);
+            }
           },
         });
       });
@@ -652,6 +907,9 @@ export class TownScene extends Phaser.Scene {
   private playSfx(key: AudioKey, volume = 0.65): void {
     if (
       this.isMuted ||
+      !this.isGameFocused ||
+      (typeof document !== "undefined" &&
+        (document.hidden || !document.hasFocus())) ||
       !this.sound ||
       (this.sound instanceof Phaser.Sound.WebAudioSoundManager &&
         (!this.sound.masterMuteNode || !this.sound.context)) ||

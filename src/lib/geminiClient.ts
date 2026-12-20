@@ -8,7 +8,7 @@ import {
   type Schema,
   type ThinkingConfig,
 } from "@google/genai";
-import { COUNTER_ELEMENT_MAP, SHOP_ITEMS } from "@/data/catalog";
+import { SHOP_ITEMS } from "@/data/catalog";
 import { formatAllowedActionsForPrompt } from "@/data/npcActions";
 import { NPC_KNOWLEDGE_BASE } from "@/data/npcKnowledge";
 import { AUDIO_KEYS, type EmoteKind } from "@/game/assetKeys";
@@ -37,7 +37,7 @@ let cachedApiKey: string | null = null;
 let cachedV1BetaClient: GoogleGenAI | null = null;
 let cachedV1BetaApiKey: string | null = null;
 
-function getGeminiClient(apiKey: string): GoogleGenAI {
+export function getGeminiClient(apiKey: string): GoogleGenAI {
   if (!cachedClient || cachedApiKey !== apiKey) {
     cachedClient = new GoogleGenAI({ apiKey });
     cachedApiKey = apiKey;
@@ -76,13 +76,18 @@ export const BADGE_AND_BLUFF_VOCABULARY: string[] = [
   "Prof. Cedar",
   "Clerk Maya",
   "Rival Kai",
+  "Sage Orin",
+  "Trainer Milo",
   "Leader Astra",
   "Supply Mart",
   "Research Lab",
   "Town Square",
+  "Whispering Grove",
+  "Gym Meadow",
   "Verdant Gym",
   "League Pass",
   "Verdant Badge",
+  "riddle",
   "Fire Charm",
   "Water Charm",
   "Grass Charm",
@@ -122,7 +127,7 @@ export function normalizeAudioMimeType(rawMime: string): string | null {
  * Gemini Helium and Flash-Lite support `MINIMAL` (near-off) thinking for sub-second responses.
  * Gemini 4 Neon/Hydrogen/Carbon do not accept `MINIMAL` and use `LOW` as their fastest tier.
  */
-function getFastThinkingConfig(modelName: string): ThinkingConfig {
+export function getFastThinkingConfig(modelName: string): ThinkingConfig {
   const lower = modelName.toLowerCase();
   if (lower.includes("helium") || lower.includes("flash-lite")) {
     return { thinkingLevel: ThinkingLevel.MINIMAL };
@@ -141,6 +146,8 @@ const VALID_ACTIONS: readonly ActionId[] = [
   "ISSUE_LEAGUE_PASS",
   "START_GYM_BATTLE",
   "START_RIVAL_BATTLE",
+  "START_SCOUT_BATTLE",
+  "START_RIDDLE_CHALLENGE",
   "GRANT_BADGE",
 ];
 
@@ -199,7 +206,7 @@ const TURN_RESPONSE_SCHEMA: Schema = {
       nullable: true,
       enum: [...VALID_ELEMENTS],
       description:
-        "Populate ONLY when you are Rival Kai (npc-kai) and the player claims or brags about using Fire, Water, Grass, or Electric.",
+        "Populate ONLY when you are Rival Kai (npc-kai) or Trainer Milo (npc-milo) and the player claims, mentions, or brags about using Fire, Water, Grass, or Electric.",
     },
     emote: {
       type: Type.STRING,
@@ -214,28 +221,14 @@ const TURN_RESPONSE_SCHEMA: Schema = {
 const GOSSIP_RESPONSE_SCHEMA: Schema = {
   type: Type.OBJECT,
   properties: {
-    astraQuote: {
-      type: Type.STRING,
+    hopQuotes: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
       description:
-        "Leader Astra's 1-sentence reaction locking her counter-lead against the rumored element.",
-    },
-    mayaQuote: {
-      type: Type.STRING,
-      description:
-        "Clerk Maya's 1-sentence reaction spiking the counter-element charm price by +40%.",
-    },
-    cedarQuote: {
-      type: Type.STRING,
-      description:
-        "Prof. Cedar's 1-sentence private Lab note comparing the town rumor to confidential Lab records (never leaking the true squad to others).",
-    },
-    astraFollowupQuote: {
-      type: Type.STRING,
-      description:
-        "Leader Astra's 1-sentence follow-up holding firm on her counter-lead after checking with Cedar.",
+        "Array of concise 1-sentence in-character quotes (<= 135 chars each), one per hop in exact order.",
     },
   },
-  required: ["astraQuote", "mayaQuote", "cedarQuote", "astraFollowupQuote"],
+  required: ["hopQuotes"],
 };
 
 export function getGeminiApiKey(): string | null {
@@ -276,9 +269,16 @@ export function buildStaticNpcSystemInstruction(npcId: NpcId): string {
     "[EPISTEMIC VISIBILITY BOUNDARY]",
     ...profile.epistemicRules.map((rule) => `- ${rule}`),
     "",
+    "[RUMOR & GOSSIP SUBTLETY]",
+    "- If the player shares juicy info (e.g., team element, strategy, or habits) that might spread around town, NEVER say directly that you will spread a rumor, gossip, or tell anyone—and NEVER reveal to whom you might pass it (never mention telling Astra, Maya, Cedar, Orin, Milo, the Mart, or the Gym).",
+    "- Instead, keep it subtle: give only a sly, indirect hint that you'll remember it or that word has a quiet way of drifting around a small town, leaving the player guessing whether and to whom it will travel.",
+    "- Prof. Cedar (npc-cedar) keeps ALL rumors strictly private and NEVER repeats, confirms, or shares any rumor with the player or any other NPC.",
+    "- Sage Orin (npc-orin) does not spread rumors and only offers subtle, non-exploitative town hints after the player solves his riddles.",
+    "- Trainer NPCs (Rival Kai, Trainer Milo, Leader Astra) NEVER disclose, hint at, or list their own Pokémon lineup or opening Pokémon before battle.",
+    "",
     "[AUTHORIZED ACTIONS YOU CAN TRIGGER]",
     formatAllowedActionsForPrompt(profile.npcId),
-    "- Propose an action ONLY when clearly requested/triggered (battle -> START_GYM_BATTLE/START_RIVAL_BATTLE; shop -> SHOW_SHOP_ITEMS; buy/sell -> BUY_ITEM/SELL_ITEM with itemId+quantity; team/moves -> GET_TEAM_INFO; swap squad -> SWAP_SQUAD; League Pass -> ISSUE_LEAGUE_PASS; badge -> GRANT_BADGE). Otherwise use \"NONE\".",
+    "- Propose an action ONLY when clearly requested/triggered (battle -> START_GYM_BATTLE/START_RIVAL_BATTLE/START_SCOUT_BATTLE; riddle -> START_RIDDLE_CHALLENGE; shop -> SHOW_SHOP_ITEMS; buy/sell -> BUY_ITEM/SELL_ITEM with itemId+quantity; player's own Lab team/moves with Prof. Cedar -> GET_TEAM_INFO; League Pass -> ISSUE_LEAGUE_PASS; badge -> GRANT_BADGE). Otherwise use \"NONE\".",
   ].join("\n");
 
   STATIC_SYSTEM_PROMPT_CACHE.set(npcId, prompt);
@@ -326,17 +326,28 @@ function buildCompactTurnStateBlock(packet: NpcContextPacket): string {
   if (sw.rivalScoutView) {
     compactWorld.rival = {
       queuedRumors: sw.rivalScoutView.queuedRumorsCount,
-      party: compactTeam(sw.rivalScoutView.kaiParty),
       scoutedStyle: sw.rivalScoutView.scoutedPlayerStyle,
+    };
+  }
+  if (sw.orinSageView) {
+    compactWorld.orin = {
+      riddlesSolved: sw.orinSageView.riddlesSolved,
+      wisdomUnlocked: sw.orinSageView.wisdomUnlocked,
+      reliableRumors: sw.orinSageView.reliableRumors.slice(0, 3),
+      veiledTownGuide: sw.orinSageView.veiledTownGuide,
+    };
+  }
+  if (sw.miloScoutView) {
+    compactWorld.milo = {
+      queuedRumors: sw.miloScoutView.queuedRumorsCount,
+      scoutedStyle: sw.miloScoutView.scoutedPlayerStyle,
     };
   }
   if (sw.gymLeaderView) {
     compactWorld.gym = {
       victory: sw.gymLeaderView.gymVictoryRecorded,
-      counterLead: sw.gymLeaderView.lockedCounterLeadElement,
-      reason: sw.gymLeaderView.lockedCounterReason,
-      party: compactTeam(sw.gymLeaderView.astraParty),
       scoutedStyle: sw.gymLeaderView.scoutedPlayerStyle,
+      intelSource: sw.gymLeaderView.intelSource,
     };
   }
 
@@ -462,16 +473,20 @@ export async function generateGeminiTurnProposal(
           : undefined;
 
       const rumorSeed: RumorSeed | null =
-        npcId === "npc-kai" &&
+        (npcId === "npc-kai" || npcId === "npc-milo") &&
         raw.claimed_element_rumor &&
         VALID_ELEMENTS.includes(raw.claimed_element_rumor as ElementType)
           ? {
               id: `seed-${Date.now()}`,
-              originNpc: "npc-kai",
+              originNpc: npcId,
               claimedElement: raw.claimed_element_rumor as ElementType,
               rawQuote: playerMessage,
               createdAt: timestamp,
               timeOfDay: world.timeOfDay,
+              kind: "DIALOGUE_BLUFF",
+              reliabilityScore: npcId === "npc-milo" ? 82 : 38,
+              reliabilityLabel:
+                npcId === "npc-milo" ? "TRUSTED_WITNESS" : "UNVERIFIED_BOAST",
             }
           : null;
 
@@ -506,17 +521,21 @@ export async function generateGeminiTurnProposal(
 }
 
 export interface GeneratedGossipQuotes {
-  astraQuote: string;
-  mayaQuote: string;
-  cedarQuote: string;
-  astraFollowupQuote: string;
+  hopQuotes: string[];
   modelUsed: string;
   latencyMs: number;
 }
 
 export async function generateGeminiGossipQuotes(
   world: WorldState,
-  seed: RumorSeed
+  primarySeed: RumorSeed,
+  handoffs: Array<{
+    from: NpcId;
+    to: NpcId;
+    distortionBias: string;
+    claimedElement: ElementType;
+    effectSummary: string;
+  }>
 ): Promise<GeneratedGossipQuotes> {
   const apiKey = getGeminiApiKey();
   if (!apiKey) {
@@ -524,24 +543,30 @@ export async function generateGeminiGossipQuotes(
   }
 
   const ai = getGeminiClient(apiKey);
-  const claimed = seed.claimedElement;
-  const counterElement = COUNTER_ELEMENT_MAP[claimed];
+  const claimed = primarySeed.claimedElement;
   const isBluff = !world.squad.includes(claimed);
-  const scoutingSummary = seed.scoutingProfile
-    ? `- Battle Scouting Report witnessed by ${seed.originNpc}: ${seed.scoutingProfile.summary}`
-    : "- Origin: Overworld boast/claim to Rival Kai.";
+  const scoutingSummary = primarySeed.scoutingProfile
+    ? `- Battle Scouting Report witnessed by ${primarySeed.originNpc}: ${primarySeed.scoutingProfile.summary}`
+    : `- Origin: Overworld remark to ${primarySeed.originNpc}.`;
+
+  const hopLines = handoffs.map(
+    (h, idx) =>
+      `${idx + 1}. ${h.from} -> ${h.to} (${h.distortionBias}): ${h.effectSummary} [element: ${h.claimedElement}]`
+  );
 
   const prompt = [
-    `Simulate a 4-hop town gossip wave in "Badge & Bluff" triggered by ${seed.originNpc} reporting: "${seed.rawQuote}" (observed/claimed element: ${claimed}).`,
+    `Simulate a ${handoffs.length}-hop town rumor wave in "Badge & Bluff".`,
+    `Primary report from ${primarySeed.originNpc}: "${primarySeed.rawQuote}" (element: ${claimed}).`,
     scoutingSummary,
-    `- Counter element: ${counterElement}`,
-    `- Ground-truth Lab check (ONLY Prof. Cedar knows this, and he NEVER leaks the true squad to Astra): ${isBluff ? "BLUFF — player's confidential Lab squad does NOT include " + claimed : "TRUE — matches confidential Lab squad"}.`,
+    `- Ground-truth Lab check (ONLY Prof. Cedar knows this internally, and Cedar NEVER reveals it or shares rumors): ${isBluff ? "BLUFF — does NOT match Lab squad" : "MATCHES Lab squad"}.`,
     "",
-    "Generate concise 1-sentence in-character quotes (<= 135 chars each) for:",
-    `1. astraQuote (Kai -> Astra, Counter-Strategist): Astra reacts to Kai's intel${seed.scoutingProfile ? ` (mentioning the player's ${seed.scoutingProfile.archetype} habits)` : ""}, locks ${counterElement} as her Gym lead, and prepares counter-items.`,
-    `2. mayaQuote (Kai -> Maya, Price-Gouger): Maya reacts to the intel and spikes ${counterElement} Charm prices +40%${seed.scoutingProfile && seed.scoutingProfile.totalItemsUsed >= 2 ? " and Heal Tonics +25%" : ""}.`,
-    `3. cedarQuote (Maya -> Cedar, Fact-Checker): Cedar privately notes whether the rumor is a bluff vs confidential Lab records without revealing the secret squad publicly.`,
-    `4. astraFollowupQuote (Cedar -> Astra): Astra reaffirms her ${counterElement} lead and adaptive battle plan.`,
+    `Return \`hopQuotes\` with EXACTLY ${handoffs.length} concise 1-sentence in-character notes (<= 135 chars each), matching these hops in order:`,
+    ...hopLines,
+    "",
+    "Rules:",
+    "- Leader Astra trusts Trainer Milo implicitly and ignores unverified Kai boasts when Milo's report holds.",
+    "- Sage Orin never spreads rumors onward; he only scores reliability and quietly stores credible ones.",
+    "- Prof. Cedar's note must be prefixed '[Private Lab Note]' and must never reveal the secret squad or pass info onward.",
   ].join("\n");
 
   const primaryModel =
@@ -570,17 +595,20 @@ export async function generateGeminiGossipQuotes(
       }
 
       const parsed = JSON.parse(response.text) as {
-        astraQuote: string;
-        mayaQuote: string;
-        cedarQuote: string;
-        astraFollowupQuote: string;
+        hopQuotes?: string[];
       };
 
+      const quotes = Array.isArray(parsed.hopQuotes)
+        ? parsed.hopQuotes.map((q) => String(q ?? "").trim())
+        : [];
+      if (quotes.length !== handoffs.length) {
+        throw new Error(
+          `Expected ${handoffs.length} hopQuotes, got ${quotes.length}`
+        );
+      }
+
       return {
-        astraQuote: parsed.astraQuote.trim(),
-        mayaQuote: parsed.mayaQuote.trim(),
-        cedarQuote: parsed.cedarQuote.trim(),
-        astraFollowupQuote: parsed.astraFollowupQuote.trim(),
+        hopQuotes: quotes,
         modelUsed: modelName,
         latencyMs,
       };

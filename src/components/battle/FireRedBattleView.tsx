@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
+  buildDeterministicAstraStrategyPlan,
   createBattleStateForNpc,
   createDefaultBattleState,
 } from "@/data/battlePresets";
@@ -22,7 +23,6 @@ interface FireRedBattleViewProps {
   badgeEarned?: boolean;
   onVictory?: () => void;
   onBattleConcluded?: (finishedBattle: BattleState) => void;
-  onConcludeVictory?: () => void;
   onExit?: () => void;
 }
 
@@ -33,7 +33,6 @@ export default function FireRedBattleView({
   badgeEarned = false,
   onVictory,
   onBattleConcluded,
-  onConcludeVictory,
   onExit,
 }: FireRedBattleViewProps) {
   const battle = useBattleStore((s) => s.battle);
@@ -78,8 +77,13 @@ export default function FireRedBattleView({
     const currentWorld = worldRef.current;
     const scoutedProfile =
       currentWorld?.npcs[opponentNpcId]?.knownPlayerBattleProfile ?? null;
+    const astraPlan =
+      opponentNpcId === "npc-astra" && currentWorld
+        ? currentWorld.astraStrategyPlan ??
+          buildDeterministicAstraStrategyPlan(currentWorld)
+        : null;
     setNpcController(
-      createAdaptiveControllerForNpc(opponentNpcId, scoutedProfile)
+      createAdaptiveControllerForNpc(opponentNpcId, scoutedProfile, astraPlan)
     );
 
     const initial =
@@ -191,7 +195,17 @@ export default function FireRedBattleView({
         phase === "BATTLE_END"
       ) {
         if (isConfirm) {
-          advanceDialogue();
+          if (
+            phase === "BATTLE_END" &&
+            !dialogueWaiting &&
+            !isAnimating &&
+            battle.winner === "PLAYER" &&
+            onExit
+          ) {
+            onExit();
+          } else {
+            advanceDialogue();
+          }
         }
         return;
       }
@@ -264,9 +278,11 @@ export default function FireRedBattleView({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
     battle.phase,
+    battle.winner,
     battle.player.activePartyIndex,
     battle.player.party,
     battle.player.bag,
+    dialogueWaiting,
     isAnimating,
     actionCursor,
     moveCursor,
@@ -279,6 +295,7 @@ export default function FireRedBattleView({
     handlePartySelect,
     selectBagItem,
     goBack,
+    onExit,
   ]);
 
   const showPartyOverlay =
@@ -292,14 +309,14 @@ export default function FireRedBattleView({
   const playerWon = battle.winner === "PLAYER";
 
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className="flex w-full max-w-[1200px] flex-col items-center gap-3 lg:flex-row lg:items-stretch lg:justify-center lg:gap-3.5">
       {/* 3:2 GBA Viewport Frame */}
       <div
         onContextMenu={(e) => {
           e.preventDefault();
           goBack();
         }}
-        className="relative aspect-[3/2] w-full max-w-[720px] overflow-hidden rounded-lg border-4 border-[#202830] bg-[#182028] shadow-[0_16px_40px_rgba(0,0,0,0.65)]"
+        className="relative aspect-[3/2] w-full max-w-[min(720px,calc((100dvh-148px)*1.5))] min-w-0 shrink-0 overflow-hidden rounded-lg border-4 border-[#202830] bg-[#182028] shadow-[0_16px_40px_rgba(0,0,0,0.65)] lg:flex-1"
       >
         <BattleArena
           battle={battle}
@@ -315,7 +332,7 @@ export default function FireRedBattleView({
           onConfirmAction={handleConfirmAction}
           onSelectMoveCursor={setMoveCursor}
           onConfirmMove={(idx) => void submitMove(idx)}
-          onRematch={startFreshBattle}
+          onRematch={playerWon ? undefined : startFreshBattle}
           onExit={onExit}
         />
 
@@ -356,46 +373,48 @@ export default function FireRedBattleView({
 
               {playerWon ? (
                 <div className="w-full rounded border border-emerald-400/50 bg-emerald-950/70 px-3 py-1.5 font-mono text-[11px] text-emerald-200">
-                  {opponentNpcId === "npc-kai"
-                    ? "Sparring Victory! Won +100G purse & +8 Town Reputation from Rival Kai!"
-                    : badgeEarned
-                      ? "Verdant Badge already earned — Gym victory confirmed!"
-                      : "Gym Victory recorded! Return to Leader Astra to claim your Verdant Badge."}
+                  {opponentNpcId === "npc-milo"
+                    ? "Friendly Practice Victory! Won +110G purse & +10 Town Reputation from Trainer Milo!"
+                    : opponentNpcId === "npc-kai"
+                      ? "Sparring Victory! Won +100G purse & +8 Town Reputation from Rival Kai!"
+                      : badgeEarned
+                        ? "Verdant Badge already earned — Gym victory confirmed!"
+                        : "Gym Victory recorded! Return to Leader Astra to claim your Verdant Badge."}
                 </div>
               ) : null}
 
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                {playerWon && onConcludeVictory ? (
-                  <button
-                    type="button"
-                    onClick={onConcludeVictory}
-                    className="rounded border-2 border-[#D8B048] bg-emerald-600 px-3.5 py-1.5 font-pixel text-[17px] font-bold text-white hover:bg-emerald-500"
-                  >
-                    {opponentNpcId === "npc-kai"
-                      ? "RETURN TO KAI"
-                      : badgeEarned
-                        ? "RETURN TO ASTRA"
-                        : "CLAIM BADGE WITH ASTRA"}
-                  </button>
-                ) : null}
+                {playerWon ? (
+                  onExit ? (
+                    <button
+                      type="button"
+                      onClick={onExit}
+                      className="rounded border-2 border-[#D8B048] bg-emerald-600 px-4 py-1.5 font-pixel text-[17px] font-bold text-white hover:bg-emerald-500"
+                    >
+                      RETURN TO TOWN
+                    </button>
+                  ) : null
+                ) : (
+                  <>
+                    {onExit ? (
+                      <button
+                        type="button"
+                        onClick={onExit}
+                        className="rounded border-2 border-slate-300 bg-[#F8F8F8] px-3.5 py-1.5 font-pixel text-[17px] font-bold text-[#283038] hover:bg-[#FFF8C8]"
+                      >
+                        END BATTLE
+                      </button>
+                    ) : null}
 
-                {onExit ? (
-                  <button
-                    type="button"
-                    onClick={onExit}
-                    className="rounded border-2 border-slate-300 bg-[#F8F8F8] px-3.5 py-1.5 font-pixel text-[17px] font-bold text-[#283038] hover:bg-[#FFF8C8]"
-                  >
-                    END BATTLE
-                  </button>
-                ) : null}
-
-                <button
-                  type="button"
-                  onClick={startFreshBattle}
-                  className="rounded border-2 border-slate-500 bg-slate-800 px-3.5 py-1.5 font-pixel text-[17px] font-bold text-slate-100 hover:bg-slate-700"
-                >
-                  REMATCH
-                </button>
+                    <button
+                      type="button"
+                      onClick={startFreshBattle}
+                      className="rounded border-2 border-slate-500 bg-slate-800 px-3.5 py-1.5 font-pixel text-[17px] font-bold text-slate-100 hover:bg-slate-700"
+                    >
+                      REMATCH
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -430,9 +449,11 @@ export default function FireRedBattleView({
         ) : null}
       </div>
 
-      {/* Collapsible Dev / AI State Inspector (Outside 3:2 Game Frame) */}
-      <div className="w-full max-w-[720px]">
-        <DevStateInspector onResetBattle={startFreshBattle} />
+      {/* Right-side Bento AI & State Inspector (matches battle frame height on lg+) */}
+      <div className="relative w-full max-w-[720px] min-w-0 lg:w-[376px] lg:max-w-[440px] lg:shrink-0 xl:w-[440px]">
+        <div className="lg:absolute lg:inset-0">
+          <DevStateInspector onResetBattle={startFreshBattle} />
+        </div>
       </div>
     </div>
   );

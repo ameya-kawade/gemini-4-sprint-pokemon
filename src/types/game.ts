@@ -19,6 +19,8 @@ export type ActionId =
   | "ISSUE_LEAGUE_PASS"
   | "START_GYM_BATTLE"
   | "START_RIVAL_BATTLE"
+  | "START_SCOUT_BATTLE"
+  | "START_RIDDLE_CHALLENGE"
   | "GRANT_BADGE";
 
 export interface ActionParams {
@@ -45,6 +47,48 @@ export interface TransactionReceipt {
   totalGold: number;
 }
 
+export type NpcActionOutcomeKind =
+  | "BUY_ITEM"
+  | "SELL_ITEM"
+  | "APPLY_DISCOUNT"
+  | "SWAP_SQUAD"
+  | "ISSUE_LEAGUE_PASS"
+  | "GRANT_BADGE"
+  | "BATTLE_RESULT"
+  | "RIDDLE_SOLVED";
+
+export interface NpcActionOutcome {
+  kind: NpcActionOutcomeKind;
+  summary: string;
+  actionBadge?: string;
+  itemId?: ItemId;
+  itemName?: string;
+  quantity?: number;
+  unitPrice?: number;
+  totalGold?: number;
+  goldAfter?: number;
+  stockAfter?: number;
+  previousTeam?: string[];
+  newTeam?: string[];
+  leadPokemon?: string;
+  winner?: "PLAYER" | "NPC";
+  turns?: number;
+  rewardGold?: number;
+  gymVictory?: boolean;
+  badgeEarned?: boolean;
+  scoutedArchetype?: PlayerBattleArchetype;
+  failed?: boolean;
+}
+
+export interface NpcReactionToast {
+  id: string;
+  npcId: NpcId;
+  text: string;
+  actionBadge?: string;
+  emote?: EmoteKind;
+  timestamp: string;
+}
+
 export type AiSource = "gemini-4" | "mock-fallback";
 
 export type UiMode =
@@ -67,7 +111,72 @@ export type ItemId =
 export type DistortionBias =
   | "Price-Gouger"
   | "Counter-Strategist"
-  | "Fact-Checker";
+  | "Fact-Checker"
+  | "Trusted-Advisor"
+  | "Reliability-Filter";
+
+export type RumorReliabilityLabel =
+  | "VERIFIED_BATTLE"
+  | "TRUSTED_WITNESS"
+  | "UNVERIFIED_BOAST";
+
+export interface ReliableRumorEntry {
+  id: string;
+  summary: string;
+  claimedElement: ElementType;
+  reliabilityScore: number;
+  reliabilityLabel: RumorReliabilityLabel;
+  originNpc: NpcId;
+  recordedAt: string;
+}
+
+export interface OpenEndedRiddle {
+  id: string;
+  question: string;
+  referenceAnswer: string;
+  category: string;
+  hint: string;
+}
+
+export interface FixedOptionRiddle {
+  id: string;
+  question: string;
+  options: [string, string, string, string];
+  correctIndex: number;
+  explanation: string;
+  category: string;
+}
+
+export interface RiddleChallenge {
+  id: string;
+  openEnded: OpenEndedRiddle[];
+  fixedChoice: FixedOptionRiddle[];
+  source: AiSource;
+  modelUsed: string;
+}
+
+export interface OpenEndedGradeResult {
+  correct: boolean;
+  feedback: string;
+  source: AiSource;
+  modelUsed: string;
+}
+
+export interface ActiveRiddleSession {
+  challenge: RiddleChallenge;
+  step: "LOADING" | "OPEN_ENDED" | "FIXED_OPTIONS" | "GRADING_FINAL" | "RESULT";
+  openIndex: number;
+  fixedIndex: number;
+  openAnswers: string[];
+  openEvalStatuses: Array<"IDLE" | "PENDING" | "READY">;
+  openGrades: Array<OpenEndedGradeResult | null>;
+  selectedOptionIndices: Array<number | null>;
+  fixedResults: Array<boolean | null>;
+  unlockedHint: string | null;
+  totalCorrect: number;
+  totalQuestions: number;
+  passed: boolean;
+}
 
 export interface DialogueMessage {
   id: string;
@@ -113,6 +222,8 @@ export interface RumorSeed {
   timeOfDay: TimeOfDay;
   kind?: "DIALOGUE_BLUFF" | "BATTLE_SCOUTING";
   scoutingProfile?: PlayerBattleProfile;
+  reliabilityScore?: number;
+  reliabilityLabel?: RumorReliabilityLabel;
 }
 
 export interface RumorHandoff {
@@ -165,12 +276,69 @@ export interface WorldStateDiffEntry {
   reason: string;
 }
 
+export interface UsedRumorRecord {
+  sourceNpc: NpcId;
+  claimedElement: ElementType;
+  kind: "DIALOGUE_BLUFF" | "BATTLE_SCOUTING";
+  spikedItemId?: ItemId;
+  salesBaselineAtUse?: number;
+  evaluated: boolean;
+  usedAt: string;
+}
+
+export type AstraCounterItemFocus =
+  | "OFFENSE_BREAK"
+  | "PHYSICAL_WALL"
+  | "SPEED_CONTROL"
+  | "BALANCED";
+
+export interface AstraCounterStrategy {
+  name: string;
+  summary: string;
+  leadSlug: string;
+  aceSlug: string;
+  targetElementCountered: ElementType;
+  counterItemFocus: AstraCounterItemFocus;
+  temperature: number;
+  aggressionBoost: number;
+}
+
+export interface AstraVersatileStrategy {
+  name: string;
+  summary: string;
+  safePivotSlug: string;
+  temperature: number;
+  damageMinimizationBoost: number;
+  neutralCoverageBoost: number;
+  earlyHealThreshold: number;
+  switchHpLossThreshold: number;
+}
+
+export interface AstraDualStrategyPlan {
+  id: string;
+  generatedAt: string;
+  source: AiSource;
+  modelUsed: string;
+  trustedInformant: NpcId | null;
+  informantTrustScore: number | null;
+  martSalesVersion: number;
+  martSalesSummary: string;
+  switchTriggerSummary: string;
+  counterStrategy: AstraCounterStrategy;
+  versatileStrategy: AstraVersatileStrategy;
+}
+
 export interface NpcRuntimeState {
   trust: number;
+  peerTrust?: Record<NpcId, number>;
+  lastUsedRumor?: UsedRumorRecord | null;
   heardRumors: string[];
   memoryNotes: string[];
   recentDialogue: DialogueMessage[];
   knownPlayerBattleProfile?: PlayerBattleProfile | null;
+  reliableRumors?: ReliableRumorEntry[];
+  riddlesSolved?: number;
+  askedRiddleQuestions?: string[];
 }
 
 export interface WorldState {
@@ -185,8 +353,12 @@ export interface WorldState {
   squadSpecies?: string[];
   inventory: Record<ItemId, number>;
   martPriceMultipliers: Record<ItemId, number>;
+  martSalesLedger: Record<ItemId, number>;
+  martSalesVersion: number;
   gymCounterLead: ElementType;
   gymCounterReason: string;
+  astraIntelSource?: "DEFAULT" | "KAI_BLUFF" | "KAI_SCOUT" | "MILO_TRUSTED";
+  astraStrategyPlan?: AstraDualStrategyPlan | null;
   pendingRumorSeeds: RumorSeed[];
   lastHandoffs: RumorHandoff[];
   npcs: Record<NpcId, NpcRuntimeState>;
@@ -230,7 +402,13 @@ export interface GossipWaveResult {
   world: WorldState;
   handoffs: RumorHandoff[];
   diff: WorldStateDiffEntry[];
-  edgesForPhaser: Array<{ from: NpcId; to: NpcId; emote?: EmoteKind }>;
+  edgesForPhaser: Array<{
+    from: NpcId;
+    to: NpcId;
+    emote?: EmoteKind;
+    label?: string;
+    accepted?: boolean;
+  }>;
   source?: AiSource;
   modelUsed?: string;
 }

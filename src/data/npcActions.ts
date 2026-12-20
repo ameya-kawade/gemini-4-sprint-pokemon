@@ -14,6 +14,7 @@ export type NpcUiEffect =
   | "OPEN_SHOP_MODAL"
   | "OPEN_SQUAD_MODAL"
   | "OPEN_BATTLE_SCREEN"
+  | "OPEN_RIDDLE_CHALLENGE"
   | "SHOW_TEAM_CARD"
   | "SHOW_TRANSACTION_RECEIPT"
   | "STATUS_BADGE_UPDATE";
@@ -131,15 +132,15 @@ export const NPC_ACTION_REGISTRY: Record<
   GET_TEAM_INFO: {
     actionId: "GET_TEAM_INFO",
     functionName: "get_pokemon_team_info",
-    owners: ["npc-cedar", "npc-kai", "npc-astra"],
+    owners: ["npc-cedar"],
     uiEffect: "SHOW_TEAM_CARD",
     summary:
-      "Displays a Pokémon Team Info card in the UI (Prof. Cedar shows the player's secret squad stats & moves; Kai/Astra show their own battle roster).",
-    precondition: "Allowed for Prof. Cedar, Rival Kai, or Leader Astra.",
+      "Displays the player's confidential Lab Pokémon Team Info card in the UI (species, types, level, HP, and moveset).",
+    precondition: "Only Prof. Cedar (npc-cedar).",
     declaration: {
       name: "get_pokemon_team_info",
       description:
-        "Show basic Pokémon team info (species, types, level, HP, and moveset) in the dialogue UI.",
+        "Show the player's confidential Research Lab Pokémon team info (species, types, level, HP, and moveset) in the dialogue UI.",
       parameters: { type: Type.OBJECT, properties: {} },
     },
   },
@@ -147,15 +148,15 @@ export const NPC_ACTION_REGISTRY: Record<
   SWAP_SQUAD: {
     actionId: "SWAP_SQUAD",
     functionName: "open_squad_swap",
-    owners: ["npc-cedar"],
+    owners: [],
     uiEffect: "OPEN_SQUAD_MODAL",
     summary:
-      "Opens Prof. Cedar's confidential Lab Squad Swap terminal so the player can change their active Pokémon elements.",
-    precondition: "Only Prof. Cedar (npc-cedar).",
+      "Deprecated NPC action. Players now open the Pokémon Party Manager directly by pressing P anywhere in Verdant Town.",
+    precondition: "Disabled for all NPCs (player presses P directly).",
     declaration: {
       name: "open_squad_swap",
       description:
-        "Open the Research Lab Squad Swap screen so the player can adjust their secret squad.",
+        "Disabled. Players manage their own Pokémon party directly with the P key.",
       parameters: { type: Type.OBJECT, properties: {} },
     },
   },
@@ -204,6 +205,38 @@ export const NPC_ACTION_REGISTRY: Record<
       name: "start_rival_battle",
       description:
         "Start a sparring Pokémon battle against Rival Kai and open the battle screen.",
+      parameters: { type: Type.OBJECT, properties: {} },
+    },
+  },
+
+  START_SCOUT_BATTLE: {
+    actionId: "START_SCOUT_BATTLE",
+    functionName: "start_friendly_battle",
+    owners: ["npc-milo"],
+    uiEffect: "OPEN_BATTLE_SCREEN",
+    summary:
+      "Launches a friendly practice Pokémon battle against Trainer Milo in Gym Meadow (110G friendly purse).",
+    precondition: "Only Trainer Milo (npc-milo); no League Pass required.",
+    declaration: {
+      name: "start_friendly_battle",
+      description:
+        "Start a friendly practice battle against Trainer Milo in Gym Meadow and open the battle screen.",
+      parameters: { type: Type.OBJECT, properties: {} },
+    },
+  },
+
+  START_RIDDLE_CHALLENGE: {
+    actionId: "START_RIDDLE_CHALLENGE",
+    functionName: "start_riddle_challenge",
+    owners: ["npc-orin"],
+    uiEffect: "OPEN_RIDDLE_CHALLENGE",
+    summary:
+      "Starts Sage Orin's 4-part Pokémon-world Riddle Trial (2 open-ended riddles + 2 fixed-option riddles) to earn veiled town hints.",
+    precondition: "Only Sage Orin (npc-orin).",
+    declaration: {
+      name: "start_riddle_challenge",
+      description:
+        "Begin Sage Orin's 4-part Pokémon-world Riddle Trial so the player can earn subtle town hints.",
       parameters: { type: Type.OBJECT, properties: {} },
     },
   },
@@ -260,6 +293,7 @@ export interface NpcUiActionCallbacks {
   openShopScreen: () => void;
   openSquadSwapScreen: () => void;
   openBattleScreen: (opponentNpcId: NpcId) => void;
+  openRiddleChallenge?: () => void;
   onTeamInfoShown?: (teamInfo: {
     ownerLabel: string;
     members: TeamMemberSummary[];
@@ -294,6 +328,14 @@ export function dispatchNpcActionToUi(
 
     case "START_RIVAL_BATTLE":
       callbacks.openBattleScreen(params?.battleNpcId ?? npcId);
+      return;
+
+    case "START_SCOUT_BATTLE":
+      callbacks.openBattleScreen(params?.battleNpcId ?? "npc-milo");
+      return;
+
+    case "START_RIDDLE_CHALLENGE":
+      callbacks.openRiddleChallenge?.();
       return;
 
     case "GET_TEAM_INFO":

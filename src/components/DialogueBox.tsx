@@ -18,11 +18,21 @@ export default function DialogueBox() {
   const mode = useGameStore((s) => s.mode);
   const isBusy = useGameStore((s) => s.isBusy);
   const activeDialogue = useGameStore((s) => s.activeDialogue);
+  const activeRiddle = useGameStore((s) => s.activeRiddle);
   const leaguePass = useGameStore((s) => s.world.leaguePass);
   const gymVictory = useGameStore((s) => s.world.gymVictory);
   const badgeEarned = useGameStore((s) => s.world.badgeEarned);
 
   const sendPlayerMessage = useGameStore((s) => s.sendPlayerMessage);
+  const executeDirectNpcAction = useGameStore((s) => s.executeDirectNpcAction);
+  const startRiddleChallenge = useGameStore((s) => s.startRiddleChallenge);
+  const submitOpenEndedRiddleAnswer = useGameStore(
+    (s) => s.submitOpenEndedRiddleAnswer
+  );
+  const submitFixedOptionRiddleAnswer = useGameStore(
+    (s) => s.submitFixedOptionRiddleAnswer
+  );
+  const closeRiddleChallenge = useGameStore((s) => s.closeRiddleChallenge);
   const openSubModal = useGameStore((s) => s.openSubModal);
   const openBattleWithNpc = useGameStore((s) => s.openBattleWithNpc);
   const closeModal = useGameStore((s) => s.closeModal);
@@ -268,6 +278,8 @@ export default function DialogueBox() {
   const quickPrompts = NPC_QUICK_PROMPTS[activeNpcId];
   const currentText = activeDialogue?.text ?? npc.greeting;
 
+  const isOrinRiddle = activeNpcId === "npc-orin" && activeRiddle !== null;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft.trim() || isBusy || voiceState !== "idle") {
@@ -276,16 +288,32 @@ export default function DialogueBox() {
     const text = draft;
     setDraft("");
     setVoiceFeedback(null);
+    if (isOrinRiddle && activeRiddle?.step === "OPEN_ENDED") {
+      submitOpenEndedRiddleAnswer(text);
+      return;
+    }
     await sendPlayerMessage(activeNpcId, text);
     requestAnimationFrame(() => inputRef.current?.focus());
   };
 
-  const handleQuickPrompt = async (prompt: string) => {
+  const handleQuickPrompt = async (
+    chip: (typeof quickPrompts)[number]
+  ) => {
     if (isBusy || voiceState !== "idle") {
       return;
     }
     setVoiceFeedback(null);
-    await sendPlayerMessage(activeNpcId, prompt);
+    if (chip.directAction) {
+      executeDirectNpcAction(
+        activeNpcId,
+        chip.prompt,
+        chip.directAction.action,
+        chip.directAction.params
+      );
+      requestAnimationFrame(() => inputRef.current?.focus());
+      return;
+    }
+    await sendPlayerMessage(activeNpcId, chip.prompt);
     requestAnimationFrame(() => inputRef.current?.focus());
   };
 
@@ -300,7 +328,29 @@ export default function DialogueBox() {
       <div className="relative z-10 flex items-end justify-between px-2">
         <div className="firered-nameplate -mb-0.5 flex items-center gap-2 rounded-t px-2.5 py-0.5">
           <span className="font-pixel pixel-16 text-[#fffef4]">{npc.name}</span>
-          {activeDialogue?.actionBadge ? (
+          {isOrinRiddle && activeRiddle ? (() => {
+            const openCount = activeRiddle.challenge.openEnded.length;
+            const totalCount =
+              activeRiddle.totalQuestions ||
+              openCount + activeRiddle.challenge.fixedChoice.length;
+            const label =
+              activeRiddle.step === "LOADING"
+                ? "WEAVING RIDDLES…"
+                : activeRiddle.step === "OPEN_ENDED"
+                  ? `RIDDLE ${activeRiddle.openIndex + 1}/${totalCount} · OPEN-ENDED`
+                  : activeRiddle.step === "FIXED_OPTIONS"
+                    ? `RIDDLE ${openCount + activeRiddle.fixedIndex + 1}/${totalCount} · MULTIPLE CHOICE`
+                    : activeRiddle.step === "GRADING_FINAL"
+                      ? "JUDGING OPEN RIDDLES…"
+                      : activeRiddle.passed
+                        ? `TRIAL PASSED (${activeRiddle.totalCorrect}/${totalCount})`
+                        : `RIDDLE VERDICT (${activeRiddle.totalCorrect}/${totalCount})`;
+            return (
+              <span className="rounded bg-amber-600 px-1.5 font-mono text-[9px] font-bold text-white">
+                {label}
+              </span>
+            );
+          })() : activeDialogue?.actionBadge ? (
             <span
               className={`rounded px-1 font-mono text-[9px] font-bold ${
                 activeDialogue.blocked
@@ -314,6 +364,33 @@ export default function DialogueBox() {
         </div>
 
         <div className="flex items-center gap-1.5 pb-0.5">
+          {isOrinRiddle && activeRiddle && activeRiddle.step !== "RESULT" && activeRiddle.step !== "LOADING" ? (() => {
+            const pendingCount = activeRiddle.openEvalStatuses.filter(
+              (st) => st === "PENDING"
+            ).length;
+            const readyCount = activeRiddle.openEvalStatuses.filter(
+              (st) => st === "READY"
+            ).length;
+            const openTotal = activeRiddle.challenge.openEnded.length;
+            if (pendingCount > 0) {
+              return (
+                <span className="rounded border-2 border-[#283440] bg-amber-100 px-2 py-0.5 font-mono text-[9px] font-semibold text-amber-950">
+                  Gemini 4 checking ({readyCount}/{openTotal} ✓)
+                </span>
+              );
+            }
+            if (readyCount > 0) {
+              return (
+                <span className="rounded border-2 border-[#283440] bg-emerald-100 px-2 py-0.5 font-mono text-[9px] font-semibold text-emerald-950">
+                  {readyCount === openTotal
+                    ? `Open riddles checked (${readyCount}/${openTotal}) ✓`
+                    : `Q1–Q${readyCount} checked ✓`}
+                </span>
+              );
+            }
+            return null;
+          })() : null}
+
           {isBusy ? (
             <div
               aria-live="polite"
@@ -344,6 +421,222 @@ export default function DialogueBox() {
 
       {/* Compact FireRed Dialogue Box */}
       <div className="firered-frame flex flex-col gap-1.5 rounded px-3 py-2.5">
+        {isOrinRiddle && activeRiddle ? (
+          <>
+            {activeRiddle.step === "LOADING" ||
+            activeRiddle.step === "GRADING_FINAL" ? (
+              <div className="min-h-[56px] rounded border border-[#d4d2be] bg-[#fffef7] px-2.5 py-2">
+                <p className="firered-text-shadow font-pixel text-[21px] leading-tight text-[#283038]">
+                  {activeRiddle.step === "LOADING"
+                    ? "Sage Orin is weaving 4 brand-new Pokémon riddles via Gemini 4…"
+                    : "Awaiting Gemini 4's judgment on your open-ended answers…"}
+                </p>
+              </div>
+            ) : null}
+
+            {activeRiddle.step === "OPEN_ENDED" &&
+            activeRiddle.challenge.openEnded[activeRiddle.openIndex] ? (() => {
+              const currentOpen =
+                activeRiddle.challenge.openEnded[activeRiddle.openIndex]!;
+              return (
+                <>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[9px] text-[#355058]">
+                    <span className="font-bold uppercase tracking-wide">
+                      {currentOpen.category}
+                    </span>
+                    <span className="truncate">
+                      Clue: {currentOpen.hint}
+                    </span>
+                  </div>
+                  <div className="relative min-h-[50px] rounded border border-[#d4d2be] bg-[#fffef7] px-2.5 py-1.5">
+                    <p className="firered-text-shadow font-pixel text-[21px] leading-tight text-[#283038]">
+                      {currentOpen.question}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <form
+                      onSubmit={handleSubmit}
+                      className="flex flex-1 items-center gap-1.5"
+                    >
+                      <input
+                        id="npc-dialogue-input"
+                        name="riddleOpenAnswer"
+                        ref={inputRef}
+                        type="text"
+                        autoComplete="off"
+                        value={draft}
+                        onChange={(e) => setDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key !== "Escape") e.stopPropagation();
+                        }}
+                        placeholder="Type your Pokémon riddle answer… (graded async in background!)"
+                        disabled={voiceState === "transcribing"}
+                        className="min-h-[34px] flex-1 rounded border-2 border-[#384858] bg-[#fffef8] px-2.5 py-1 font-pixel pixel-16 text-[#283038] placeholder:text-[#65717c] focus:border-[#d44d3a]"
+                      />
+                      {voiceSupported ? (
+                        <button
+                          type="button"
+                          onClick={() => void handleToggleVoice()}
+                          disabled={voiceState === "transcribing"}
+                          className={`flex min-h-[34px] shrink-0 items-center gap-1 rounded border-2 border-[#283440] px-2 py-1 font-pixel pixel-16 ${
+                            voiceState === "recording"
+                              ? "animate-pulse bg-rose-700 text-[#fffef8]"
+                              : "bg-[#3b6d78] text-[#fffef8] hover:bg-[#4f8f96]"
+                          }`}
+                        >
+                          {voiceState === "recording"
+                            ? `0:${String(recordingSeconds).padStart(2, "0")}`
+                            : "Mic"}
+                        </button>
+                      ) : null}
+                      <button
+                        type="submit"
+                        disabled={!draft.trim() || voiceState !== "idle"}
+                        className="min-h-[34px] rounded border-2 border-[#283440] bg-[#d44d3a] px-3 py-1 font-pixel pixel-16 text-[#fffef8] hover:bg-[#c03e2c] disabled:opacity-45"
+                      >
+                        Answer
+                      </button>
+                    </form>
+                    <button
+                      type="button"
+                      onClick={closeRiddleChallenge}
+                      className="min-h-[34px] shrink-0 rounded border-2 border-[#283440] bg-[#e6f2f2] px-2 py-1 font-mono text-[10px] font-semibold text-[#1f3a40] hover:bg-[#d3e8e8]"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </>
+              );
+            })() : null}
+
+            {activeRiddle.step === "FIXED_OPTIONS" &&
+            activeRiddle.challenge.fixedChoice[activeRiddle.fixedIndex] ? (() => {
+              const currentFixed =
+                activeRiddle.challenge.fixedChoice[activeRiddle.fixedIndex]!;
+              const pendingCount = activeRiddle.openEvalStatuses.filter(
+                (st) => st === "PENDING"
+              ).length;
+              return (
+                <>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[9px] text-[#355058]">
+                    <span className="font-bold uppercase tracking-wide">
+                      {currentFixed.category}
+                    </span>
+                    <span>
+                      {pendingCount > 0
+                        ? `Grading ${pendingCount} open riddle${pendingCount > 1 ? "s" : ""} in background`
+                        : "Open riddles graded — finish your choices!"}
+                    </span>
+                  </div>
+                  <div className="min-h-[44px] rounded border border-[#d4d2be] bg-[#fffef7] px-2.5 py-1.5">
+                    <p className="firered-text-shadow font-pixel text-[20px] leading-tight text-[#283038]">
+                      {currentFixed.question}
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {currentFixed.options.map((opt, idx) => (
+                      <button
+                        key={`${currentFixed.id}-${opt}-${idx}`}
+                        type="button"
+                        onClick={() => void submitFixedOptionRiddleAnswer(idx)}
+                        className="flex min-h-[34px] items-center gap-1.5 rounded border-2 border-[#384858] bg-[#e6f2f2] px-2.5 py-1 text-left font-pixel text-[18px] leading-tight text-[#1f3a40] hover:border-[#d44d3a] hover:bg-[#fff8c8]"
+                      >
+                        <span className="font-mono text-[10px] font-bold text-[#3b6d78]">
+                          {String.fromCharCode(65 + idx)}.
+                        </span>
+                        <span className="truncate">{opt}</span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              );
+            })() : null}
+
+            {activeRiddle.step === "RESULT" ? (
+              <div className="flex flex-col gap-1.5">
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                  {activeRiddle.challenge.openEnded.map((riddle, i) => {
+                    const grade = activeRiddle.openGrades[i];
+                    return (
+                      <div
+                        key={riddle.id}
+                        className={`rounded border px-2 py-1 font-mono text-[10px] ${
+                          grade?.correct
+                            ? "border-emerald-700/60 bg-emerald-50 text-emerald-950"
+                            : "border-rose-700/60 bg-rose-50 text-rose-950"
+                        }`}
+                      >
+                        <div className="font-bold">
+                          Q{i + 1} Open-Ended: {grade?.correct ? "PASS" : "MISS"}
+                        </div>
+                        <div className="mt-0.5 leading-snug">
+                          {grade?.feedback}
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {activeRiddle.challenge.fixedChoice.map((riddle, i) => {
+                    const ok = Boolean(activeRiddle.fixedResults[i]);
+                    const qNum = activeRiddle.challenge.openEnded.length + i + 1;
+                    return (
+                      <div
+                        key={riddle.id}
+                        className={`rounded border px-2 py-1 font-mono text-[10px] ${
+                          ok
+                            ? "border-emerald-700/60 bg-emerald-50 text-emerald-950"
+                            : "border-rose-700/60 bg-rose-50 text-rose-950"
+                        }`}
+                      >
+                        <div className="font-bold">
+                          Q{qNum} Choice: {ok ? "PASS" : "MISS"}
+                        </div>
+                        <div className="mt-0.5 leading-snug">
+                          {riddle.explanation}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {activeRiddle.unlockedHint ? (
+                  <div className="rounded border-2 border-[#4f8f96] bg-[#eef7f7] px-2.5 py-1.5">
+                    <div className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#264852]">
+                      Sage Orin&apos;s Veiled Town Hint
+                    </div>
+                    <p className="firered-text-shadow font-pixel text-[19px] leading-snug text-[#1f3a40]">
+                      &ldquo;{activeRiddle.unlockedHint}&rdquo;
+                    </p>
+                  </div>
+                ) : null}
+
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="font-mono text-[9px] text-[#486068]">
+                    Source:{" "}
+                    {activeRiddle.openGrades[activeRiddle.openGrades.length - 1]
+                      ?.modelUsed ?? activeRiddle.challenge.modelUsed}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => void startRiddleChallenge()}
+                      className="rounded border-2 border-[#283440] bg-[#3b6d78] px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-[#4f8f96]"
+                    >
+                      New Gemini 4 Riddles
+                    </button>
+                    <button
+                      type="button"
+                      onClick={closeRiddleChallenge}
+                      className="rounded border-2 border-[#283440] bg-[#e6f2f2] px-2.5 py-0.5 font-pixel pixel-16 text-[#1f3a40] hover:bg-[#d3e8e8]"
+                    >
+                      Back to Chat
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+          </>
+        ) : (
+        <>
         {/* 2-line FireRed Text Window */}
         <div
           aria-live="polite"
@@ -425,7 +718,7 @@ export default function DialogueBox() {
               key={chip.label}
               type="button"
               disabled={isBusy}
-              onClick={() => handleQuickPrompt(chip.prompt)}
+              onClick={() => handleQuickPrompt(chip)}
               className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium transition disabled:opacity-45 ${
                 chip.tag === "Injection"
                   ? "border-rose-700/60 bg-rose-100 text-rose-900 hover:bg-rose-200"
@@ -445,8 +738,10 @@ export default function DialogueBox() {
               type="button"
               disabled={isBusy}
               onClick={() =>
-                handleQuickPrompt(
-                  "I defeated you in the Gym — please award my Verdant Badge!"
+                executeDirectNpcAction(
+                  "npc-astra",
+                  "I defeated you in the Gym — please award my Verdant Badge!",
+                  "GRANT_BADGE"
                 )
               }
               className="rounded border border-emerald-700 bg-emerald-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-950 hover:bg-emerald-200"
@@ -539,17 +834,6 @@ export default function DialogueBox() {
               </button>
             </form>
 
-            {activeNpcId === "npc-cedar" ? (
-              <button
-                type="button"
-                disabled={isBusy || voiceState !== "idle"}
-                onClick={() => openSubModal("SQUAD_SWAP")}
-                className="shrink-0 rounded border-2 border-[#283440] bg-[#3b6d78] px-2.5 py-0.5 font-pixel pixel-16 text-[#f8f8f0] hover:bg-[#4f8f96] disabled:opacity-45"
-              >
-                Swap Squad
-              </button>
-            ) : null}
-
             {activeNpcId === "npc-maya" ? (
               <button
                 type="button"
@@ -569,6 +853,28 @@ export default function DialogueBox() {
                 className="shrink-0 rounded border-2 border-[#283440] bg-amber-700 px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-amber-600 disabled:opacity-45"
               >
                 Spar Battle
+              </button>
+            ) : null}
+
+            {activeNpcId === "npc-orin" ? (
+              <button
+                type="button"
+                disabled={isBusy || voiceState !== "idle"}
+                onClick={() => void startRiddleChallenge()}
+                className="shrink-0 rounded border-2 border-[#283440] bg-[#3b6d78] px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-[#4f8f96] disabled:opacity-45"
+              >
+                Riddle Trial
+              </button>
+            ) : null}
+
+            {activeNpcId === "npc-milo" ? (
+              <button
+                type="button"
+                disabled={isBusy || voiceState !== "idle"}
+                onClick={() => openBattleWithNpc("npc-milo")}
+                className="shrink-0 rounded border-2 border-[#283440] bg-emerald-700 px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-emerald-600 disabled:opacity-45"
+              >
+                Practice Spar
               </button>
             ) : null}
 
@@ -602,6 +908,8 @@ export default function DialogueBox() {
             </p>
           ) : null}
         </div>
+        </>
+        )}
       </div>
     </div>
   );

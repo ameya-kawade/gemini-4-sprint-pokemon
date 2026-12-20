@@ -32,6 +32,8 @@ export const SPRITE_KEYS = {
   NPC_CEDAR: "npc-cedar",
   NPC_MAYA: "npc-maya",
   NPC_KAI: "npc-kai",
+  NPC_ORIN: "npc-orin",
+  NPC_MILO: "npc-milo",
   NPC_ASTRA: "npc-astra",
 } as const;
 
@@ -39,6 +41,8 @@ export type NpcSpriteKey =
   | typeof SPRITE_KEYS.NPC_CEDAR
   | typeof SPRITE_KEYS.NPC_MAYA
   | typeof SPRITE_KEYS.NPC_KAI
+  | typeof SPRITE_KEYS.NPC_ORIN
+  | typeof SPRITE_KEYS.NPC_MILO
   | typeof SPRITE_KEYS.NPC_ASTRA;
 
 export const SPRITE_URLS = {
@@ -46,6 +50,8 @@ export const SPRITE_URLS = {
   [SPRITE_KEYS.NPC_CEDAR]: "/assets/sprites/npc-cedar.png",
   [SPRITE_KEYS.NPC_MAYA]: "/assets/sprites/npc-maya.png",
   [SPRITE_KEYS.NPC_KAI]: "/assets/sprites/npc-kai.png",
+  [SPRITE_KEYS.NPC_ORIN]: "/assets/sprites/npc-orin.png",
+  [SPRITE_KEYS.NPC_MILO]: "/assets/sprites/npc-milo.png",
   [SPRITE_KEYS.NPC_ASTRA]: "/assets/sprites/npc-astra.png",
 } as const;
 
