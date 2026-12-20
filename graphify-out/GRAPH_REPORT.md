@@ -1,17 +1,17 @@
 # Graph Report - gemini_sprint_4  (2026-12-20)
 
 ## Corpus Check
-- 233 files · ~278,403 words
+- 234 files · ~281,743 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .cmd 1, .example 1)
+- Unclassified: 6 file(s) not represented in the graph (top: (none) 3, .cmd 1, .example 1)
 
 ## Summary
-- 2387 nodes · 5139 edges · 123 communities (102 shown, 21 thin omitted)
+- 2387 nodes · 5157 edges · 120 communities (100 shown, 20 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 150 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f8b996fe`
+- Built from commit: `36ac21d4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -66,7 +66,7 @@
 - connectSSE
 - updatePendingCounter
 - el
-- mountSvelteComponentVariant
+- scheduleAcceptCleanup
 - renderDesignVisual
 - Operate mode depth (and Read notes)
 - generate_video.py
@@ -77,7 +77,7 @@
 - new-work.md
 - Rules
 - battleAudio.ts
-- showToast
+- applyEditing
 - createLiveBrowserDomHelpers
 - android.md
 - animate.md
@@ -89,9 +89,9 @@
 - BattleArena.tsx
 - createLiveBrowserSessionState
 - impeccable/SKILL.md
-- resolveLiveInjectionAnchor
+- showToast
 - initGlobalBar
-- New visual work
+- clarify.md
 - adapt.md
 - Generate Report
 - npcController.ts
@@ -109,8 +109,8 @@
 - DialogueBox.tsx
 - Nielsen's 10 Heuristics
 - quieter.md
-- onAnnotDown
-- generate.md
+- captureElementToBlob
+- Android platform
 - Cognitive Load Assessment
 - Common Cognitive Load Violations
 - Shape
@@ -119,10 +119,10 @@
 - Impeccable Finish Reviewer
 - Genie 4 Interactive World Skill
 - Persona-Based Design Testing
-- Extract Flow
+- colorize.md
 - Init flow
 - useGameStore.ts
-- polish.md
+- Visualize: Direction Comps & Asset Production
 - Generate Report
 - Impeccable Manual Edit Applier
 - Gemini embeddings and RAG skill
@@ -133,34 +133,31 @@
 - layout.md
 - Command guidance
 - layout.tsx
-- startVoice
-- hasTextRows
-- Adaptation Strategies
-- Impeccable Documenter
+- CREDITS.md (Badge & Bluff Attributions)
 
 ## God Nodes (most connected - your core abstractions)
 1. `connectSSE()` - 38 edges
 2. `NpcId` - 37 edges
 3. `setLiveState()` - 34 edges
-4. `resumeSession()` - 33 edges
-5. `showToast()` - 33 edges
+4. `showToast()` - 33 edges
+5. `resumeSession()` - 33 edges
 6. `useGameStore` - 31 edges
 7. `initGlobalBar()` - 30 edges
 8. `el()` - 29 edges
-9. `handleKeyDown()` - 28 edges
-10. `buildInsertConfigureRow()` - 28 edges
+9. `buildInsertConfigureRow()` - 28 edges
+10. `handleKeyDown()` - 28 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Real-Player Tactics & Scouted Outplays` --references--> `buildAdaptiveNpcBag()`  [INFERRED]
+  README.md → src/data/battlePresets.ts
 - `Dialogue Bluffs vs. Battle Scouting` --references--> `PlayerBattleProfile`  [INFERRED]
   README.md → src/types/game.ts
 - `Player Style Profiler & Archetypes` --references--> `PlayerBattleProfile`  [INFERRED]
   README.md → src/types/game.ts
-- `Real-Player Tactics & Scouted Outplays` --references--> `buildAdaptiveNpcBag()`  [INFERRED]
-  README.md → src/data/battlePresets.ts
 - `Real-Player Tactics & Scouted Outplays` --references--> `PlayerBattleProfile`  [INFERRED]
   README.md → src/types/game.ts
-- `TranscribeRequestBody` --references--> `NpcId`  [EXTRACTED]
-  src/app/api/transcribe/route.ts → src/data/npcs.ts
+- `enableInlineEdit()` --indirect_call--> `own()`  [INFERRED]
+  .agent/skills/impeccable/scripts/live-browser.js → .agent/skills/impeccable/scripts/live-browser-dom.js
 
 ## Import Cycles
 - None detected.
@@ -170,15 +167,15 @@
 - **Phaser 4 SHUTDOWN Cleanup Pattern for Persistent Emitters** — agents_skills_events_system_skill_shutdown_cleanup, agents_skills_scenes_skill_sceneplugin, agents_skills_scale_and_responsive_skill_scalemanager, agents_skills_audio_and_sound_skill_soundmanager, agents_skills_animations_skill_animationmanager [EXTRACTED 1.00]
 - **Tailwind CSS v4 Design System Documentation Suite** — agents_skills_tailwind_design_system_skill_doc, agents_skills_tailwind_design_system_references_details_doc, agents_skills_tailwind_design_system_references_advanced_patterns_doc [EXTRACTED 1.00]
 
-## Communities (123 total, 21 thin omitted)
+## Communities (120 total, 20 thin omitted)
 
 ### Community 0 - "mockTurnService.ts"
-Cohesion: 0.18
-Nodes (24): POST(), buildNpcTeamSummary(), buildPlayerTeamSummary(), toTeamSummary(), NPC_BY_ID, clampTrustDelta(), validateTurnProposal(), buildMockProposal() (+16 more)
+Cohesion: 0.14
+Nodes (29): POST(), SupplyMartModal(), buildNpcTeamSummary(), buildPlayerTeamSummary(), toTeamSummary(), CREATURE_ORDER, SHOP_ITEMS, NPC_KNOWLEDGE_BASE (+21 more)
 
 ### Community 1 - "World Data & GridEngine"
 Cohesion: 0.08
-Nodes (33): grid-engine@^2.48.0, grid-engine, phaser, FacingDirection, NpcDefinition, PLAYER_SPAWN, AUDIO_URLS, CHARACTER_FRAME_SIZE (+25 more)
+Nodes (37): grid-engine@^2.48.0, grid-engine, phaser, PhaserTown(), NPC_QUICK_PROMPTS, FacingDirection, NpcDefinition, NPCS (+29 more)
 
 ### Community 3 - "Phaser 4 Skills & Rules"
 Cohesion: 0.09
@@ -217,16 +214,16 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 13 - "live-browser.js"
-Cohesion: 0.03
-Nodes (107): absolutizeUrls(), addManualContextText(), applyPlaceholderSizingStyles(), averageRgb01(), bindEditBadgeProxy(), bufferToBase64(), buildPlaceholderResizeHandles(), canRestoreManualEditElement() (+99 more)
+Cohesion: 0.04
+Nodes (102): applyOriginalAttrsToSvelteAnchor(), applyParamDefaults(), applyParamValue(), applyPlaceholderDimensions(), applyPlaceholderSizingStyles(), applySavedParamValues(), bindEditBadgeProxy(), buildPlaceholderResizeHandles() (+94 more)
 
 ### Community 14 - "JS Caching & Hydration"
 Cohesion: 0.25
 Nodes (8): Module-Level Map Cache, Cache Repeated Function Calls, Cache Property Access in Loops, Storage Cache Invalidation on External Changes, Cache Storage API Calls, Synchronous Inline Script Before Hydration, Prevent Hydration Mismatch Without Flickering, Suppress Expected Hydration Mismatches
 
 ### Community 17 - "Badge & Bluff"
-Cohesion: 0.06
-Nodes (34): Daniel Linssen m5x7 Pixel Font, CREDITS.md (Badge & Bluff Attributions), Kenney Interface Sounds 1.0 (CC0), khurdbeen Pixel Emotes & Speech Bubbles (CC0), scarloxy MPWSP01 Starter Pack, 16-Pokémon Roster & Rotating NPC Teams, 1. Install Dependencies, 2. Configure Environment Variables (+26 more)
+Cohesion: 0.07
+Nodes (29): 16-Pokémon Roster & Rotating NPC Teams, 1. Install Dependencies, 2. Configure Environment Variables, 3. Run the Development Server, Available Scripts, Badge & Bluff, Canonical Action Registry & Guardrail Validator, Controls (+21 more)
 
 ### Community 18 - "Phase 1 Asset & Phaser Rules"
 Cohesion: 0.40
@@ -282,63 +279,63 @@ Nodes (37): ASTRA_ACE_ALTERNATIVES, ASTRA_PIVOT_ALTERNATIVES, buildAdaptiveNpcBa
 
 ### Community 45 - "game.ts"
 Cohesion: 0.18
-Nodes (23): TurnRequestBody, RumorGraphEdge, NpcKnowledgeProfile, NpcId, AudioKey, EmoteKind, ACTION_RULES, ActionRule (+15 more)
+Nodes (20): GossipRequestBody, TurnRequestBody, NpcId, AudioKey, EmoteKind, ACTION_RULES, ActionRule, clampTrustDelta() (+12 more)
 
 ### Community 46 - "modern-screenshot.umd.js"
 Cohesion: 0.09
 Nodes (53): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+45 more)
 
 ### Community 47 - "connectSSE"
-Cohesion: 0.05
-Nodes (90): applyParamDefaults(), applyParamValue(), applyPlaceholderDimensions(), applySavedParamValues(), applySavedSessionMeta(), buildParamsPanel(), checkpointPayload(), clampVariantIndex() (+82 more)
+Cohesion: 0.07
+Nodes (77): abortSvelteComponentInjection(), applySavedSessionMeta(), buildInsertPlaceholderSnapshotFromDom(), buildPickedAnchorSnapshot(), captureAndEmit(), clampVariantIndex(), closedClipPath(), compileShader() (+69 more)
 
 ### Community 48 - "connectSSE"
-Cohesion: 0.08
-Nodes (69): abortSvelteComponentInjection(), applyLiveBarPreference(), beginNewLiveConfiguration(), buildInsertPlaceholderSnapshotFromDom(), buildPickedAnchorSnapshot(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure() (+61 more)
+Cohesion: 0.11
+Nodes (51): applyLiveBarPreference(), beginNewLiveConfiguration(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure(), clearAnnotations(), clearInsertPicking(), closeTunePopover() (+43 more)
 
 ### Community 49 - "updatePendingCounter"
 Cohesion: 0.11
 Nodes (43): actOnAgentTarget(), agentTargetBusyReason(), agentTargetOverlayGone(), agentTargetTaken(), claimAgentTarget(), claimAndActOnAgentTarget(), clearStoredManualApplyState(), declineAgentTargetBusy() (+35 more)
 
 ### Community 50 - "el"
-Cohesion: 0.08
-Nodes (51): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl(), buildConfigureRow() (+43 more)
+Cohesion: 0.06
+Nodes (67): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl(), buildConfigureRow() (+59 more)
 
-### Community 51 - "mountSvelteComponentVariant"
-Cohesion: 0.11
-Nodes (28): acceptedDomAlreadyClean(), applyOriginalAttrsToSvelteAnchor(), clearHandledWrapperReloadStamp(), commitAcceptedSvelteComponentToDom(), commitAcceptedVariantToDom(), componentModuleCandidates(), deferredRecoverySuperseded(), describeMountFailure() (+20 more)
+### Community 51 - "scheduleAcceptCleanup"
+Cohesion: 0.26
+Nodes (13): acceptedDomAlreadyClean(), clearHandledWrapperReloadStamp(), commitAcceptedVariantToDom(), deferredRecoverySuperseded(), ensureAcceptedDomClean(), findAcceptedRuntimeWrappers(), handledWrapperReloadKey(), reloadAfterMissingAcceptedDom() (+5 more)
 
 ### Community 52 - "renderDesignVisual"
-Cohesion: 0.08
-Nodes (36): buildCollapsible(), buildColorModels(), buildListHtml(), buildRadiiModels(), buildTypographyModels(), cssSafe(), designEmptyMessage(), escapeHtml() (+28 more)
+Cohesion: 0.07
+Nodes (43): buildCollapsible(), buildColorModels(), buildDesignHeader(), buildListHtml(), buildRadiiModels(), buildTypographyModels(), cssSafe(), designEmptyMessage() (+35 more)
 
 ### Community 53 - "Operate mode depth (and Read notes)"
-Cohesion: 0.10
-Nodes (17): Craft floor, Refuse, Verify, Constraints and failure modes, Flow, /impeccable hooks, Routing, Triage findings (+9 more)
+Cohesion: 0.05
+Nodes (34): Craft floor, Refuse, Verify, Constraints and failure modes, Flow, /impeccable hooks, Routing, Triage findings (+26 more)
 
 ### Community 54 - "generate_video.py"
 Cohesion: 0.06
 Nodes (32): detect_mime_type(), get_api_key(), main(), sanitize_error(), SanitizedArgumentParser, strip_query_params(), upload_file(), wait_for_active() (+24 more)
 
 ### Community 55 - "geminiClient.ts"
-Cohesion: 0.10
-Nodes (32): GossipRequestBody, POST(), POST(), TranscribeRequestBody, NPC_KNOWLEDGE_BASE, BADGE_AND_BLUFF_VOCABULARY, buildCompactTurnStateBlock(), buildConversationContents() (+24 more)
+Cohesion: 0.11
+Nodes (31): POST(), POST(), TranscribeRequestBody, formatAllowedActionsForPrompt(), BADGE_AND_BLUFF_VOCABULARY, buildCompactTurnStateBlock(), buildConversationContents(), buildStaticNpcSystemInstruction() (+23 more)
 
 ### Community 56 - "Gemini API Development Skill"
 Cohesion: 0.04
 Nodes (45): Antigravity Agent, Audio Transcription (Gemini Transcribe 1), Content types (inside `content` array on `model_output` and `user_input` steps), Critical Rules (Always Apply), Current Agents, Current Models (Use These), Current SDKs, Custom Agents (+37 more)
 
 ### Community 57 - "live.md"
-Cohesion: 0.09
-Nodes (21): Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode, Cleanup (+13 more)
+Cohesion: 0.07
+Nodes (25): Step 1: Parse the request, Step 2: Reuse the page, then start, Step 3: Generate, Step 4: Accept and close, Cleanup, Exit, Handle `accept`, Handle `discard` (+17 more)
 
 ### Community 58 - "useGameStore"
-Cohesion: 0.11
-Nodes (21): next, HomePage(), PhaserTown, DialogueBox(), GymBattleModal(), GymStubModal(), InspectorPanel(), PhaserTown() (+13 more)
+Cohesion: 0.12
+Nodes (21): HomePage(), PhaserTown, DialogueBox(), GymBattleModal(), GymStubModal(), InspectorPanel(), FILTER_TABS, SquadSwapModal() (+13 more)
 
 ### Community 59 - "new-work.md"
 Cohesion: 0.07
-Nodes (22): Comps, Directions, Operate, Comps, Directions, Persuade and Experience, Comps, Directions (+14 more)
+Nodes (21): Impeccable Documenter, Input Contract, Output Contract, Workflow, Comps, Directions, Operate, Comps (+13 more)
 
 ### Community 60 - "Rules"
 Cohesion: 0.07
@@ -348,17 +345,17 @@ Nodes (25): Accessibility, Animation, Anti-patterns (flag these), Content & Copy
 Cohesion: 0.29
 Nodes (4): BATTLE_ASSETS, BattleSfxKey, playBattleSfx(), setBattleAudioMuted()
 
-### Community 63 - "showToast"
-Cohesion: 0.11
-Nodes (30): abandonForeignSession(), abandonSupersededGo(), applyEditing(), buildLocatorForLeaf(), collectEditableTextRows(), visit(), copyEditContainerContext(), copyEditLeafContext() (+22 more)
+### Community 63 - "applyEditing"
+Cohesion: 0.07
+Nodes (43): addManualContextText(), applyEditing(), buildLocatorForLeaf(), canRestoreManualEditElement(), collectEditableTextRows(), visit(), collectManualContextPieces(), walk() (+35 more)
 
 ### Community 64 - "createLiveBrowserDomHelpers"
 Cohesion: 0.13
 Nodes (19): createLiveBrowserDomHelpers(), activeElementDeep(), cloneWithoutChrome(), copyTextViaSelection(), cssId(), liveUiRoot(), makeFrozenAnchor(), own() (+11 more)
 
 ### Community 65 - "android.md"
-Cohesion: 0.09
-Nodes (18): Assess Adaptation Challenge, Implement & Verify, Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets (+10 more)
+Cohesion: 0.10
+Nodes (16): Adaptation Strategies, Assess Adaptation Challenge, Implement & Verify, Orientation & foldables, Phone → Tablet (iPad / large screens), Platform → platform (iOS ↔ Android), Web → native (porting a website or web app), Recommended Actions (+8 more)
 
 ### Community 66 - "animate.md"
 Cohesion: 0.09
@@ -381,8 +378,8 @@ Cohesion: 0.10
 Nodes (20): Animate complex properties, Assess What "Extraordinary" Means Here, For data-heavy interfaces, For functional UI, For performance-critical UI, For visual/marketing surfaces, Implement with Discipline, Interact with the device (+12 more)
 
 ### Community 71 - "npcActions.ts"
-Cohesion: 0.15
-Nodes (17): @google/genai, SHOP_ITEMS, CanonicalActionId, dispatchNpcActionToUi(), formatAllowedActionsForPrompt(), getActionsForNpc(), getGeminiFunctionDeclarationsForNpc(), ITEM_ID_ENUM (+9 more)
+Cohesion: 0.17
+Nodes (15): @google/genai, CanonicalActionId, dispatchNpcActionToUi(), getActionsForNpc(), getGeminiFunctionDeclarationsForNpc(), ITEM_ID_ENUM, normalizeActionId(), NPC_ACTION_REGISTRY (+7 more)
 
 ### Community 72 - "BattleArena.tsx"
 Cohesion: 0.15
@@ -393,20 +390,20 @@ Cohesion: 0.19
 Nodes (17): createLiveBrowserSessionState(), clearHandled(), clearScrollY(), clearSession(), isHandled(), loadSession(), markHandled(), nextCheckpointRevision() (+9 more)
 
 ### Community 74 - "impeccable/SKILL.md"
-Cohesion: 0.12
-Nodes (14): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft (deprecated alias), Seed mode, Style guidelines (+6 more)
+Cohesion: 0.08
+Nodes (20): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns (+12 more)
 
-### Community 75 - "resolveLiveInjectionAnchor"
-Cohesion: 0.16
-Nodes (19): buildSvelteExpressionTextMap(), buildSveltePropValuesFromLiveElement(), buildSveltePropValuesV2(), cloneWithoutElements(), collectTextNodes(), collectVisibleTexts(), cssEscapeIdent(), elementMatchesOriginalMarkup() (+11 more)
+### Community 75 - "showToast"
+Cohesion: 0.10
+Nodes (35): abandonForeignSession(), abandonSupersededGo(), cleanup(), cleanupAcceptedSession(), clearHandled(), clearMountErrorCard(), clearScrollY(), clearSession() (+27 more)
 
 ### Community 76 - "initGlobalBar"
-Cohesion: 0.06
-Nodes (51): agentHasWorkInFlight(), agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildCyclingRow(), buildDesignHeader(), buildSteerProcessingDots(), buildSteerQueueHint() (+43 more)
+Cohesion: 0.09
+Nodes (39): agentHasWorkInFlight(), agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildParamsPanel(), buildSteerQueueHint(), detectPageTheme(), ensureAgentPollTooltip() (+31 more)
 
-### Community 77 - "New visual work"
-Cohesion: 0.12
-Nodes (17): 1. Decide what is already true, 2. Ask what will change the work, 3. Choose the right amount of invention, 4. Commit the world, 5. Record the decision, 6. Build with full commitment, 7. Inspect and finish, Both paths (+9 more)
+### Community 77 - "clarify.md"
+Cohesion: 0.18
+Nodes (10): Actions and navigation, Audit the language, Errors and permissions, Forms, Help and instructional text, Loading, empty, and success states, Rewrite by function, Set the message hierarchy (+2 more)
 
 ### Community 78 - "adapt.md"
 Cohesion: 0.08
@@ -441,8 +438,8 @@ Cohesion: 0.15
 Nodes (11): Act on the receipt, Assemble and review, Plan and asset review, Plan, capture, serve, Core Rule, Decision Comps, Impeccable Asset Producer, Input Contract (+3 more)
 
 ### Community 86 - "document.md"
-Cohesion: 0.29
-Nodes (7): Scan mode, Step 1: Find the design assets, Step 2: Auto-extract tokens and stage frontmatter, Step 3: Ask the user for qualitative language, Step 4: Write DESIGN.md, Step 4b: Write `.impeccable/design.json` sidecar (extensions only), Step 5: Confirm and refine
+Cohesion: 0.15
+Nodes (12): Scan mode, Seed mode, Step 1: Find the design assets, Step 2: Auto-extract tokens and stage frontmatter, Step 3: Ask the user for qualitative language, Step 4: Write DESIGN.md, Step 4b: Write `.impeccable/design.json` sidecar (extensions only), Step 5: Confirm and refine (+4 more)
 
 ### Community 88 - "Generate Combined Critique Report"
 Cohesion: 0.17
@@ -453,16 +450,16 @@ Cohesion: 0.17
 Nodes (11): Assess Current State, Code Simplification, Content Simplification, Document Removed Complexity, Information Architecture, Interaction Simplification, Layout Simplification, Plan Simplification (+3 more)
 
 ### Community 90 - "Hardening Dimensions"
-Cohesion: 0.08
-Nodes (21): Actions and navigation, Audit the language, Errors and permissions, Forms, Help and instructional text, Loading, empty, and success states, Rewrite by function, Set the message hierarchy (+13 more)
+Cohesion: 0.17
+Nodes (11): Accessibility Resilience, Assess Hardening Needs, Edge Cases & Boundary Conditions, Error Handling, Hardening Dimensions, Input Validation & Sanitization, Internationalization (i18n), Performance Resilience (+3 more)
 
 ### Community 91 - "FireRedBattleView.tsx"
 Cohesion: 0.18
 Nodes (20): react, BattlePage(), CommandPanel(), MAIN_OPTIONS, DevStateInspector(), DevStateInspectorProps, FireRedBattleView(), getBarColor() (+12 more)
 
 ### Community 92 - "DialogueBox.tsx"
-Cohesion: 0.19
-Nodes (13): AUDIO_KEYS, arrayBufferToBase64(), convertBlobToWav16k(), encodeMonoWav(), isVoiceRecordingSupported(), NATIVE_GEMINI_WEB_MIMES, PREFERRED_MIME_TYPES, RecordedAudioPayload (+5 more)
+Cohesion: 0.20
+Nodes (11): arrayBufferToBase64(), convertBlobToWav16k(), encodeMonoWav(), NATIVE_GEMINI_WEB_MIMES, PREFERRED_MIME_TYPES, RecordedAudioPayload, selectRecorderMimeType(), startVoiceRecording() (+3 more)
 
 ### Community 93 - "Nielsen's 10 Heuristics"
 Cohesion: 0.18
@@ -472,13 +469,13 @@ Nodes (11): 10. Help and Documentation, 1. Visibility of System Status, 2. Match
 Cohesion: 0.18
 Nodes (10): Assess Current State, Color Refinement, Composition Refinement, Motion Reduction, Plan Refinement, Refine the Design, Simplification, Verify Quality (+2 more)
 
-### Community 95 - "onAnnotDown"
-Cohesion: 0.20
-Nodes (17): beginEditPin(), buildAnnotationsForCapture(), buildPinElement(), cancelEditingPin(), clampPlaceholderSize(), finalizeEditingPin(), initAnnotOverlay(), localCoords() (+9 more)
+### Community 95 - "captureElementToBlob"
+Cohesion: 0.08
+Nodes (38): absolutizeUrls(), averageRgb01(), beginEditPin(), bufferToBase64(), buildAnnotationsForCapture(), buildPinElement(), cancelEditingPin(), captureChromeNodes() (+30 more)
 
-### Community 96 - "generate.md"
-Cohesion: 0.15
-Nodes (11): Step 1: Parse the request, Step 2: Reuse the page, then start, Step 3: Generate, Step 4: Accept and close, append-arrays, append-string, Config drift, Consent prompt (use this phrasing) (+3 more)
+### Community 96 - "Android platform"
+Cohesion: 0.25
+Nodes (8): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography, Verifying the build
 
 ### Community 97 - "Cognitive Load Assessment"
 Cohesion: 0.20
@@ -512,21 +509,21 @@ Nodes (19): 1. Backend Endpoint (Node.js / TypeScript), 1. `world_setup` (Mandat
 Cohesion: 0.25
 Nodes (8): 1. Impatient Power User: "Alex", 2. Confused First-Timer: "Jordan", 3. Accessibility-Dependent User: "Sam", 4. Deliberate Stress Tester: "Riley", 5. Distracted Mobile User: "Casey", Persona-Based Design Testing, Project-Specific Personas, Selecting Personas
 
-### Community 105 - "Extract Flow"
+### Community 105 - "colorize.md"
 Cohesion: 0.25
-Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
+Nodes (7): Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode
 
 ### Community 106 - "Init flow"
 Cohesion: 0.25
 Nodes (8): Completion gate, Init flow, Step 1: Load current state, Step 2: Explore the project, Step 3: Interview for product truth, Step 4: Write PRODUCT.md, Step 5: Record workflow defaults, Step 6: Wrap up or resume
 
 ### Community 107 - "useGameStore.ts"
-Cohesion: 0.09
-Nodes (35): TABS, COUNTER_ELEMENT_MAP, CREATURE_ORDER, CreatureMeta, CREATURES, ELEMENT_TO_CHARM_ID, getNpcOpeningPool(), NPC_FOLLOWUP_LINES (+27 more)
+Cohesion: 0.10
+Nodes (33): TABS, COUNTER_ELEMENT_MAP, CreatureMeta, ELEMENT_TO_CHARM_ID, NPC_FOLLOWUP_LINES, NPC_INITIAL_ROLE_LINES, NPC_OPENING_LINES, QuickPromptOption (+25 more)
 
-### Community 108 - "polish.md"
-Cohesion: 0.33
-Nodes (5): 1. Establish the system, 2. Gather the evidence, 3. Triage, 4. Polish the whole path, 5. Verify and finish
+### Community 108 - "Visualize: Direction Comps & Asset Production"
+Cohesion: 0.40
+Nodes (5): After approval: the comp becomes a spec, Generate three compositional options, One approval point, Plates and provenance, Visualize: Direction Comps & Asset Production
 
 ### Community 109 - "Generate Report"
 Cohesion: 0.29
@@ -565,40 +562,32 @@ Cohesion: 0.50
 Nodes (3): Command guidance, No-argument routing: the context-aware menu, Workflow questions
 
 ### Community 118 - "layout.tsx"
-Cohesion: 0.29
-Nodes (4): metadata, monoFont, sansFont, viewport
+Cohesion: 0.20
+Nodes (5): next, metadata, monoFont, sansFont, viewport
 
-### Community 119 - "startVoice"
-Cohesion: 0.36
-Nodes (8): finishVoiceSession(), isEmbeddedPreviewBrowser(), releaseVoiceEngine(), startVoice(), steerSpeechRecognitionCtor(), steerVoiceErrorMessage(), steerVoiceUnavailableMessage(), syncVoiceUi()
-
-### Community 121 - "Adaptation Strategies"
+### Community 119 - "CREDITS.md (Badge & Bluff Attributions)"
 Cohesion: 0.40
-Nodes (5): Adaptation Strategies, Orientation & foldables, Phone → Tablet (iPad / large screens), Platform → platform (iOS ↔ Android), Web → native (porting a website or web app)
-
-### Community 122 - "Impeccable Documenter"
-Cohesion: 0.40
-Nodes (4): Impeccable Documenter, Input Contract, Output Contract, Workflow
+Nodes (5): Daniel Linssen m5x7 Pixel Font, CREDITS.md (Badge & Bluff Attributions), Kenney Interface Sounds 1.0 (CC0), khurdbeen Pixel Emotes & Speech Bubbles (CC0), scarloxy MPWSP01 Starter Pack
 
 ## Knowledge Gaps
 - **100 isolated node(s):** `Vercel / @shuding`, `Daniel Linssen m5x7 Pixel Font`, `Kenney Interface Sounds 1.0 (CC0)`, `khurdbeen Pixel Emotes & Speech Bubbles (CC0)`, `scarloxy MPWSP01 Starter Pack` (+95 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 898 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `PlayerBattleProfile` connect `npcController.ts` to `Badge & Bluff`, `battlePresets.ts`, `game.ts`, `useGameStore.ts`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `NpcId` connect `game.ts` to `mockTurnService.ts`, `World Data & GridEngine`, `Phaser TownScene Logic`, `battlePresets.ts`, `geminiClient.ts`, `npcActions.ts`, `npcController.ts`, `FireRedBattleView.tsx`, `useGameStore.ts`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **What connects `Vercel / @shuding`, `Daniel Linssen m5x7 Pixel Font`, `Kenney Interface Sounds 1.0 (CC0)` to the rest of the system?**
   _100 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `mockTurnService.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.13813813813813813 - nodes in this community are weakly interconnected._
+- **Why does `Critique rubric` connect `Cognitive Load Assessment` to `Persona-Based Design Testing`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Should `World Data & GridEngine` be split into smaller, more focused modules?**
-  _Cohesion score 0.080338266384778 - nodes in this community are weakly interconnected._
-- **Why does `Badge & Bluff` connect `Badge & Bluff` to `npcController.ts`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+  _Cohesion score 0.08078231292517007 - nodes in this community are weakly interconnected._
+- **Why does `BattleState` connect `npcController.ts` to `battleSelectors.ts`, `battlePresets.ts`, `BattleArena.tsx`, `FireRedBattleView.tsx`, `useGameStore.ts`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `Phaser 4 Skills & Rules` be split into smaller, more focused modules?**
   _Cohesion score 0.08549019607843138 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `FireRedBattleView.tsx` to `Next.js Package & Config`, `useGameStore`, `BattleArena.tsx`, `DialogueBox.tsx`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
-- **Should `Next.js Package & Config` be split into smaller, more focused modules?**
-  _Cohesion score 0.08172043010752689 - nodes in this community are weakly interconnected._
