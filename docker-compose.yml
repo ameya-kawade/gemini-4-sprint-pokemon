@@ -1,0 +1,22 @@
+services:
+  badge-and-bluff:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: badge-and-bluff:local
+    container_name: badge-and-bluff-local
+    ports:
+      - "8080:8080"
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      HOSTNAME: "0.0.0.0"
+      GEMINI_TURN_MODEL: ${GEMINI_TURN_MODEL:-gemini-helium}
+      GEMINI_GOSSIP_MODEL: ${GEMINI_GOSSIP_MODEL:-gemini-helium}
+      GEMINI_TRANSCRIBE_MODEL: ${GEMINI_TRANSCRIBE_MODEL:-gemini-transcribe-1}
+      GEMINI_STRATEGY_MODEL: ${GEMINI_STRATEGY_MODEL:-gemini-4-neon}
+      GEMINI_RIDDLE_MODEL: ${GEMINI_RIDDLE_MODEL:-gemini-4-neon}
+    env_file:
+      - path: .env.local
+        required: false
+    restart: unless-stopped

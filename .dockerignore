@@ -1,0 +1,29 @@
+# Dependencies & build outputs
+node_modules
+.next
+.next-dev
+out
+
+# Raw unprocessed source asset packs (runtime assets live in public/)
+assets
+
+# Local secrets & environment files
+.env
+.env.*
+!.env.example
+
+# VCS, IDE, docs, and agent metadata
+.git
+.gitignore
+.DS_Store
+.agent
+.agents
+.impeccable
+graphify-out
+docs
+README.md
+CREDITS.md
+AGENTS.md
+skills-lock.json
+tsconfig.tsbuildinfo
+*.log

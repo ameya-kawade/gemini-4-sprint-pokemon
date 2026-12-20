@@ -45,6 +45,9 @@
 
   --animate-guardrail-flash: guardrail-flash 0.9s ease-out 2;
   --animate-sim-fade-in: sim-fade-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-gossip-dash: gossip-dash 1.1s linear infinite;
+  --animate-gossip-sweep: gossip-sweep 1.6s ease-in-out infinite;
+  --animate-gossip-node: gossip-node 1.4s ease-in-out infinite;
 
   @keyframes guardrail-flash {
     0%,
@@ -64,6 +67,31 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @keyframes gossip-dash {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+
+  @keyframes gossip-sweep {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(260%);
+    }
+  }
+
+  @keyframes gossip-node {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.08);
     }
   }
 }
@@ -547,7 +575,10 @@
   .fr-hit-blink,
   .fr-heal-sparkle,
   .fr-pokemon-spawn,
-  .animate-sim-fade-in {
+  .animate-sim-fade-in,
+  .animate-gossip-dash,
+  .animate-gossip-sweep,
+  .animate-gossip-node {
     animation: none !important;
   }
 

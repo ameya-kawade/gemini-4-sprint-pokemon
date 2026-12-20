@@ -17,6 +17,7 @@ const TIME_DOT_CLASS: Record<TimeOfDay, string> = {
 export default function TopHudBar() {
   const mode = useGameStore((s) => s.mode);
   const isBusy = useGameStore((s) => s.isBusy);
+  const isAdvancingTime = useGameStore((s) => s.isAdvancingTime);
   const muted = useGameStore((s) => s.muted);
   const timeOfDay = useGameStore((s) => s.world.timeOfDay);
   const gold = useGameStore((s) => s.world.gold);
@@ -72,14 +73,35 @@ export default function TopHudBar() {
               void advanceTimeOfDay();
             }}
             title={
-              isModalOpen
-                ? "Close active dialog before advancing time of day"
-                : "Propagate town rumors and advance time of day"
+              isAdvancingTime
+                ? "Spreading town rumors and waiting for Gemini…"
+                : isModalOpen
+                  ? "Close active dialog before advancing time of day"
+                  : "Propagate town rumors and advance time of day"
             }
-            className="gba-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border-[#16653e] bg-[#1d8050] px-3.5 py-1.5 text-xs font-semibold text-[#faf7f0] hover:border-[#125232] hover:bg-[#176b42] disabled:cursor-not-allowed disabled:opacity-45"
+            className="gba-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border-[#16653e] bg-[#1d8050] px-3.5 py-1.5 text-xs font-semibold text-[#faf7f0] hover:border-[#125232] hover:bg-[#176b42] disabled:cursor-not-allowed disabled:opacity-70"
           >
-            <span>Advance Time</span>
-            <span aria-hidden="true">&rarr;</span>
+            {isAdvancingTime ? (
+              <>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-3.5 w-3.5 shrink-0 animate-spin motion-reduce:animate-none"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                >
+                  <circle cx="12" cy="12" r="9" className="opacity-30" />
+                  <path d="M21 12a9 9 0 0 0-9-9" strokeLinecap="round" />
+                </svg>
+                <span>Spreading…</span>
+              </>
+            ) : (
+              <>
+                <span>Advance Time</span>
+                <span aria-hidden="true">&rarr;</span>
+              </>
+            )}
           </button>
 
           <Link

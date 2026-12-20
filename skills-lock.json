@@ -21,6 +21,13 @@
       "sourceUrl": "https://phaser.io/skills/v4.3.0",
       "wellKnownDigest": "sha256:a5a1504da68955a9621853ac5fcc5cefec1548f335428fe35ed8228e1154a322"
     },
+    "cloud-run-basics": {
+      "commit": "4f45609398939b38c39045e4c1d0a184b99838ac",
+      "computedHash": "22569bd006d4691dea55dca8b2862af731805019a79e2d106926345649f0d13f",
+      "skillPath": "skills/cloud/cloud-run-basics/SKILL.md",
+      "source": "google/skills",
+      "sourceType": "github"
+    },
     "events-system": {
       "computedHash": "a08c621304c7d52dd08b0e691876dbc6bb543d10a52ad1aa98d2dbde490d4daf",
       "source": "phaser.io",

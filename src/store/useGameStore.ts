@@ -178,6 +178,7 @@ interface GameStoreState {
   activeInspectorTab: InspectorTab;
   muted: boolean;
   isBusy: boolean;
+  isAdvancingTime: boolean;
   blockedFlashCount: number;
   lastAiSource: AiSource | null;
   lastModelUsed: string | null;
@@ -244,6 +245,7 @@ export const useGameStore = create<GameStoreState>()(
       activeInspectorTab: "RUMORS",
       muted: false,
       isBusy: false,
+      isAdvancingTime: false,
       blockedFlashCount: 0,
       lastAiSource: null,
       lastModelUsed: null,
@@ -1626,7 +1628,8 @@ export const useGameStore = create<GameStoreState>()(
           return;
         }
 
-        set({ isBusy: true });
+        set({ isBusy: true, isAdvancingTime: true });
+        EventBus.emit("ui-modal-open", { reason: "gossip-wave" });
         try {
           const currentWorld = get().world;
           let result: GossipWaveResult;
@@ -1646,17 +1649,20 @@ export const useGameStore = create<GameStoreState>()(
 
           set((s) => ({
             isBusy: false,
+            isAdvancingTime: false,
             world: result.world,
             activeInspectorTab: "RUMORS",
             lastAiSource: result.source ?? s.lastAiSource,
             lastModelUsed: result.modelUsed ?? s.lastModelUsed,
           }));
+          EventBus.emit("ui-modal-close", { reason: "gossip-wave" });
 
           EventBus.emit("trigger-gossip-wave", {
             hops: result.edgesForPhaser,
           });
         } catch {
-          set({ isBusy: false });
+          set({ isBusy: false, isAdvancingTime: false });
+          EventBus.emit("ui-modal-close", { reason: "gossip-wave" });
         }
       },
 

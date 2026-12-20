@@ -6,6 +6,7 @@ import ControlsModal, {
   CONTROLS_SEEN_STORAGE_KEY,
 } from "@/components/ControlsModal";
 import DialogueBox from "@/components/DialogueBox";
+import GossipWaveOverlay from "@/components/GossipWaveOverlay";
 import GymBattleModal from "@/components/GymBattleModal";
 import GymStubModal from "@/components/GymStubModal";
 import InspectorPanel from "@/components/InspectorPanel";
@@ -152,6 +153,7 @@ export default function PlayPage() {
 
         <div className="relative w-full">
           <PhaserTown />
+          <GossipWaveOverlay />
           <NpcReactionToast />
           <DialogueBox />
           <SquadSwapModal />
