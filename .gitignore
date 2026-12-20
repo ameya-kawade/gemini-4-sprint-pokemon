@@ -1,5 +1,5 @@
 # Unprocessed source asset packs
-assets/
+/assets/
 
 # Dependencies & build
 node_modules/

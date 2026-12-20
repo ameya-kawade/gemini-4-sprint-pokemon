@@ -3,6 +3,7 @@ import type {
   ElementType,
   ItemId,
   NpcId,
+  WorldState,
 } from "@/types/game";
 
 export interface CreatureMeta {
@@ -171,32 +172,144 @@ export const RUMOR_GRAPH_EDGES: readonly RumorGraphEdge[] = [
   },
 ] as const;
 
-export const NPC_OPENING_LINES: Record<NpcId, readonly string[]> = {
+export const NPC_INITIAL_ROLE_LINES: Record<NpcId, readonly string[]> = {
   "npc-cedar": [
-    "Ah, a challenger! Keep your squad balanced before stepping up to Astra's Gym.",
-    "Welcome to the Research Lab. Need your League Pass or a secret squad adjustment?",
+    "Hello challenger! I'm Prof. Cedar—ask me for your League Pass, check your team's moves, or swap your Pokémon squad.",
+    "Welcome to the Research Lab! Need an official League Pass for the Gym, or want to customize your secret squad?",
+    "Step right in! Here in the Lab you can request your League Pass, review your Pokémon stats, or swap your lineup.",
+    "Ah, a new trainer! Ask me anytime to issue your League Pass, inspect your team info, or adjust your squad.",
+  ],
+  "npc-maya": [
+    "Hello there! Welcome to the Supply Mart—what are you gonna buy or sell today?",
+    "Hey trainer! Looking to browse my shop items, buy Type Charms, or sell extra gear?",
+    "Welcome in! Ask to see my stock anytime—I sell elemental Charms, Heal Tonics, and buy back spares!",
+    "Step right up to the counter! Tell me what supplies you want to buy today, or check my live prices.",
+  ],
+  "npc-kai": [
+    "Yo, I'm Kai! Wanna battle me right here, check out my Pokémon lineup, or tell me what type you're bringing to the Gym?",
+    "Hey challenger! Looking for a rival sparring match for prize Gold, curious about my team, or bragging about your squad?",
+    "What's up! Challenge me to a warmup battle anytime, ask what Pokémon I run, or share your Gym strategy!",
+    "Hold up, rookie! Want to test your squad against mine in Town Square, inspect my team, or talk tactics?",
+  ],
+  "npc-astra": [
+    "Welcome to the Verdant Gym! Challenge me to a Gym battle with your League Pass, ask about my lineup, or claim your badge.",
+    "I'm Leader Astra. Ready to battle for the Verdant Badge, curious what Pokémon I lead with, or checking entry rules?",
+    "Step onto the Gym floor! Bring a League Pass to start our title match, inspect my Gym team, or claim a victory badge.",
+    "Greetings, challenger. Ask to battle me for the Verdant Badge, check my current Gym roster, or prove your League Pass.",
+  ],
+};
+
+/** Backward-compatible alias for the initial role-hinting greeting pool. */
+export const NPC_OPENING_LINES: Record<NpcId, readonly string[]> =
+  NPC_INITIAL_ROLE_LINES;
+
+export const NPC_FOLLOWUP_LINES: Record<NpcId, readonly string[]> = {
+  "npc-cedar": [
+    "Back at the Lab? Want to review your squad's moves or make another quiet adjustment?",
     "Word travels fast out in Town Square, but whatever we adjust here stays strictly confidential.",
     "Remember the elemental triangle: Fire burns Grass, Grass absorbs Water, and Water douses Fire.",
   ],
   "npc-maya": [
-    "Welcome to the Supply Mart! Word travels fast around town, so stock up wisely.",
-    "Looking for Type Charms? Prices shift whenever town rumors stir up demand!",
-    "Step right up! I keep close tabs on what challengers are bragging about outside.",
+    "Back so soon? Prices shift whenever town rumors stir up demand—care to check the board?",
+    "Need more Charms or Heal Tonics, or looking to sell something back for 50% of base price?",
     "A smart trainer stocks up before rumors spike the counter-charms!",
   ],
   "npc-kai": [
-    "Heh, still sizing up the League? Careful what you brag about in the square.",
-    "Yo! Everyone in town listens when I talk. Tell me—what element are you leading with?",
-    "Think you can beat Astra? Let's hear your game plan—unless you're bluffing!",
+    "Heh, back for more? Ready for another sparring round or still playing mind games?",
+    "Everyone in town listens when I talk. Changed your Gym strategy since last time?",
     "The wind carries every boast straight to the Mart and the Gym. Watch what you say!",
   ],
   "npc-astra": [
-    "I guard the Verdant Badge. Bring a League Pass and prove your strategy in battle.",
-    "Rumors don't win badges—tactics do. Show me your League Pass when you're ready.",
-    "I've been studying the latest word around town. My Gym lead is already locked in.",
+    "Rumors don't win badges—tactics do. Are you ready to step onto the Gym floor?",
+    "Back again, challenger? Ask about my current lineup or start our match when ready.",
     "Only challengers who earn victory in the arena leave with the Verdant Badge.",
   ],
 };
+
+/**
+ * Returns varied role-hinting greetings before the player has spoken to the NPC,
+ * then switches to contextual, state-aware follow-up lines on return visits.
+ */
+export function getNpcOpeningPool(
+  npcId: NpcId,
+  world: WorldState
+): readonly string[] {
+  const npcState = world.npcs[npcId];
+  const hasConversed = npcState.recentDialogue.some(
+    (msg) => msg.sender === "player"
+  );
+
+  if (!hasConversed) {
+    return NPC_INITIAL_ROLE_LINES[npcId];
+  }
+
+  const contextual: string[] = [];
+
+  if (npcId === "npc-cedar") {
+    if (world.badgeEarned) {
+      contextual.push(
+        "Verdant Badge holder! Back to fine-tune your squad or review your movesets?"
+      );
+    } else if (!world.leaguePass) {
+      contextual.push(
+        "Still need that League Pass? Just ask and I'll issue it right away so you can face Astra."
+      );
+    } else {
+      contextual.push(
+        "Your League Pass is ready! Want to tweak your secret squad before heading to the Gym?"
+      );
+    }
+  } else if (npcId === "npc-maya") {
+    const hasPriceSpike = Object.values(world.martPriceMultipliers).some(
+      (mult) => mult > 1
+    );
+    if (hasPriceSpike) {
+      contextual.push(
+        "Heard the latest town chatter? Some counter-item prices just jumped—care to browse stock?"
+      );
+    }
+    if (npcState.trust >= 65) {
+      contextual.push(
+        "Always good seeing a trusted regular! Need a Heal Tonic discount or want to buy and sell?"
+      );
+    }
+  } else if (npcId === "npc-kai") {
+    const profile = npcState.knownPlayerBattleProfile;
+    if (profile) {
+      contextual.push(
+        `Still fighting like a ${profile.archetype.replace(/_/g, " ")}? Come on, let's spar again!`
+      );
+    }
+    if (world.pendingRumorSeeds.length > 0) {
+      contextual.push(
+        "I've got fresh gossip ready to spread across town—want a sparring match before the day ends?"
+      );
+    }
+  } else if (npcId === "npc-astra") {
+    if (world.gymVictory && !world.badgeEarned) {
+      contextual.push(
+        "You earned your victory in the arena—just say the word to claim your Verdant Badge!"
+      );
+    } else if (world.badgeEarned) {
+      contextual.push(
+        "Champion of the Verdant Gym! Ready for a rematch against my updated strategy?"
+      );
+    } else {
+      const profile = npcState.knownPlayerBattleProfile;
+      if (profile) {
+        contextual.push(
+          `I've studied your ${profile.archetype.replace(/_/g, " ")} tendencies. Ready to test my ${world.gymCounterLead} lead?`
+        );
+      } else {
+        contextual.push(
+          `My ${world.gymCounterLead} Gym lead is locked in. Bring your League Pass when you're ready.`
+        );
+      }
+    }
+  }
+
+  return [...contextual, ...NPC_FOLLOWUP_LINES[npcId]];
+}
 
 export interface QuickPromptOption {
   label: string;

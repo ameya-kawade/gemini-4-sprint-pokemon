@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import {
-  NPC_OPENING_LINES,
+  getNpcOpeningPool,
   RUMOR_GRAPH_EDGES,
   SHOP_ITEMS,
 } from "@/data/catalog";
@@ -169,7 +169,7 @@ export const useGameStore = create<GameStoreState>()(
 
       openDialogue: (npcId) =>
         set((state) => {
-          const pool = NPC_OPENING_LINES[npcId];
+          const pool = getNpcOpeningPool(npcId, state.world);
           const prevIdx = state.openingLineCursor[npcId] ?? -1;
           const candidateIndices = pool
             .map((_, idx) => idx)

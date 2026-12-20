@@ -1254,15 +1254,15 @@
     "semantic_hash": ""
   },
   "src/app/api/gossip/route.ts": {
-    "mtime": 1797674861.591248,
-    "seen": 1797676022.319547,
-    "ast_hash": "fcb5568c98f3786b1b9c6fce6fb5d59c",
+    "mtime": 1797704201.6419191,
+    "seen": 1797704419.407357,
+    "ast_hash": "003b00791c0eeaf2ec34689ba560c789",
     "semantic_hash": ""
   },
   "src/app/api/turn/route.ts": {
-    "mtime": 1797674861.5594816,
-    "seen": 1797676022.319548,
-    "ast_hash": "cddefa5f0771c645c40817f83adfdf80",
+    "mtime": 1797704201.594867,
+    "seen": 1797704419.407357,
+    "ast_hash": "10b21e6d625f0bd7aa9f48683f492888",
     "semantic_hash": ""
   },
   "src/data/npcActions.ts": {
@@ -1278,9 +1278,9 @@
     "semantic_hash": ""
   },
   "src/lib/geminiClient.ts": {
-    "mtime": 1797693479.5053022,
-    "seen": 1797702401.8894012,
-    "ast_hash": "c14710cd18abf56fabe8eca3aa9c1e7c",
+    "mtime": 1797704319.8125455,
+    "seen": 1797704419.407377,
+    "ast_hash": "8049c91974de947d171927b98476dfe6",
     "semantic_hash": ""
   },
   "src/lib/npcContextBuilder.ts": {
@@ -1383,6 +1383,12 @@
     "mtime": 1797693452.6858945,
     "seen": 1797702401.8894389,
     "ast_hash": "554b74c1e1918c8cb8ec81750b138831",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797704290.437687,
+    "seen": 1797704419.407462,
+    "ast_hash": "c0ba8ec096f212987ca63922b83ea6aa",
     "semantic_hash": ""
   },
   "package-lock.json": {

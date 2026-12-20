@@ -1,8 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NPC_QUICK_PROMPTS } from "@/data/catalog";
 import { NPC_BY_ID } from "@/data/npcs";
+import { AUDIO_KEYS } from "@/game/assetKeys";
+import { EventBus } from "@/game/EventBus";
+import {
+  isVoiceRecordingSupported,
+  startVoiceRecording,
+  type RecordedAudioPayload,
+  type VoiceRecordingSession,
+} from "@/lib/voiceRecorder";
 import { useGameStore } from "@/store/useGameStore";
 
 export default function DialogueBox() {
@@ -20,9 +28,58 @@ export default function DialogueBox() {
   const closeModal = useGameStore((s) => s.closeModal);
 
   const [draft, setDraft] = useState("");
+  const [voiceSupported, setVoiceSupported] = useState(false);
+  const [voiceState, setVoiceState] = useState<
+    "idle" | "recording" | "transcribing"
+  >("idle");
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [voiceFeedback, setVoiceFeedback] = useState<{
+    kind: "info" | "error";
+    message: string;
+  } | null>(null);
+
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const recorderRef = useRef<VoiceRecordingSession | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const mountedRef = useRef(true);
+
+  const restoreMusicMute = useCallback(() => {
+    EventBus.emit("audio-mute-changed", {
+      muted: useGameStore.getState().muted,
+    });
+  }, []);
+
+  const stopTimer = useCallback(() => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  const cancelVoiceCapture = useCallback(() => {
+    stopTimer();
+    if (recorderRef.current) {
+      recorderRef.current.cancel();
+      recorderRef.current = null;
+      restoreMusicMute();
+    }
+  }, [restoreMusicMute, stopTimer]);
 
   useEffect(() => {
+    setVoiceSupported(isVoiceRecordingSupported());
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      cancelVoiceCapture();
+    };
+  }, [cancelVoiceCapture]);
+
+  useEffect(() => {
+    cancelVoiceCapture();
+    setVoiceState("idle");
+    setRecordingSeconds(0);
+    setVoiceFeedback(null);
+
     if (mode !== "DIALOGUE" || !activeNpcId) {
       return;
     }
@@ -31,7 +88,177 @@ export default function DialogueBox() {
       inputRef.current?.focus();
     });
     return () => cancelAnimationFrame(rafId);
-  }, [mode, activeNpcId]);
+  }, [mode, activeNpcId, cancelVoiceCapture]);
+
+  const transcribeCapturedAudio = useCallback(
+    async (payload: RecordedAudioPayload, targetNpcId: NonNullable<typeof activeNpcId>) => {
+      stopTimer();
+      recorderRef.current = null;
+      restoreMusicMute();
+
+      if (payload.durationMs < 350 || payload.audioBase64.length < 400) {
+        if (mountedRef.current) {
+          setVoiceState("idle");
+          setVoiceFeedback({
+            kind: "error",
+            message: "Recording was too short—hold and speak a full sentence.",
+          });
+        }
+        return;
+      }
+
+      if (mountedRef.current) {
+        setVoiceState("transcribing");
+        setVoiceFeedback({
+          kind: "info",
+          message: "Transcribing with Gemini multimodal audio…",
+        });
+      }
+
+      try {
+        const response = await fetch("/api/transcribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            audioBase64: payload.audioBase64,
+            mimeType: payload.mimeType,
+            npcId: targetNpcId,
+          }),
+        });
+        const data = (await response.json()) as {
+          transcript?: string;
+          modelUsed?: string;
+          latencyMs?: number;
+          error?: string;
+        };
+
+        if (!response.ok) {
+          throw new Error(data.error || `HTTP ${response.status}`);
+        }
+
+        if (!mountedRef.current) return;
+
+        const transcript = (data.transcript ?? "").trim();
+        if (!transcript) {
+          setVoiceFeedback({
+            kind: "error",
+            message: "Couldn't catch any speech—try speaking a bit closer to the mic.",
+          });
+          setVoiceState("idle");
+          return;
+        }
+
+        setDraft((prev) => (prev.trim() ? `${prev.trim()} ${transcript}` : transcript));
+        setVoiceFeedback({
+          kind: "info",
+          message: `Transcribed (${data.modelUsed ?? "gemini"}, ${data.latencyMs ?? 0}ms) — press Enter to send.`,
+        });
+        EventBus.emit("audio-play", { key: AUDIO_KEYS.CONFIRM, volume: 0.55 });
+        requestAnimationFrame(() => inputRef.current?.focus());
+      } catch (err) {
+        if (!mountedRef.current) return;
+        EventBus.emit("audio-play", { key: AUDIO_KEYS.ERROR, volume: 0.55 });
+        setVoiceFeedback({
+          kind: "error",
+          message:
+            err instanceof Error
+              ? err.message
+              : "Voice transcription failed. Try again or type below.",
+        });
+      } finally {
+        if (mountedRef.current) {
+          setVoiceState("idle");
+          setRecordingSeconds(0);
+        }
+      }
+    },
+    [restoreMusicMute, stopTimer]
+  );
+
+  const handleToggleVoice = useCallback(async () => {
+    if (!activeNpcId || isBusy || voiceState === "transcribing") {
+      return;
+    }
+
+    if (voiceState === "recording" && recorderRef.current) {
+      const session = recorderRef.current;
+      try {
+        const payload = await session.stop();
+        await transcribeCapturedAudio(payload, activeNpcId);
+      } catch (err) {
+        stopTimer();
+        recorderRef.current = null;
+        restoreMusicMute();
+        if (mountedRef.current) {
+          setVoiceState("idle");
+          setRecordingSeconds(0);
+          setVoiceFeedback({
+            kind: "error",
+            message:
+              err instanceof Error ? err.message : "Could not stop recording.",
+          });
+        }
+      }
+      return;
+    }
+
+    setVoiceFeedback(null);
+    setRecordingSeconds(0);
+    try {
+      EventBus.emit("audio-play", { key: AUDIO_KEYS.CLICK, volume: 0.6 });
+      // Temporarily duck town chiptune so it doesn't bleed into the microphone
+      EventBus.emit("audio-mute-changed", { muted: true });
+
+      const targetNpcId = activeNpcId;
+      const session = await startVoiceRecording({
+        maxDurationMs: 15000,
+        onAutoStop: (payload) => {
+          void transcribeCapturedAudio(payload, targetNpcId);
+        },
+        onError: (err) => {
+          stopTimer();
+          recorderRef.current = null;
+          restoreMusicMute();
+          if (mountedRef.current) {
+            setVoiceState("idle");
+            setRecordingSeconds(0);
+            setVoiceFeedback({ kind: "error", message: err.message });
+          }
+        },
+      });
+
+      if (!mountedRef.current) {
+        session.cancel();
+        restoreMusicMute();
+        return;
+      }
+
+      recorderRef.current = session;
+      setVoiceState("recording");
+      timerRef.current = setInterval(() => {
+        setRecordingSeconds((prev) => prev + 1);
+      }, 1000);
+    } catch (err) {
+      restoreMusicMute();
+      const message =
+        err instanceof DOMException && err.name === "NotAllowedError"
+          ? "Microphone permission denied. Allow mic access in browser settings."
+          : err instanceof Error
+            ? err.message
+            : "Unable to access microphone.";
+      if (mountedRef.current) {
+        setVoiceState("idle");
+        setVoiceFeedback({ kind: "error", message });
+      }
+    }
+  }, [
+    activeNpcId,
+    isBusy,
+    restoreMusicMute,
+    stopTimer,
+    transcribeCapturedAudio,
+    voiceState,
+  ]);
 
   if (mode !== "DIALOGUE" || !activeNpcId) {
     return null;
@@ -43,19 +270,21 @@ export default function DialogueBox() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!draft.trim() || isBusy) {
+    if (!draft.trim() || isBusy || voiceState !== "idle") {
       return;
     }
     const text = draft;
     setDraft("");
+    setVoiceFeedback(null);
     await sendPlayerMessage(activeNpcId, text);
     requestAnimationFrame(() => inputRef.current?.focus());
   };
 
   const handleQuickPrompt = async (prompt: string) => {
-    if (isBusy) {
+    if (isBusy || voiceState !== "idle") {
       return;
     }
+    setVoiceFeedback(null);
     await sendPlayerMessage(activeNpcId, prompt);
     requestAnimationFrame(() => inputRef.current?.focus());
   };
@@ -227,87 +456,150 @@ export default function DialogueBox() {
           ) : null}
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <form
-            onSubmit={handleSubmit}
-            className="flex flex-1 items-center gap-1.5"
-          >
-            <label htmlFor="npc-dialogue-input" className="sr-only">
-              Reply to {npc.name}
-            </label>
-            <input
-              id="npc-dialogue-input"
-              name="playerMessage"
-              ref={inputRef}
-              type="text"
-              autoComplete="off"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key !== "Escape") {
-                  e.stopPropagation();
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-1.5">
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-1 items-center gap-1.5"
+            >
+              <label htmlFor="npc-dialogue-input" className="sr-only">
+                Reply to {npc.name}
+              </label>
+              <input
+                id="npc-dialogue-input"
+                name="playerMessage"
+                ref={inputRef}
+                type="text"
+                autoComplete="off"
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key !== "Escape") {
+                    e.stopPropagation();
+                  }
+                }}
+                placeholder={
+                  voiceState === "recording"
+                    ? "Listening… click Stop when done"
+                    : voiceState === "transcribing"
+                      ? "Transcribing voice…"
+                      : `Reply to ${npc.name}…`
                 }
-              }}
-              placeholder={`Reply to ${npc.name}…`}
-              disabled={isBusy}
-              className="min-h-[34px] flex-1 rounded border-2 border-[#384858] bg-[#fffef8] px-2.5 py-1 font-pixel pixel-16 text-[#283038] placeholder:text-[#65717c] focus:border-[#d44d3a] disabled:opacity-60"
-            />
-            <button
-              type="submit"
-              disabled={isBusy || !draft.trim()}
-              className="min-h-[34px] rounded border-2 border-[#283440] bg-[#d44d3a] px-3 py-1 font-pixel pixel-16 text-[#fffef8] transition-colors hover:bg-[#c03e2c] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              Send
-            </button>
-          </form>
+                disabled={isBusy || voiceState === "transcribing"}
+                className="min-h-[34px] flex-1 rounded border-2 border-[#384858] bg-[#fffef8] px-2.5 py-1 font-pixel pixel-16 text-[#283038] placeholder:text-[#65717c] focus:border-[#d44d3a] disabled:opacity-60"
+              />
 
-          {activeNpcId === "npc-cedar" ? (
-            <button
-              type="button"
-              disabled={isBusy}
-              onClick={() => openSubModal("SQUAD_SWAP")}
-              className="shrink-0 rounded border-2 border-[#283440] bg-[#3b6d78] px-2.5 py-0.5 font-pixel pixel-16 text-[#f8f8f0] hover:bg-[#4f8f96] disabled:opacity-45"
-            >
-              Swap Squad
-            </button>
-          ) : null}
+              {voiceSupported ? (
+                <button
+                  type="button"
+                  onClick={() => void handleToggleVoice()}
+                  disabled={isBusy || voiceState === "transcribing"}
+                  aria-pressed={voiceState === "recording"}
+                  aria-label={
+                    voiceState === "recording"
+                      ? "Stop voice recording"
+                      : "Dictate dialogue with voice"
+                  }
+                  title="Dictate reply using Gemini Multimodal Audio"
+                  className={`flex min-h-[34px] shrink-0 items-center gap-1 rounded border-2 border-[#283440] px-2 py-1 font-pixel pixel-16 transition-colors disabled:cursor-not-allowed disabled:opacity-55 ${
+                    voiceState === "recording"
+                      ? "animate-pulse bg-rose-700 text-[#fffef8] hover:bg-rose-600"
+                      : voiceState === "transcribing"
+                        ? "bg-amber-600 text-[#fffef8]"
+                        : "bg-[#3b6d78] text-[#fffef8] hover:bg-[#4f8f96]"
+                  }`}
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-3.5 w-3.5 fill-current"
+                  >
+                    {voiceState === "recording" ? (
+                      <rect x="6" y="6" width="12" height="12" rx="2" />
+                    ) : (
+                      <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11Z" />
+                    )}
+                  </svg>
+                  <span className="tabular-nums">
+                    {voiceState === "recording"
+                      ? `0:${String(recordingSeconds).padStart(2, "0")}`
+                      : voiceState === "transcribing"
+                        ? "Voice…"
+                        : "Mic"}
+                  </span>
+                </button>
+              ) : null}
 
-          {activeNpcId === "npc-maya" ? (
-            <button
-              type="button"
-              disabled={isBusy}
-              onClick={() => openSubModal("SHOP")}
-              className="shrink-0 rounded border-2 border-[#283440] bg-amber-700 px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-amber-600 disabled:opacity-45"
-            >
-              Supply Mart
-            </button>
-          ) : null}
+              <button
+                type="submit"
+                disabled={isBusy || voiceState !== "idle" || !draft.trim()}
+                className="min-h-[34px] rounded border-2 border-[#283440] bg-[#d44d3a] px-3 py-1 font-pixel pixel-16 text-[#fffef8] transition-colors hover:bg-[#c03e2c] disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                Send
+              </button>
+            </form>
 
-          {activeNpcId === "npc-kai" ? (
-            <button
-              type="button"
-              disabled={isBusy}
-              onClick={() => openBattleWithNpc("npc-kai")}
-              className="shrink-0 rounded border-2 border-[#283440] bg-amber-700 px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-amber-600 disabled:opacity-45"
-            >
-              Spar Battle
-            </button>
-          ) : null}
+            {activeNpcId === "npc-cedar" ? (
+              <button
+                type="button"
+                disabled={isBusy || voiceState !== "idle"}
+                onClick={() => openSubModal("SQUAD_SWAP")}
+                className="shrink-0 rounded border-2 border-[#283440] bg-[#3b6d78] px-2.5 py-0.5 font-pixel pixel-16 text-[#f8f8f0] hover:bg-[#4f8f96] disabled:opacity-45"
+              >
+                Swap Squad
+              </button>
+            ) : null}
 
-          {activeNpcId === "npc-astra" ? (
-            <button
-              type="button"
-              disabled={!leaguePass || isBusy}
-              title={
-                leaguePass
-                  ? "Enter Leader Astra's Gym"
-                  : "Requires League Pass from Prof. Cedar"
-              }
-              onClick={() => openSubModal("GYM_STUB")}
-              className="shrink-0 rounded border-2 border-[#283440] bg-emerald-700 px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-emerald-600 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:text-slate-800"
+            {activeNpcId === "npc-maya" ? (
+              <button
+                type="button"
+                disabled={isBusy || voiceState !== "idle"}
+                onClick={() => openSubModal("SHOP")}
+                className="shrink-0 rounded border-2 border-[#283440] bg-amber-700 px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-amber-600 disabled:opacity-45"
+              >
+                Supply Mart
+              </button>
+            ) : null}
+
+            {activeNpcId === "npc-kai" ? (
+              <button
+                type="button"
+                disabled={isBusy || voiceState !== "idle"}
+                onClick={() => openBattleWithNpc("npc-kai")}
+                className="shrink-0 rounded border-2 border-[#283440] bg-amber-700 px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-amber-600 disabled:opacity-45"
+              >
+                Spar Battle
+              </button>
+            ) : null}
+
+            {activeNpcId === "npc-astra" ? (
+              <button
+                type="button"
+                disabled={!leaguePass || isBusy || voiceState !== "idle"}
+                title={
+                  leaguePass
+                    ? "Enter Leader Astra's Gym"
+                    : "Requires League Pass from Prof. Cedar"
+                }
+                onClick={() => openSubModal("GYM_STUB")}
+                className="shrink-0 rounded border-2 border-[#283440] bg-emerald-700 px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-emerald-600 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:text-slate-800"
+              >
+                {leaguePass ? "Challenge Gym" : "Gym (Locked)"}
+              </button>
+            ) : null}
+          </div>
+
+          {voiceFeedback ? (
+            <p
+              aria-live="polite"
+              className={`px-0.5 font-mono text-[10px] leading-tight ${
+                voiceFeedback.kind === "error"
+                  ? "text-rose-800"
+                  : "text-[#2c5259]"
+              }`}
             >
-              {leaguePass ? "Challenge Gym" : "Gym (Locked)"}
-            </button>
+              {voiceFeedback.message}
+            </p>
           ) : null}
         </div>
       </div>

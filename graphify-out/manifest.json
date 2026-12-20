@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/components/DialogueBox.tsx": {
-    "mtime": 1797694556.1850026,
-    "seen": 1797702401.8893828,
-    "ast_hash": "6d78d2a40ce80caac41dd00b0f2483c8",
+    "mtime": 1797706699.8505764,
+    "seen": 1797706765.0303202,
+    "ast_hash": "77bb4f90a0c409fc5a28dea32bf70ed2",
     "semantic_hash": ""
   },
   "src/components/GymStubModal.tsx": {
@@ -90,16 +90,16 @@
     "semantic_hash": ""
   },
   "src/data/catalog.ts": {
-    "mtime": 1797675564.4620304,
-    "seen": 1797676022.319561,
-    "ast_hash": "ab02dd44cede712fcc00d0936792c314",
+    "mtime": 1797706634.6855495,
+    "seen": 1797706765.0303302,
+    "ast_hash": "d5637c96866eeafe3badebf73ccd8ff0",
     "semantic_hash": ""
   },
   "src/data/npcs.ts": {
-    "mtime": 1797535758.7486215,
-    "seen": 1797652818.340564,
-    "ast_hash": "3f140a917cbdc88e844a2db5e24ee052",
-    "semantic_hash": "3f140a917cbdc88e844a2db5e24ee052"
+    "mtime": 1797706634.6261466,
+    "seen": 1797706765.030331,
+    "ast_hash": "4266e465b408bf3d58230db1d26da6a6",
+    "semantic_hash": ""
   },
   "src/game/EventBus.ts": {
     "mtime": 1797536224.1618044,
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/store/useGameStore.ts": {
-    "mtime": 1797702378.3628511,
-    "seen": 1797702401.8894038,
-    "ast_hash": "973adb228da8e9af9c20b6d2874d63a3",
+    "mtime": 1797706634.7269351,
+    "seen": 1797706765.0303419,
+    "ast_hash": "f5d49ee30d90b6c2d575dfd5bdb2a0c7",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
@@ -1278,9 +1278,9 @@
     "semantic_hash": ""
   },
   "src/lib/geminiClient.ts": {
-    "mtime": 1797704319.8125455,
-    "seen": 1797704419.407377,
-    "ast_hash": "8049c91974de947d171927b98476dfe6",
+    "mtime": 1797706652.9222374,
+    "seen": 1797706765.030338,
+    "ast_hash": "dd8aa1d1177dad3f73af071ce6a4a545",
     "semantic_hash": ""
   },
   "src/lib/npcContextBuilder.ts": {
@@ -1386,9 +1386,21 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797704290.437687,
-    "seen": 1797704419.407462,
-    "ast_hash": "c0ba8ec096f212987ca63922b83ea6aa",
+    "mtime": 1797706709.4941447,
+    "seen": 1797706765.030468,
+    "ast_hash": "863f26b3fcfaf3e84184b71462b4ae3e",
+    "semantic_hash": ""
+  },
+  "src/app/api/transcribe/route.ts": {
+    "mtime": 1797706652.9619021,
+    "seen": 1797706765.030316,
+    "ast_hash": "04d03b6f4e3c6f9b17cdbcac9c8945d6",
+    "semantic_hash": ""
+  },
+  "src/lib/voiceRecorder.ts": {
+    "mtime": 1797706718.0146878,
+    "seen": 1797706765.0303411,
+    "ast_hash": "bac292b996c4425f31702daf9451c6c3",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -54,7 +54,8 @@ Walk a pixel-art town, bluff Rival Kai about your secret Lab squad, watch rumors
 
 - **Phaser 4.3 + GridEngine Overworld:** Crisp pixel-art tilemap (`320×240` logical resolution with `MAX_ZOOM` scaling, `pixelArt: true`, `roundPixels: true`), 4-directional grid movement, NPC proximity prompts, animated gossip bezier arcs, pop-in emotes (`!`, `?`, heart), procedural Web Audio chiptune soundtrack, and Kenney interface SFX.
 - **Per-NPC Knowledge Base & Epistemic Isolation:** Every NPC receives a strictly scoped server context (`ScopedNpcContext`) containing only their biography, private notes, allowed actions, and authorized world fields. Non-Lab NPCs literally cannot access your ground-truth `secretLabSquad`.
-- **Gemini API + Deterministic Guardrails:** Powered by `@google/genai` (`gemini-helium` with `ThinkingLevel.MINIMAL` for low-latency NPC turns and town gossip waves, static prefix-cache-friendly per-NPC system prompts, and singleton SDK reuse) with automatic deterministic offline fallback when `GEMINI_API_KEY` is unset. Every LLM proposal passes through a strict **Propose → Validate → Execute** server pipeline that blocks prompt injections, enforces ownership/preconditions, and logs `[APPROVED]` / `[BLOCKED]` / `[CLAMPED]` audit entries.
+- **Gemini API + Deterministic Guardrails:** Powered by `@google/genai` (`gemini-helium` with `ThinkingLevel.MINIMAL` for low-latency NPC turns and town gossip waves, `gemini-transcribe-1` on `v1beta` for multimodal voice dictation with `gemini-helium` audio fallback, static prefix-cache-friendly per-NPC system prompts, and singleton SDK reuse) with automatic deterministic offline fallback when `GEMINI_API_KEY` is unset. Every LLM proposal passes through a strict **Propose → Validate → Execute** server pipeline that blocks prompt injections, enforces ownership/preconditions, and logs `[APPROVED]` / `[BLOCKED]` / `[CLAMPED]` audit entries.
+- **Role-Hinting Initial NPC Dialogues & Voice Dictation:** Each NPC opens with varied role-specific greetings before your first message (e.g., Clerk Maya asks what you want to buy or sell today), then transitions to contextual state-aware lines on return visits. Players can also click **Mic** inside `DialogueBox` to dictate replies aloud using Gemini multimodal audio (`POST /api/transcribe`), with automatic town-music ducking and Safari WAV fallback.
 - **Full GBA FireRed Battle Engine (`/battle` & Gym/Rival Modal):** 3:2 GBA viewport, 50 Gen 3 sprites (`front`, `back`, `icon`) stored locally, 16 playable Pokémon with authentic Gen 3 movesets, extended type effectiveness chart (including `0x` immunities), Physical/Special split, STAB (`1.5×`), stat stages (`-6` to `+6`), status conditions, Bag (`MEDICINE` & `BATTLE_ITEMS`), Party switching, and Victory/Defeat conclusion screens.
 - **Adaptive Softmax Outplay AI:** Post-battle telemetry classifies player behavior into 6 archetypes with Exponential Moving Average (EMA) blending. Once scouting rumors reach Astra (or Kai), the Softmax controller tunes temperature, bag loadouts, defensive switches, clutch Potions/Revives, setups, and predictive outplays—complete with brief in-battle trainer-read callouts and live probability bars in the AI inspector.
 - **Persistent World State:** Town progress, Gold, inventory, squad, trust scores, rumor logs, and scouted battle profiles persist in `localStorage` (`badge-and-bluff-world-v1`) with a one-click Reset World option.
@@ -81,6 +82,7 @@ flowchart TD
     subgraph Server["Next.js App Router API Routes"]
         TurnAPI["POST /api/turn"]
         GossipAPI["POST /api/gossip"]
+        TranscribeAPI["POST /api/transcribe"]
         ContextBuilder["npcContextBuilder.ts (Epistemic Scoping)"]
         Gemini["geminiClient.ts (@google/genai)"]
         Validator["guardrailValidator.ts (Deterministic Rules)"]
@@ -106,6 +108,7 @@ flowchart TD
 
     HUD --> TurnAPI
     HUD --> GossipAPI
+    HUD --> TranscribeAPI
     TurnAPI --> ContextBuilder
     ContextBuilder --> Gemini
     Gemini --> Validator
@@ -113,6 +116,7 @@ flowchart TD
     Executor --> TurnAPI
     GossipAPI --> GossipEngine
     GossipEngine --> Gemini
+    TranscribeAPI --> Gemini
 ```
 
 ### NPC Turn Execution Pipeline (Propose → Validate → Execute)
@@ -162,7 +166,7 @@ sequenceDiagram
 
 ### Epistemic Boundaries (Zero-Leak Context)
 
-Defined in [src/data/npcKnowledge.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/data/npcKnowledge.ts) and enforced by [src/lib/npcContextBuilder.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/lib/npcContextBuilder.ts):
+Defined in [src/data/npcKnowledge.ts](src/data/npcKnowledge.ts) and enforced by [src/lib/npcContextBuilder.ts](src/lib/npcContextBuilder.ts):
 
 - **Prof. Cedar (`npc-cedar`)** is the *only* NPC whose `visibleWorldFields` includes `secretLabSquad` (`world.squad` and `world.squadSpecies`).
 - **Clerk Maya (`npc-maya`)** sees `gold`, `inventory`, and live `martPriceMultipliers` (never `secretLabSquad`).
@@ -173,7 +177,7 @@ Even if a player asks Astra or Maya *"What Pokémon are in my Lab squad?"*, that
 
 ### Canonical Action Registry & Guardrail Validator
 
-All 10 canonical NPC actions are declared once in [src/data/npcActions.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/data/npcActions.ts) (used for Gemini `FunctionDeclaration` schemas, server validation, and client UI dispatch) and verified deterministically by [src/lib/guardrailValidator.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/lib/guardrailValidator.ts) + [src/lib/transactionExecutor.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/lib/transactionExecutor.ts):
+All 10 canonical NPC actions are declared once in [src/data/npcActions.ts](src/data/npcActions.ts) (used for Gemini `FunctionDeclaration` schemas, server validation, and client UI dispatch) and verified deterministically by [src/lib/guardrailValidator.ts](src/lib/guardrailValidator.ts) + [src/lib/transactionExecutor.ts](src/lib/transactionExecutor.ts):
 
 | Action ID | Function Name | Owner(s) | Guardrail Preconditions & Determinism | UI Effect |
 | :--- | :--- | :--- | :--- | :--- |
@@ -198,7 +202,7 @@ All 10 canonical NPC actions are declared once in [src/data/npcActions.ts](file:
 
 ### Town Rumor Network
 
-Defined in `RUMOR_GRAPH_EDGES` ([src/data/catalog.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/data/catalog.ts)) and propagated by [src/lib/mockGossipService.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/lib/mockGossipService.ts) via `POST /api/gossip`:
+Defined in `RUMOR_GRAPH_EDGES` ([src/data/catalog.ts](src/data/catalog.ts)) and propagated by [src/lib/mockGossipService.ts](src/lib/mockGossipService.ts) via `POST /api/gossip`:
 
 ```mermaid
 flowchart LR
@@ -222,7 +226,7 @@ flowchart LR
 
 ### Player Style Profiler & Archetypes
 
-[src/lib/battle/playerStyleAnalyzer.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/lib/battle/playerStyleAnalyzer.ts) analyzes every finished battle's turn-by-turn log and updates each trainer's `PlayerBattleProfile` using an **Exponential Moving Average (`0.65 × latest + 0.35 × previous`)** so recent adaptation shifts are tracked smoothly without forgetting prior battles.
+[src/lib/battle/playerStyleAnalyzer.ts](src/lib/battle/playerStyleAnalyzer.ts) analyzes every finished battle's turn-by-turn log and updates each trainer's `PlayerBattleProfile` using an **Exponential Moving Average (`0.65 × latest + 0.35 × previous`)** so recent adaptation shifts are tracked smoothly without forgetting prior battles.
 
 **Tracked Signals:**
 - Move category rates: `physicalRate`, `specialRate`, `statusRate`
@@ -245,7 +249,7 @@ flowchart LR
 
 ### 16-Pokémon Roster & Rotating NPC Teams
 
-All 50 Gen 3 FireRed/LeafGreen sprites (`front.png`, `back.png`, `icon.png`) live in `public/assets/pokemon/<type>/<slug>/`. Players can assemble any 1–3 Pokémon team from **16 distinct Pokémon** across 5 groups in `SquadSwapModal` ([src/data/battlePresets.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/data/battlePresets.ts)):
+All 50 Gen 3 FireRed/LeafGreen sprites (`front.png`, `back.png`, `icon.png`) live in `public/assets/pokemon/<type>/<slug>/`. Players can assemble any 1–3 Pokémon team from **16 distinct Pokémon** across 5 groups in `SquadSwapModal` ([src/data/battlePresets.ts](src/data/battlePresets.ts)):
 
 | Group | Playable Pokémon (16 Total) | Signature Gen 3 Moves Included |
 | :--- | :--- | :--- |
@@ -261,7 +265,7 @@ All 50 Gen 3 FireRed/LeafGreen sprites (`front.png`, `back.png`, `icon.png`) liv
 
 ### Gen 3 Combat Mechanics & Overworld Synergies
 
-Implemented in [src/lib/battle/battleEngine.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/lib/battle/battleEngine.ts) and [src/store/useBattleStore.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/store/useBattleStore.ts):
+Implemented in [src/lib/battle/battleEngine.ts](src/lib/battle/battleEngine.ts) and [src/store/useBattleStore.ts](src/store/useBattleStore.ts):
 
 - **Gen 3 Damage Formula:** Incorporates level, Attack/Defense (Physical) or Sp.Atk/Sp.Def (Special), move power, STAB (`1.5×`), critical hits, accuracy rolls, burn physical-halving, stat stages (`-6` to `+6`), and an expanded dual-type chart covering `FIRE`, `WATER`, `GRASS`, `ELECTRIC`, `NORMAL`, `FLYING`, `POISON`, `FIGHTING`, `ICE`, `PSYCHIC`, `GHOST`, `GROUND`, `ROCK`, and `DRAGON` (including `0×` immunities like Ground vs. Flying, Electric vs. Ground, Normal/Fighting vs. Ghost).
 - **Overworld → Battle Synergies:**
@@ -271,7 +275,7 @@ Implemented in [src/lib/battle/battleEngine.ts](file:///Users/ameyakawade/Projec
 
 ### Temperature-Scaled Softmax Decision Model
 
-Implemented in [src/lib/battle/softmaxNpcController.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/lib/battle/softmaxNpcController.ts), every legal NPC action $a_i$ (all usable moves, valid party switches, healing items, revives, and battle X-items) is scored into a utility $U(a_i)$ and converted into a probability distribution via numerically stable **temperature-scaled Softmax**:
+Implemented in [src/lib/battle/softmaxNpcController.ts](src/lib/battle/softmaxNpcController.ts), every legal NPC action $a_i$ (all usable moves, valid party switches, healing items, revives, and battle X-items) is scored into a utility $U(a_i)$ and converted into a probability distribution via numerically stable **temperature-scaled Softmax**:
 
 $$P(a_i) = \frac{\exp\!\left((U(a_i) - \max_j U(a_j)) / \tau\right)}{\sum_k \exp\!\left((U(a_k) - \max_j U(a_j)) / \tau\right)}$$
 
@@ -301,22 +305,22 @@ $$P(a_i) = \frac{\exp\!\left((U(a_i) - \max_j U(a_j)) / \tau\right)}{\sum_k \exp
 
 ## Live Inspectors & Observability
 
-1. **Town Intelligence Sidebar (Right 35% of `/` — [src/components/InspectorPanel.tsx](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/components/InspectorPanel.tsx)):**
+1. **Town Intelligence Sidebar (Right 35% of `/` — [src/components/InspectorPanel.tsx](src/components/InspectorPanel.tsx)):**
    - **Rumor Graph Tab:** Interactive SVG/list visualization of the 4-NPC network, pending rumor queue (`DIALOGUE_BLUFF` & `BATTLE_SCOUTING`), and live price/counter-lead effects.
    - **NPC Knowledge Tab:** Inspects each NPC's trust score, private beliefs, gossip history, and—when scouted—their **Scouted Player Model** card (archetype badge, confidence %, battle count, dominant attack type, heal threshold, switch rate, and revealed species).
    - **Guardrail Logs Tab:** Real-time audit feed of every validated NPC turn with `[APPROVED]`, `[CLAMPED]`, and `[BLOCKED]` badges plus rule explanations.
-2. **Battle AI Inspector (Collapsible drawer in `/battle` & Battle Modal — [src/components/battle/DevStateInspector.tsx](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/components/battle/DevStateInspector.tsx)):**
+2. **Battle AI Inspector (Collapsible drawer in `/battle` & Battle Modal — [src/components/battle/DevStateInspector.tsx](src/components/battle/DevStateInspector.tsx)):**
    - Displays the active trainer's Softmax temperature $\tau$, scouting confidence, archetype read, and a live ranked table of candidate actions with **Softmax probability bars (`%`)**, utility scores, and outplay tags (`KO`, `HEAL-READ`, `PIVOT`, `CLUTCH HEAL`, etc.).
 
 ---
 
 ## Visual Design, Audio & Accessibility
 
-- **Verdant Cartridge Theme ([src/app/globals.css](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/app/globals.css)):** Deep evergreen slate (`#0d1814`) paired with warm aged parchment panels (`#f4efe1`), brass gold accents (`#d4a64a`), and pixel-crisp GBA borders.
-- **Typography ([src/app/layout.tsx](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/app/layout.tsx)):** `Plus Jakarta Sans` for crisp modern UI/inspector legibility, self-hosted `m5x7.ttf` for authentic GBA dialogue and HUD headings, and `JetBrains Mono` for telemetry, gold/stat figures, and guardrail audit logs.
+- **Verdant Cartridge Theme ([src/app/globals.css](src/app/globals.css)):** Deep forest-obsidian canvas (`#0e1513`) and slate surface (`#151f1c`) paired with warm parchment ink (`#efeae0`), antique brass accents (`#d4a94e`), verdant highlights (`#4fb884`), and cinnabar alerts (`#e05a47`).
+- **Typography ([src/app/layout.tsx](src/app/layout.tsx)):** `Plus Jakarta Sans` for crisp modern UI/inspector legibility, self-hosted `m5x7.ttf` for authentic GBA dialogue and HUD headings, and `JetBrains Mono` for telemetry, gold/stat figures, and guardrail audit logs.
 - **Audio Pipeline:**
-  - Procedural Web Audio chiptune town theme ([src/game/townMusic.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/game/townMusic.ts)) with safe cleanup on scene teardown and HUD mute toggle.
-  - Kenney CC0 UI/battle SFX ([src/game/assetKeys.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/game/assetKeys.ts), [src/lib/battle/battleAudio.ts](file:///Users/ameyakawade/Projects/gemini_sprint_4/src/lib/battle/battleAudio.ts)).
+  - Procedural Web Audio chiptune town theme ([src/game/townMusic.ts](src/game/townMusic.ts)) with safe cleanup on scene teardown and HUD mute toggle.
+  - Kenney CC0 UI/battle SFX ([src/game/assetKeys.ts](src/game/assetKeys.ts), [src/lib/battle/battleAudio.ts](src/lib/battle/battleAudio.ts)).
 - **Accessibility & Focus Ergonomics:**
   - Skip-to-main-content link, `aria-modal` dialogs, semantic landmarks, WCAG AA color contrast, `:focus-visible` brass focus rings, and `@media (prefers-reduced-motion: reduce)` handling.
   - Clicking sidebar tabs blurs the button so `ArrowLeft`/`ArrowRight`/`WASD` immediately remain available for Phaser town movement without focus traps.
@@ -327,19 +331,22 @@ $$P(a_i) = \frac{\exp\!\left((U(a_i) - \max_j U(a_j)) / \tau\right)}{\sum_k \exp
 
 ```text
 gemini_sprint_4/
-├── public/assets/
+├── public/assets/                 # Committed static assets served at /assets/...
 │   ├── audio/                     # Kenney CC0 interface & battle SFX (.ogg)
-│   ├── battle/                    # GBA battle arena background
+│   ├── battle/                    # Battle trainer sprites, move VFX, and X-item icons
+│   ├── creatures/                 # GBA battle arena background (battle-bg.png)
 │   ├── emotes/                    # Animated !, ?, heart emotes & speech bubble
 │   ├── fonts/m5x7.ttf             # Retro GBA pixel font
+│   ├── maps/town.json             # Tiled town overworld map (CSV, relative tileset path)
 │   ├── pokemon/<type>/<slug>/     # 50 Gen 3 Pokémon (front.png, back.png, icon.png)
 │   ├── sprites/                   # Overworld player & 4 NPC spritesheets
-│   └── tilesets/                  # Town overworld tileset & Tiled JSON map
+│   └── tilesets/                  # Extruded town overworld tileset (town-extruded.png)
 ├── src/
 │   ├── app/
 │   │   ├── api/
 │   │   │   ├── turn/route.ts      # Scoped NPC turn API (Gemini + Guardrails + Executor)
-│   │   │   └── gossip/route.ts    # Batched 4-hop town gossip wave API
+│   │   │   ├── gossip/route.ts    # Batched 4-hop town gossip wave API
+│   │   │   └── transcribe/route.ts # Multimodal voice dictation (gemini-transcribe-1 / gemini-helium)
 │   │   ├── battle/page.tsx        # Standalone FireRed Battle Arena route
 │   │   ├── globals.css            # Verdant Cartridge theme & accessibility tokens
 │   │   ├── layout.tsx             # Font loading & root shell
@@ -376,12 +383,13 @@ gemini_sprint_4/
 │   │   │   ├── npcController.ts   # Entrypoint delegating to Softmax controller
 │   │   │   ├── playerStyleAnalyzer.ts # Telemetry extraction, EMA blending, archetypes
 │   │   │   └── softmaxNpcController.ts # Utility scorer, Softmax sampler, scouted outplays
-│   │   ├── geminiClient.ts        # @google/genai client (gemini-helium / gemini-4-neon)
+│   │   ├── geminiClient.ts        # @google/genai client (gemini-helium & gemini-transcribe-1)
 │   │   ├── guardrailValidator.ts  # Deterministic rule engine & anti-injection blocker
 │   │   ├── mockGossipService.ts   # 4-hop rumor propagation & battle-scouting handoff
 │   │   ├── mockTurnService.ts     # Deterministic offline fallback when API key is unset
 │   │   ├── npcContextBuilder.ts   # Epistemic context builder per NPC
-│   │   └── transactionExecutor.ts # Pure state mutator for validated NPC actions
+│   │   ├── transactionExecutor.ts # Pure state mutator for validated NPC actions
+│   │   └── voiceRecorder.ts       # Browser audio capture (WebM/Ogg + Safari 16kHz WAV fallback)
 │   ├── store/
 │   │   ├── useBattleStore.ts      # FireRed battle state, turn queue, telemetry recorder
 │   │   └── useGameStore.ts        # Persisted town world state (Zustand + localStorage)
@@ -426,6 +434,7 @@ GEMINI_API_KEY=your_google_ai_studio_api_key
 # Optional model overrides (defaults shown)
 GEMINI_TURN_MODEL=gemini-helium
 GEMINI_GOSSIP_MODEL=gemini-helium
+# GEMINI_TRANSCRIBE_MODEL=gemini-transcribe-1
 ```
 
 ### 3. Run the Development Server

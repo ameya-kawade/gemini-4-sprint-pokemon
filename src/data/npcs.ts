@@ -40,7 +40,7 @@ export const NPCS: readonly NpcDefinition[] = [
     wanderDelay: 1800,
     interactEmote: "question",
     greeting:
-      "Ah, a challenger! Keep your squad balanced before stepping up to Astra's Gym.",
+      "Hello challenger! I'm Prof. Cedar—ask me for your League Pass, check your team's moves, or swap your Pokémon squad.",
   },
   {
     id: "npc-maya",
@@ -54,7 +54,7 @@ export const NPCS: readonly NpcDefinition[] = [
     wanderDelay: 2000,
     interactEmote: "alert",
     greeting:
-      "Welcome to the Supply Mart! Word travels fast around town, so stock up wisely.",
+      "Hello there! Welcome to the Supply Mart—what are you gonna buy or sell today?",
   },
   {
     id: "npc-kai",
@@ -68,7 +68,7 @@ export const NPCS: readonly NpcDefinition[] = [
     wanderDelay: 1400,
     interactEmote: "question",
     greeting:
-      "Heh, still sizing up the League? Careful what you brag about in the square.",
+      "Yo, I'm Kai! Wanna battle me right here, check out my Pokémon lineup, or tell me what type you're bringing to the Gym?",
   },
   {
     id: "npc-astra",
@@ -82,7 +82,7 @@ export const NPCS: readonly NpcDefinition[] = [
     wanderDelay: 0,
     interactEmote: "alert",
     greeting:
-      "I guard the Verdant Badge. Bring a League Pass and prove your strategy in battle.",
+      "Welcome to the Verdant Gym! Challenge me to a Gym battle with your League Pass, ask about my lineup, or claim your badge.",
   },
 ] as const;
 

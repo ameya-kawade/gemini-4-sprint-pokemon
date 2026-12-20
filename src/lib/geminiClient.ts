@@ -1,7 +1,9 @@
 import {
+  AudioTranscriptionConfigMode,
   GoogleGenAI,
   ThinkingLevel,
   Type,
+  createPartFromBase64,
   type Content,
   type Schema,
   type ThinkingConfig,
@@ -28,9 +30,12 @@ import type {
 
 export const DEFAULT_TURN_MODEL = "gemini-helium";
 export const DEFAULT_GOSSIP_MODEL = "gemini-helium";
+export const DEFAULT_TRANSCRIBE_MODEL = "gemini-transcribe-1";
 
 let cachedClient: GoogleGenAI | null = null;
 let cachedApiKey: string | null = null;
+let cachedV1BetaClient: GoogleGenAI | null = null;
+let cachedV1BetaApiKey: string | null = null;
 
 function getGeminiClient(apiKey: string): GoogleGenAI {
   if (!cachedClient || cachedApiKey !== apiKey) {
@@ -38,6 +43,79 @@ function getGeminiClient(apiKey: string): GoogleGenAI {
     cachedApiKey = apiKey;
   }
   return cachedClient;
+}
+
+/**
+ * `gemini-transcribe-1` and `audioTranscriptionConfig` require `v1beta`
+ * on `@google/genai >= 3.0.0`.
+ */
+function getGeminiV1BetaClient(apiKey: string): GoogleGenAI {
+  if (!cachedV1BetaClient || cachedV1BetaApiKey !== apiKey) {
+    cachedV1BetaClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { apiVersion: "v1beta" },
+    });
+    cachedV1BetaApiKey = apiKey;
+  }
+  return cachedV1BetaClient;
+}
+
+const SUPPORTED_AUDIO_MIME_TYPES = new Set([
+  "audio/webm",
+  "audio/ogg",
+  "audio/wav",
+  "audio/mp3",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/aac",
+  "audio/opus",
+  "audio/flac",
+]);
+
+export const BADGE_AND_BLUFF_VOCABULARY: string[] = [
+  "Prof. Cedar",
+  "Clerk Maya",
+  "Rival Kai",
+  "Leader Astra",
+  "Supply Mart",
+  "Research Lab",
+  "Town Square",
+  "Verdant Gym",
+  "League Pass",
+  "Verdant Badge",
+  "Fire Charm",
+  "Water Charm",
+  "Grass Charm",
+  "Electric Charm",
+  "Heal Tonic",
+  "Fire",
+  "Water",
+  "Grass",
+  "Electric",
+  "Charizard",
+  "Ninetales",
+  "Flareon",
+  "Poliwrath",
+  "Lapras",
+  "Horsea",
+  "Tentacool",
+  "Bulbasaur",
+  "Venusaur",
+  "Exeggutor",
+  "Raichu",
+  "Electabuzz",
+  "Zapdos",
+  "Gengar",
+  "Dragonite",
+  "Rhydon",
+];
+
+export function normalizeAudioMimeType(rawMime: string): string | null {
+  const base = rawMime.split(";")[0]?.trim().toLowerCase() ?? "";
+  if (!base) return null;
+  if (base === "audio/mp4" || base === "audio/x-m4a") return "audio/m4a";
+  if (base === "audio/x-wav" || base === "audio/wave") return "audio/wav";
+  return SUPPORTED_AUDIO_MIME_TYPES.has(base) ? base : null;
 }
 
 /**
@@ -514,4 +592,108 @@ export async function generateGeminiGossipQuotes(
   throw lastErr instanceof Error
     ? lastErr
     : new Error("Gemini gossip generation failed.");
+}
+
+export interface TranscribeVoiceResult {
+  transcript: string;
+  modelUsed: string;
+  latencyMs: number;
+}
+
+/**
+ * Transcribes player-dictated audio using Gemini's multimodal audio models.
+ * Primary: `gemini-transcribe-1` (`v1beta`, SMART mode + game vocabulary).
+ * Fallback: `gemini-helium` native multimodal audio with `ThinkingLevel.MINIMAL`.
+ */
+export async function transcribePlayerVoiceWithGemini(
+  audioBase64: string,
+  mimeType: string,
+  npcName?: string
+): Promise<TranscribeVoiceResult> {
+  const apiKey = getGeminiApiKey();
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is not configured.");
+  }
+
+  const normalizedMime = normalizeAudioMimeType(mimeType);
+  if (!normalizedMime) {
+    throw new Error(`Unsupported audio MIME type: ${mimeType}`);
+  }
+
+  const primaryModel =
+    process.env.GEMINI_TRANSCRIBE_MODEL?.trim() || DEFAULT_TRANSCRIBE_MODEL;
+  const candidateModels = Array.from(
+    new Set([primaryModel, "gemini-transcribe-1", "gemini-helium"])
+  );
+
+  let lastErr: unknown;
+  for (const modelName of candidateModels) {
+    try {
+      const startedAt = performance.now();
+      const audioPart = createPartFromBase64(audioBase64, normalizedMime);
+
+      if (modelName.toLowerCase().includes("transcribe")) {
+        const aiBeta = getGeminiV1BetaClient(apiKey);
+        const response = await aiBeta.models.generateContent({
+          model: modelName,
+          contents: [{ role: "user", parts: [audioPart] }],
+          config: {
+            audioTranscriptionConfig: {
+              mode: AudioTranscriptionConfigMode.SMART,
+              customVocabulary: BADGE_AND_BLUFF_VOCABULARY,
+            },
+          },
+        });
+        const latencyMs = Math.round(performance.now() - startedAt);
+        const parts = response.candidates?.[0]?.content?.parts ?? [];
+        const transcript = parts
+          .map((p) => p.audioTranscription?.text ?? p.text ?? "")
+          .map((t) => t.trim())
+          .filter(Boolean)
+          .join(" ")
+          .trim()
+          .slice(0, 400);
+
+        return { transcript, modelUsed: modelName, latencyMs };
+      }
+
+      // Multimodal fallback via Gemini Helium (native audio understanding)
+      const ai = getGeminiClient(apiKey);
+      const hintLine = npcName ? ` spoken to ${npcName}` : "";
+      const response = await ai.models.generateContent({
+        model: modelName,
+        contents: [
+          {
+            role: "user",
+            parts: [
+              audioPart,
+              {
+                text: [
+                  `Transcribe this short player voice message${hintLine} in the game "Badge & Bluff".`,
+                  "Return ONLY the clean spoken transcript with no quotes, labels, or commentary. If the audio is silent or unintelligible, return an empty string.",
+                  `Domain terms: ${BADGE_AND_BLUFF_VOCABULARY.join(", ")}.`,
+                ].join("\n"),
+              },
+            ],
+          },
+        ],
+        config: {
+          thinkingConfig: getFastThinkingConfig(modelName),
+        },
+      });
+      const latencyMs = Math.round(performance.now() - startedAt);
+      const transcript = (response.text ?? "")
+        .trim()
+        .replace(/^["']+|["']+$/g, "")
+        .slice(0, 400);
+
+      return { transcript, modelUsed: modelName, latencyMs };
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+
+  throw lastErr instanceof Error
+    ? lastErr
+    : new Error("Gemini voice transcription failed.");
 }
