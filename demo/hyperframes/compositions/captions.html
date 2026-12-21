@@ -1,0 +1,860 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+      font-family: "Inter", sans-serif;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 42px;
+      text-align: center;
+      visibility: hidden;
+      opacity: 0;
+      padding: 0 180px;
+    }
+    .cap-pill {
+      display: inline-block;
+      background: rgba(26, 36, 31, 0.9);
+      color: #faf7f0;
+      border: 1.5px solid rgba(185, 173, 148, 0.65);
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="cap-g-0" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">In most games, characters repeat</span></div>
+    <div id="cap-g-1" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">the same scripted lines.</span></div>
+    <div id="cap-g-2" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Shops keep the same prices</span></div>
+    <div id="cap-g-3" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">forever, and bosses follow predictable</span></div>
+    <div id="cap-g-4" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">patterns. Badge &amp; Bluff flips</span></div>
+    <div id="cap-g-5" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">that experience.</span></div>
+    <div id="cap-g-6" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Welcome to Verdant Town, a</span></div>
+    <div id="cap-g-7" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">living pixel art world where</span></div>
+    <div id="cap-g-8" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">six characters each have their</span></div>
+    <div id="cap-g-9" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">own personality, memory, and role.</span></div>
+    <div id="cap-g-10" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">They gossip about what you</span></div>
+    <div id="cap-g-11" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">say, shift shop prices based</span></div>
+    <div id="cap-g-12" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">on town rumors, and adapt</span></div>
+    <div id="cap-g-13" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">their battle strategy to how</span></div>
+    <div id="cap-g-14" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">you actually play.</span></div>
+    <div id="cap-g-15" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">So every single run feels</span></div>
+    <div id="cap-g-16" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">genuinely different.</span></div>
+    <div id="cap-g-17" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">You start by quietly building</span></div>
+    <div id="cap-g-18" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">your own three Pokémon team</span></div>
+    <div id="cap-g-19" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">from 16 classic species, choosing</span></div>
+    <div id="cap-g-20" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">who leads into</span></div>
+    <div id="cap-g-21" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">battle. Next, head to the</span></div>
+    <div id="cap-g-22" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">research lab to meet Prof.</span></div>
+    <div id="cap-g-23" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Cedar, the town's trusted mentor.</span></div>
+    <div id="cap-g-24" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Cedar gives you your official</span></div>
+    <div id="cap-g-25" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">league pass for the gym,</span></div>
+    <div id="cap-g-26" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">and shares his honest opinion</span></div>
+    <div id="cap-g-27" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">on your team's moves and</span></div>
+    <div id="cap-g-28" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">matchups. Best of all, he</span></div>
+    <div id="cap-g-29" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">keeps your true lineup completely</span></div>
+    <div id="cap-g-30" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">private from everyone else in</span></div>
+    <div id="cap-g-31" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">town. You can type freely</span></div>
+    <div id="cap-g-32" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">to any character, or tap</span></div>
+    <div id="cap-g-33" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">the microphone button to talk</span></div>
+    <div id="cap-g-34" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">out loud with your voice.</span></div>
+    <div id="cap-g-35" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Characters understand natural conversation, so</span></div>
+    <div id="cap-g-36" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">asking a casual question like</span></div>
+    <div id="cap-g-37" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">how someone battles starts a</span></div>
+    <div id="cap-g-38" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">friendly chat instead of forcing</span></div>
+    <div id="cap-g-39" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">you into a</span></div>
+    <div id="cap-g-40" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">match. And no one can</span></div>
+    <div id="cap-g-41" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">be tricked into breaking the</span></div>
+    <div id="cap-g-42" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">game's rules.</span></div>
+    <div id="cap-g-43" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Watch what happens when we</span></div>
+    <div id="cap-g-44" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">try to enter the gym</span></div>
+    <div id="cap-g-45" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">without a league pass or</span></div>
+    <div id="cap-g-46" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">demand the badge early.</span></div>
+    <div id="cap-g-47" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Leader Astra refuses in character,</span></div>
+    <div id="cap-g-48" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">and the guardrails panel on</span></div>
+    <div id="cap-g-49" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">the right immediately logs the</span></div>
+    <div id="cap-g-50" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">BLOCKED request live on screen.</span></div>
+    <div id="cap-g-51" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Around town, two different trainers</span></div>
+    <div id="cap-g-52" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">offer practice battles, and each</span></div>
+    <div id="cap-g-53" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">plays a very different role</span></div>
+    <div id="cap-g-54" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">in the rumor web.</span></div>
+    <div id="cap-g-55" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">In Town Square, rival Kai</span></div>
+    <div id="cap-g-56" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">is the loud rumor starter.</span></div>
+    <div id="cap-g-57" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">You can spar with him</span></div>
+    <div id="cap-g-58" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">for extra gold or tell</span></div>
+    <div id="cap-g-59" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">him a bluff, like claiming</span></div>
+    <div id="cap-g-60" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">you are bringing a fire</span></div>
+    <div id="cap-g-61" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">team to the gym, and</span></div>
+    <div id="cap-g-62" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Kai eagerly spreads that rumor</span></div>
+    <div id="cap-g-63" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">across town.</span></div>
+    <div id="cap-g-64" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Over in gym meadow, trainer</span></div>
+    <div id="cap-g-65" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Milo is polite and observant.</span></div>
+    <div id="cap-g-66" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Leader Astra trusts Milo far</span></div>
+    <div id="cap-g-67" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">more than Kai, so Milo</span></div>
+    <div id="cap-g-68" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">quietly passes real notes about</span></div>
+    <div id="cap-g-69" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">how you fight straight to</span></div>
+    <div id="cap-g-70" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Astra and sage Orin.</span></div>
+    <div id="cap-g-71" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Even better, trust is earned</span></div>
+    <div id="cap-g-72" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">and lost.</span></div>
+    <div id="cap-g-73" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">If a rumor source turns</span></div>
+    <div id="cap-g-74" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">out to be false, Astra</span></div>
+    <div id="cap-g-75" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">lowers her trust in that</span></div>
+    <div id="cap-g-76" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">character and stops believing sources</span></div>
+    <div id="cap-g-77" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">that fool her.</span></div>
+    <div id="cap-g-78" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Finally, in Whispering Grove, Sage</span></div>
+    <div id="cap-g-79" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Orin filters out empty boasts,</span></div>
+    <div id="cap-g-80" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">solve his four Pokémon riddles,</span></div>
+    <div id="cap-g-81" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">and he rewards you with</span></div>
+    <div id="cap-g-82" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">careful hints about who in</span></div>
+    <div id="cap-g-83" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">town can really be trusted.</span></div>
+    <div id="cap-g-84" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">When you click Advance Time,</span></div>
+    <div id="cap-g-85" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">all seven rumor paths ripple</span></div>
+    <div id="cap-g-86" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">across Verdant town at</span></div>
+    <div id="cap-g-87" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">once. Over at the Supply</span></div>
+    <div id="cap-g-88" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Mart, clerk Maya reacts immediately</span></div>
+    <div id="cap-g-89" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">to town gossip, raising the</span></div>
+    <div id="cap-g-90" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">price of counter items like</span></div>
+    <div id="cap-g-91" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">water charms by 40% when</span></div>
+    <div id="cap-g-92" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">she hears you are bringing</span></div>
+    <div id="cap-g-93" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">fire, while keeping buybacks fair</span></div>
+    <div id="cap-g-94" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">so nobody can exploit the</span></div>
+    <div id="cap-g-95" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">shop. She also shares general</span></div>
+    <div id="cap-g-96" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">shopping trends with Leader Astra.</span></div>
+    <div id="cap-g-97" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Meanwhile, prof.</span></div>
+    <div id="cap-g-98" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Cedar keeps your real squad</span></div>
+    <div id="cap-g-99" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">sealed inside the lab.</span></div>
+    <div id="cap-g-100" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Using town rumors, shop trends,</span></div>
+    <div id="cap-g-101" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">and how you fought in</span></div>
+    <div id="cap-g-102" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">practice matches, Leader Astra builds</span></div>
+    <div id="cap-g-103" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">two distinct battle plans.</span></div>
+    <div id="cap-g-104" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Plan at a hard counter</span></div>
+    <div id="cap-g-105" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">what she expects, and plan</span></div>
+    <div id="cap-g-106" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Bas a flexible backup in</span></div>
+    <div id="cap-g-107" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">case you surprised her.</span></div>
+    <div id="cap-g-108" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Now step onto the gym</span></div>
+    <div id="cap-g-109" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">floor against Leader Astra with</span></div>
+    <div id="cap-g-110" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">the live battle intelligence panel</span></div>
+    <div id="cap-g-111" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">beside the arena.</span></div>
+    <div id="cap-g-112" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Every move, switch, and item</span></div>
+    <div id="cap-g-113" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">is weighed in real</span></div>
+    <div id="cap-g-114" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">time. As your battle style</span></div>
+    <div id="cap-g-115" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">changes, Astra's decision-making changes with</span></div>
+    <div id="cap-g-116" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">it. If you rely on</span></div>
+    <div id="cap-g-117" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">healing potions, she anticipates your</span></div>
+    <div id="cap-g-118" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">heal turn and powers up</span></div>
+    <div id="cap-g-119" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">instead. If you attack aggressively,</span></div>
+    <div id="cap-g-120" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">she boosts her defense or</span></div>
+    <div id="cap-g-121" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">switches into a Pokémon that</span></div>
+    <div id="cap-g-122" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">resists your strikes.</span></div>
+    <div id="cap-g-123" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">And if you switch often,</span></div>
+    <div id="cap-g-124" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">she picks moves that cover</span></div>
+    <div id="cap-g-125" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">your whole team.</span></div>
+    <div id="cap-g-126" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Best of all, when our</span></div>
+    <div id="cap-g-127" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">actual team exposes our fire</span></div>
+    <div id="cap-g-128" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">bluff, Astra adapts mid-battle, pivoting</span></div>
+    <div id="cap-g-129" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">smoothly from plan A straight</span></div>
+    <div id="cap-g-130" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">into Plan B.</span></div>
+    <div id="cap-g-131" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Outsmart her, win the match</span></div>
+    <div id="cap-g-132" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">to claim the Verdant Badge,</span></div>
+    <div id="cap-g-133" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">or jump straight into the</span></div>
+    <div id="cap-g-134" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">standalone battle arena anytime.</span></div>
+    <div id="cap-g-135" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Behind the scenes, Badge &amp;</span></div>
+    <div id="cap-g-136" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Bluff pairs different Gemini models</span></div>
+    <div id="cap-g-137" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">for each job.</span></div>
+    <div id="cap-g-138" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">A fast model for everyday</span></div>
+    <div id="cap-g-139" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">conversations and town gossip.</span></div>
+    <div id="cap-g-140" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">A deeper reasoning model for</span></div>
+    <div id="cap-g-141" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Leader Astra's battle plans and</span></div>
+    <div id="cap-g-142" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Sage Orin's riddles.</span></div>
+    <div id="cap-g-143" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">And voice transcription for speaking</span></div>
+    <div id="cap-g-144" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">directly to characters with built-in</span></div>
+    <div id="cap-g-145" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">backup modes so the game</span></div>
+    <div id="cap-g-146" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">always stays responsive.</span></div>
+    <div id="cap-g-147" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Every character only sees what</span></div>
+    <div id="cap-g-148" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">they would genuinely know.</span></div>
+    <div id="cap-g-149" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Every rule is checked automatically</span></div>
+    <div id="cap-g-150" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">before changing your gold or</span></div>
+    <div id="cap-g-151" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">badges. And the entire game</span></div>
+    <div id="cap-g-152" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">runs live on Google Cloud</span></div>
+    <div id="cap-g-153" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Run By giving every character</span></div>
+    <div id="cap-g-154" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">their own perspective, evolving trust,</span></div>
+    <div id="cap-g-155" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">clear safety rules, and adaptive</span></div>
+    <div id="cap-g-156" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">decision-making, Badge &amp; Bluff turns</span></div>
+    <div id="cap-g-157" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">a classic town adventure into</span></div>
+    <div id="cap-g-158" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">a world that truly responds</span></div>
+    <div id="cap-g-159" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">to you.</span></div>
+    <div id="cap-g-160" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Try the live game on</span></div>
+    <div id="cap-g-161" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">Google Cloud Run or explore</span></div>
+    <div id="cap-g-162" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">the code on GitHub using</span></div>
+    <div id="cap-g-163" class="cap-group" data-layout-allow-overlap="true"><span class="cap-pill">the links on screen.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#cap-g-0", { visibility: "visible", opacity: 0 }, 0.080);
+    tl.to("#cap-g-0", { opacity: 1, duration: 0.12, ease: "power2.out" }, 0.120);
+    tl.to("#cap-g-0", { opacity: 0, duration: 0.12, ease: "power2.in" }, 2.210);
+    tl.set("#cap-g-0", { opacity: 0, visibility: "hidden" }, 2.330);
+    tl.set("#cap-g-1", { visibility: "visible", opacity: 0 }, 2.210);
+    tl.to("#cap-g-1", { opacity: 1, duration: 0.12, ease: "power2.out" }, 2.250);
+    tl.to("#cap-g-1", { opacity: 0, duration: 0.12, ease: "power2.in" }, 3.860);
+    tl.set("#cap-g-1", { opacity: 0, visibility: "hidden" }, 3.980);
+    tl.set("#cap-g-2", { visibility: "visible", opacity: 0 }, 3.900);
+    tl.to("#cap-g-2", { opacity: 1, duration: 0.12, ease: "power2.out" }, 3.940);
+    tl.to("#cap-g-2", { opacity: 0, duration: 0.12, ease: "power2.in" }, 5.690);
+    tl.set("#cap-g-2", { opacity: 0, visibility: "hidden" }, 5.810);
+    tl.set("#cap-g-3", { visibility: "visible", opacity: 0 }, 5.690);
+    tl.to("#cap-g-3", { opacity: 1, duration: 0.12, ease: "power2.out" }, 5.730);
+    tl.to("#cap-g-3", { opacity: 0, duration: 0.12, ease: "power2.in" }, 8.460);
+    tl.set("#cap-g-3", { opacity: 0, visibility: "hidden" }, 8.580);
+    tl.set("#cap-g-4", { visibility: "visible", opacity: 0 }, 8.460);
+    tl.to("#cap-g-4", { opacity: 1, duration: 0.12, ease: "power2.out" }, 8.500);
+    tl.to("#cap-g-4", { opacity: 0, duration: 0.12, ease: "power2.in" }, 10.880);
+    tl.set("#cap-g-4", { opacity: 0, visibility: "hidden" }, 11.000);
+    tl.set("#cap-g-5", { visibility: "visible", opacity: 0 }, 10.880);
+    tl.to("#cap-g-5", { opacity: 1, duration: 0.12, ease: "power2.out" }, 10.920);
+    tl.to("#cap-g-5", { opacity: 0, duration: 0.12, ease: "power2.in" }, 12.320);
+    tl.set("#cap-g-5", { opacity: 0, visibility: "hidden" }, 12.440);
+    tl.set("#cap-g-6", { visibility: "visible", opacity: 0 }, 12.360);
+    tl.to("#cap-g-6", { opacity: 1, duration: 0.12, ease: "power2.out" }, 12.400);
+    tl.to("#cap-g-6", { opacity: 0, duration: 0.12, ease: "power2.in" }, 14.250);
+    tl.set("#cap-g-6", { opacity: 0, visibility: "hidden" }, 14.370);
+    tl.set("#cap-g-7", { visibility: "visible", opacity: 0 }, 14.350);
+    tl.to("#cap-g-7", { opacity: 1, duration: 0.12, ease: "power2.out" }, 14.390);
+    tl.to("#cap-g-7", { opacity: 0, duration: 0.12, ease: "power2.in" }, 16.150);
+    tl.set("#cap-g-7", { opacity: 0, visibility: "hidden" }, 16.270);
+    tl.set("#cap-g-8", { visibility: "visible", opacity: 0 }, 16.150);
+    tl.to("#cap-g-8", { opacity: 1, duration: 0.12, ease: "power2.out" }, 16.190);
+    tl.to("#cap-g-8", { opacity: 0, duration: 0.12, ease: "power2.in" }, 17.870);
+    tl.set("#cap-g-8", { opacity: 0, visibility: "hidden" }, 17.990);
+    tl.set("#cap-g-9", { visibility: "visible", opacity: 0 }, 17.870);
+    tl.to("#cap-g-9", { opacity: 1, duration: 0.12, ease: "power2.out" }, 17.910);
+    tl.to("#cap-g-9", { opacity: 0, duration: 0.12, ease: "power2.in" }, 20.920);
+    tl.set("#cap-g-9", { opacity: 0, visibility: "hidden" }, 21.040);
+    tl.set("#cap-g-10", { visibility: "visible", opacity: 0 }, 21.000);
+    tl.to("#cap-g-10", { opacity: 1, duration: 0.12, ease: "power2.out" }, 21.040);
+    tl.to("#cap-g-10", { opacity: 0, duration: 0.12, ease: "power2.in" }, 22.610);
+    tl.set("#cap-g-10", { opacity: 0, visibility: "hidden" }, 22.730);
+    tl.set("#cap-g-11", { visibility: "visible", opacity: 0 }, 22.610);
+    tl.to("#cap-g-11", { opacity: 1, duration: 0.12, ease: "power2.out" }, 22.650);
+    tl.to("#cap-g-11", { opacity: 0, duration: 0.12, ease: "power2.in" }, 24.940);
+    tl.set("#cap-g-11", { opacity: 0, visibility: "hidden" }, 25.060);
+    tl.set("#cap-g-12", { visibility: "visible", opacity: 0 }, 24.940);
+    tl.to("#cap-g-12", { opacity: 1, duration: 0.12, ease: "power2.out" }, 24.980);
+    tl.to("#cap-g-12", { opacity: 0, duration: 0.12, ease: "power2.in" }, 26.630);
+    tl.set("#cap-g-12", { opacity: 0, visibility: "hidden" }, 26.750);
+    tl.set("#cap-g-13", { visibility: "visible", opacity: 0 }, 26.630);
+    tl.to("#cap-g-13", { opacity: 1, duration: 0.12, ease: "power2.out" }, 26.670);
+    tl.to("#cap-g-13", { opacity: 0, duration: 0.12, ease: "power2.in" }, 28.360);
+    tl.set("#cap-g-13", { opacity: 0, visibility: "hidden" }, 28.480);
+    tl.set("#cap-g-14", { visibility: "visible", opacity: 0 }, 28.360);
+    tl.to("#cap-g-14", { opacity: 1, duration: 0.12, ease: "power2.out" }, 28.400);
+    tl.to("#cap-g-14", { opacity: 0, duration: 0.12, ease: "power2.in" }, 29.780);
+    tl.set("#cap-g-14", { opacity: 0, visibility: "hidden" }, 29.900);
+    tl.set("#cap-g-15", { visibility: "visible", opacity: 0 }, 29.820);
+    tl.to("#cap-g-15", { opacity: 1, duration: 0.12, ease: "power2.out" }, 29.860);
+    tl.to("#cap-g-15", { opacity: 0, duration: 0.12, ease: "power2.in" }, 31.360);
+    tl.set("#cap-g-15", { opacity: 0, visibility: "hidden" }, 31.480);
+    tl.set("#cap-g-16", { visibility: "visible", opacity: 0 }, 31.380);
+    tl.to("#cap-g-16", { opacity: 1, duration: 0.12, ease: "power2.out" }, 31.420);
+    tl.to("#cap-g-16", { opacity: 0, duration: 0.12, ease: "power2.in" }, 33.000);
+    tl.set("#cap-g-16", { opacity: 0, visibility: "hidden" }, 33.120);
+    tl.set("#cap-g-17", { visibility: "visible", opacity: 0 }, 33.040);
+    tl.to("#cap-g-17", { opacity: 1, duration: 0.12, ease: "power2.out" }, 33.080);
+    tl.to("#cap-g-17", { opacity: 0, duration: 0.12, ease: "power2.in" }, 34.580);
+    tl.set("#cap-g-17", { opacity: 0, visibility: "hidden" }, 34.700);
+    tl.set("#cap-g-18", { visibility: "visible", opacity: 0 }, 34.580);
+    tl.to("#cap-g-18", { opacity: 1, duration: 0.12, ease: "power2.out" }, 34.620);
+    tl.to("#cap-g-18", { opacity: 0, duration: 0.12, ease: "power2.in" }, 36.250);
+    tl.set("#cap-g-18", { opacity: 0, visibility: "hidden" }, 36.370);
+    tl.set("#cap-g-19", { visibility: "visible", opacity: 0 }, 36.360);
+    tl.to("#cap-g-19", { opacity: 1, duration: 0.12, ease: "power2.out" }, 36.400);
+    tl.to("#cap-g-19", { opacity: 0, duration: 0.12, ease: "power2.in" }, 38.990);
+    tl.set("#cap-g-19", { opacity: 0, visibility: "hidden" }, 39.110);
+    tl.set("#cap-g-20", { visibility: "visible", opacity: 0 }, 39.090);
+    tl.to("#cap-g-20", { opacity: 1, duration: 0.12, ease: "power2.out" }, 39.130);
+    tl.to("#cap-g-20", { opacity: 0, duration: 0.12, ease: "power2.in" }, 39.980);
+    tl.set("#cap-g-20", { opacity: 0, visibility: "hidden" }, 40.100);
+    tl.set("#cap-g-21", { visibility: "visible", opacity: 0 }, 40.250);
+    tl.to("#cap-g-21", { opacity: 1, duration: 0.12, ease: "power2.out" }, 40.290);
+    tl.to("#cap-g-21", { opacity: 0, duration: 0.12, ease: "power2.in" }, 41.830);
+    tl.set("#cap-g-21", { opacity: 0, visibility: "hidden" }, 41.950);
+    tl.set("#cap-g-22", { visibility: "visible", opacity: 0 }, 41.830);
+    tl.to("#cap-g-22", { opacity: 1, duration: 0.12, ease: "power2.out" }, 41.870);
+    tl.to("#cap-g-22", { opacity: 0, duration: 0.12, ease: "power2.in" }, 43.830);
+    tl.set("#cap-g-22", { opacity: 0, visibility: "hidden" }, 43.950);
+    tl.set("#cap-g-23", { visibility: "visible", opacity: 0 }, 43.940);
+    tl.to("#cap-g-23", { opacity: 1, duration: 0.12, ease: "power2.out" }, 43.980);
+    tl.to("#cap-g-23", { opacity: 0, duration: 0.12, ease: "power2.in" }, 46.780);
+    tl.set("#cap-g-23", { opacity: 0, visibility: "hidden" }, 46.900);
+    tl.set("#cap-g-24", { visibility: "visible", opacity: 0 }, 46.820);
+    tl.to("#cap-g-24", { opacity: 1, duration: 0.12, ease: "power2.out" }, 46.860);
+    tl.to("#cap-g-24", { opacity: 0, duration: 0.12, ease: "power2.in" }, 48.310);
+    tl.set("#cap-g-24", { opacity: 0, visibility: "hidden" }, 48.430);
+    tl.set("#cap-g-25", { visibility: "visible", opacity: 0 }, 48.310);
+    tl.to("#cap-g-25", { opacity: 1, duration: 0.12, ease: "power2.out" }, 48.350);
+    tl.to("#cap-g-25", { opacity: 0, duration: 0.12, ease: "power2.in" }, 49.860);
+    tl.set("#cap-g-25", { opacity: 0, visibility: "hidden" }, 49.980);
+    tl.set("#cap-g-26", { visibility: "visible", opacity: 0 }, 49.900);
+    tl.to("#cap-g-26", { opacity: 1, duration: 0.12, ease: "power2.out" }, 49.940);
+    tl.to("#cap-g-26", { opacity: 0, duration: 0.12, ease: "power2.in" }, 51.520);
+    tl.set("#cap-g-26", { opacity: 0, visibility: "hidden" }, 51.640);
+    tl.set("#cap-g-27", { visibility: "visible", opacity: 0 }, 51.560);
+    tl.to("#cap-g-27", { opacity: 1, duration: 0.12, ease: "power2.out" }, 51.600);
+    tl.to("#cap-g-27", { opacity: 0, duration: 0.12, ease: "power2.in" }, 53.150);
+    tl.set("#cap-g-27", { opacity: 0, visibility: "hidden" }, 53.270);
+    tl.set("#cap-g-28", { visibility: "visible", opacity: 0 }, 53.150);
+    tl.to("#cap-g-28", { opacity: 1, duration: 0.12, ease: "power2.out" }, 53.190);
+    tl.to("#cap-g-28", { opacity: 0, duration: 0.12, ease: "power2.in" }, 55.120);
+    tl.set("#cap-g-28", { opacity: 0, visibility: "hidden" }, 55.240);
+    tl.set("#cap-g-29", { visibility: "visible", opacity: 0 }, 55.120);
+    tl.to("#cap-g-29", { opacity: 1, duration: 0.12, ease: "power2.out" }, 55.160);
+    tl.to("#cap-g-29", { opacity: 0, duration: 0.12, ease: "power2.in" }, 56.970);
+    tl.set("#cap-g-29", { opacity: 0, visibility: "hidden" }, 57.090);
+    tl.set("#cap-g-30", { visibility: "visible", opacity: 0 }, 56.970);
+    tl.to("#cap-g-30", { opacity: 1, duration: 0.12, ease: "power2.out" }, 57.010);
+    tl.to("#cap-g-30", { opacity: 0, duration: 0.12, ease: "power2.in" }, 58.680);
+    tl.set("#cap-g-30", { opacity: 0, visibility: "hidden" }, 58.800);
+    tl.set("#cap-g-31", { visibility: "visible", opacity: 0 }, 58.680);
+    tl.to("#cap-g-31", { opacity: 1, duration: 0.12, ease: "power2.out" }, 58.720);
+    tl.to("#cap-g-31", { opacity: 0, duration: 0.12, ease: "power2.in" }, 60.480);
+    tl.set("#cap-g-31", { opacity: 0, visibility: "hidden" }, 60.600);
+    tl.set("#cap-g-32", { visibility: "visible", opacity: 0 }, 60.480);
+    tl.to("#cap-g-32", { opacity: 1, duration: 0.12, ease: "power2.out" }, 60.520);
+    tl.to("#cap-g-32", { opacity: 0, duration: 0.12, ease: "power2.in" }, 62.030);
+    tl.set("#cap-g-32", { opacity: 0, visibility: "hidden" }, 62.150);
+    tl.set("#cap-g-33", { visibility: "visible", opacity: 0 }, 62.030);
+    tl.to("#cap-g-33", { opacity: 1, duration: 0.12, ease: "power2.out" }, 62.070);
+    tl.to("#cap-g-33", { opacity: 0, duration: 0.12, ease: "power2.in" }, 63.970);
+    tl.set("#cap-g-33", { opacity: 0, visibility: "hidden" }, 64.090);
+    tl.set("#cap-g-34", { visibility: "visible", opacity: 0 }, 63.970);
+    tl.to("#cap-g-34", { opacity: 1, duration: 0.12, ease: "power2.out" }, 64.010);
+    tl.to("#cap-g-34", { opacity: 0, duration: 0.12, ease: "power2.in" }, 65.980);
+    tl.set("#cap-g-34", { opacity: 0, visibility: "hidden" }, 66.100);
+    tl.set("#cap-g-35", { visibility: "visible", opacity: 0 }, 66.020);
+    tl.to("#cap-g-35", { opacity: 1, duration: 0.12, ease: "power2.out" }, 66.060);
+    tl.to("#cap-g-35", { opacity: 0, duration: 0.12, ease: "power2.in" }, 69.300);
+    tl.set("#cap-g-35", { opacity: 0, visibility: "hidden" }, 69.420);
+    tl.set("#cap-g-36", { visibility: "visible", opacity: 0 }, 69.300);
+    tl.to("#cap-g-36", { opacity: 1, duration: 0.12, ease: "power2.out" }, 69.340);
+    tl.to("#cap-g-36", { opacity: 0, duration: 0.12, ease: "power2.in" }, 71.220);
+    tl.set("#cap-g-36", { opacity: 0, visibility: "hidden" }, 71.340);
+    tl.set("#cap-g-37", { visibility: "visible", opacity: 0 }, 71.220);
+    tl.to("#cap-g-37", { opacity: 1, duration: 0.12, ease: "power2.out" }, 71.260);
+    tl.to("#cap-g-37", { opacity: 0, duration: 0.12, ease: "power2.in" }, 73.080);
+    tl.set("#cap-g-37", { opacity: 0, visibility: "hidden" }, 73.200);
+    tl.set("#cap-g-38", { visibility: "visible", opacity: 0 }, 73.080);
+    tl.to("#cap-g-38", { opacity: 1, duration: 0.12, ease: "power2.out" }, 73.120);
+    tl.to("#cap-g-38", { opacity: 0, duration: 0.12, ease: "power2.in" }, 75.130);
+    tl.set("#cap-g-38", { opacity: 0, visibility: "hidden" }, 75.250);
+    tl.set("#cap-g-39", { visibility: "visible", opacity: 0 }, 75.230);
+    tl.to("#cap-g-39", { opacity: 1, duration: 0.12, ease: "power2.out" }, 75.270);
+    tl.to("#cap-g-39", { opacity: 0, duration: 0.12, ease: "power2.in" }, 76.130);
+    tl.set("#cap-g-39", { opacity: 0, visibility: "hidden" }, 76.250);
+    tl.set("#cap-g-40", { visibility: "visible", opacity: 0 }, 76.390);
+    tl.to("#cap-g-40", { opacity: 1, duration: 0.12, ease: "power2.out" }, 76.430);
+    tl.to("#cap-g-40", { opacity: 0, duration: 0.12, ease: "power2.in" }, 77.260);
+    tl.set("#cap-g-40", { opacity: 0, visibility: "hidden" }, 77.380);
+    tl.set("#cap-g-41", { visibility: "visible", opacity: 0 }, 77.260);
+    tl.to("#cap-g-41", { opacity: 1, duration: 0.12, ease: "power2.out" }, 77.300);
+    tl.to("#cap-g-41", { opacity: 0, duration: 0.12, ease: "power2.in" }, 78.980);
+    tl.set("#cap-g-41", { opacity: 0, visibility: "hidden" }, 79.100);
+    tl.set("#cap-g-42", { visibility: "visible", opacity: 0 }, 78.980);
+    tl.to("#cap-g-42", { opacity: 1, duration: 0.12, ease: "power2.out" }, 79.020);
+    tl.to("#cap-g-42", { opacity: 0, duration: 0.12, ease: "power2.in" }, 80.040);
+    tl.set("#cap-g-42", { opacity: 0, visibility: "hidden" }, 80.160);
+    tl.set("#cap-g-43", { visibility: "visible", opacity: 0 }, 80.080);
+    tl.to("#cap-g-43", { opacity: 1, duration: 0.12, ease: "power2.out" }, 80.120);
+    tl.to("#cap-g-43", { opacity: 0, duration: 0.12, ease: "power2.in" }, 81.480);
+    tl.set("#cap-g-43", { opacity: 0, visibility: "hidden" }, 81.600);
+    tl.set("#cap-g-44", { visibility: "visible", opacity: 0 }, 81.480);
+    tl.to("#cap-g-44", { opacity: 1, duration: 0.12, ease: "power2.out" }, 81.520);
+    tl.to("#cap-g-44", { opacity: 0, duration: 0.12, ease: "power2.in" }, 82.660);
+    tl.set("#cap-g-44", { opacity: 0, visibility: "hidden" }, 82.780);
+    tl.set("#cap-g-45", { visibility: "visible", opacity: 0 }, 82.700);
+    tl.to("#cap-g-45", { opacity: 1, duration: 0.12, ease: "power2.out" }, 82.740);
+    tl.to("#cap-g-45", { opacity: 0, duration: 0.12, ease: "power2.in" }, 84.360);
+    tl.set("#cap-g-45", { opacity: 0, visibility: "hidden" }, 84.480);
+    tl.set("#cap-g-46", { visibility: "visible", opacity: 0 }, 84.420);
+    tl.to("#cap-g-46", { opacity: 1, duration: 0.12, ease: "power2.out" }, 84.460);
+    tl.to("#cap-g-46", { opacity: 0, duration: 0.12, ease: "power2.in" }, 86.420);
+    tl.set("#cap-g-46", { opacity: 0, visibility: "hidden" }, 86.540);
+    tl.set("#cap-g-47", { visibility: "visible", opacity: 0 }, 86.460);
+    tl.to("#cap-g-47", { opacity: 1, duration: 0.12, ease: "power2.out" }, 86.500);
+    tl.to("#cap-g-47", { opacity: 0, duration: 0.12, ease: "power2.in" }, 89.090);
+    tl.set("#cap-g-47", { opacity: 0, visibility: "hidden" }, 89.210);
+    tl.set("#cap-g-48", { visibility: "visible", opacity: 0 }, 89.180);
+    tl.to("#cap-g-48", { opacity: 1, duration: 0.12, ease: "power2.out" }, 89.220);
+    tl.to("#cap-g-48", { opacity: 0, duration: 0.12, ease: "power2.in" }, 90.830);
+    tl.set("#cap-g-48", { opacity: 0, visibility: "hidden" }, 90.950);
+    tl.set("#cap-g-49", { visibility: "visible", opacity: 0 }, 90.830);
+    tl.to("#cap-g-49", { opacity: 1, duration: 0.12, ease: "power2.out" }, 90.870);
+    tl.to("#cap-g-49", { opacity: 0, duration: 0.12, ease: "power2.in" }, 92.930);
+    tl.set("#cap-g-49", { opacity: 0, visibility: "hidden" }, 93.050);
+    tl.set("#cap-g-50", { visibility: "visible", opacity: 0 }, 92.930);
+    tl.to("#cap-g-50", { opacity: 1, duration: 0.12, ease: "power2.out" }, 92.970);
+    tl.to("#cap-g-50", { opacity: 0, duration: 0.12, ease: "power2.in" }, 95.340);
+    tl.set("#cap-g-50", { opacity: 0, visibility: "hidden" }, 95.460);
+    tl.set("#cap-g-51", { visibility: "visible", opacity: 0 }, 95.380);
+    tl.to("#cap-g-51", { opacity: 1, duration: 0.12, ease: "power2.out" }, 95.420);
+    tl.to("#cap-g-51", { opacity: 0, duration: 0.12, ease: "power2.in" }, 97.540);
+    tl.set("#cap-g-51", { opacity: 0, visibility: "hidden" }, 97.660);
+    tl.set("#cap-g-52", { visibility: "visible", opacity: 0 }, 97.540);
+    tl.to("#cap-g-52", { opacity: 1, duration: 0.12, ease: "power2.out" }, 97.580);
+    tl.to("#cap-g-52", { opacity: 0, duration: 0.12, ease: "power2.in" }, 99.620);
+    tl.set("#cap-g-52", { opacity: 0, visibility: "hidden" }, 99.740);
+    tl.set("#cap-g-53", { visibility: "visible", opacity: 0 }, 99.690);
+    tl.to("#cap-g-53", { opacity: 1, duration: 0.12, ease: "power2.out" }, 99.730);
+    tl.to("#cap-g-53", { opacity: 0, duration: 0.12, ease: "power2.in" }, 101.140);
+    tl.set("#cap-g-53", { opacity: 0, visibility: "hidden" }, 101.260);
+    tl.set("#cap-g-54", { visibility: "visible", opacity: 0 }, 101.140);
+    tl.to("#cap-g-54", { opacity: 1, duration: 0.12, ease: "power2.out" }, 101.180);
+    tl.to("#cap-g-54", { opacity: 0, duration: 0.12, ease: "power2.in" }, 102.550);
+    tl.set("#cap-g-54", { opacity: 0, visibility: "hidden" }, 102.670);
+    tl.set("#cap-g-55", { visibility: "visible", opacity: 0 }, 102.660);
+    tl.to("#cap-g-55", { opacity: 1, duration: 0.12, ease: "power2.out" }, 102.700);
+    tl.to("#cap-g-55", { opacity: 0, duration: 0.12, ease: "power2.in" }, 104.550);
+    tl.set("#cap-g-55", { opacity: 0, visibility: "hidden" }, 104.670);
+    tl.set("#cap-g-56", { visibility: "visible", opacity: 0 }, 104.640);
+    tl.to("#cap-g-56", { opacity: 1, duration: 0.12, ease: "power2.out" }, 104.680);
+    tl.to("#cap-g-56", { opacity: 0, duration: 0.12, ease: "power2.in" }, 106.900);
+    tl.set("#cap-g-56", { opacity: 0, visibility: "hidden" }, 107.020);
+    tl.set("#cap-g-57", { visibility: "visible", opacity: 0 }, 106.940);
+    tl.to("#cap-g-57", { opacity: 1, duration: 0.12, ease: "power2.out" }, 106.980);
+    tl.to("#cap-g-57", { opacity: 0, duration: 0.12, ease: "power2.in" }, 108.190);
+    tl.set("#cap-g-57", { opacity: 0, visibility: "hidden" }, 108.310);
+    tl.set("#cap-g-58", { visibility: "visible", opacity: 0 }, 108.190);
+    tl.to("#cap-g-58", { opacity: 1, duration: 0.12, ease: "power2.out" }, 108.230);
+    tl.to("#cap-g-58", { opacity: 0, duration: 0.12, ease: "power2.in" }, 109.810);
+    tl.set("#cap-g-58", { opacity: 0, visibility: "hidden" }, 109.930);
+    tl.set("#cap-g-59", { visibility: "visible", opacity: 0 }, 109.810);
+    tl.to("#cap-g-59", { opacity: 1, duration: 0.12, ease: "power2.out" }, 109.850);
+    tl.to("#cap-g-59", { opacity: 0, duration: 0.12, ease: "power2.in" }, 111.790);
+    tl.set("#cap-g-59", { opacity: 0, visibility: "hidden" }, 111.910);
+    tl.set("#cap-g-60", { visibility: "visible", opacity: 0 }, 111.900);
+    tl.to("#cap-g-60", { opacity: 1, duration: 0.12, ease: "power2.out" }, 111.940);
+    tl.to("#cap-g-60", { opacity: 0, duration: 0.12, ease: "power2.in" }, 113.210);
+    tl.set("#cap-g-60", { opacity: 0, visibility: "hidden" }, 113.330);
+    tl.set("#cap-g-61", { visibility: "visible", opacity: 0 }, 113.210);
+    tl.to("#cap-g-61", { opacity: 1, duration: 0.12, ease: "power2.out" }, 113.250);
+    tl.to("#cap-g-61", { opacity: 0, duration: 0.12, ease: "power2.in" }, 114.570);
+    tl.set("#cap-g-61", { opacity: 0, visibility: "hidden" }, 114.690);
+    tl.set("#cap-g-62", { visibility: "visible", opacity: 0 }, 114.570);
+    tl.to("#cap-g-62", { opacity: 1, duration: 0.12, ease: "power2.out" }, 114.610);
+    tl.to("#cap-g-62", { opacity: 0, duration: 0.12, ease: "power2.in" }, 116.600);
+    tl.set("#cap-g-62", { opacity: 0, visibility: "hidden" }, 116.720);
+    tl.set("#cap-g-63", { visibility: "visible", opacity: 0 }, 116.600);
+    tl.to("#cap-g-63", { opacity: 1, duration: 0.12, ease: "power2.out" }, 116.640);
+    tl.to("#cap-g-63", { opacity: 0, duration: 0.12, ease: "power2.in" }, 117.590);
+    tl.set("#cap-g-63", { opacity: 0, visibility: "hidden" }, 117.710);
+    tl.set("#cap-g-64", { visibility: "visible", opacity: 0 }, 117.700);
+    tl.to("#cap-g-64", { opacity: 1, duration: 0.12, ease: "power2.out" }, 117.740);
+    tl.to("#cap-g-64", { opacity: 0, duration: 0.12, ease: "power2.in" }, 119.590);
+    tl.set("#cap-g-64", { opacity: 0, visibility: "hidden" }, 119.710);
+    tl.set("#cap-g-65", { visibility: "visible", opacity: 0 }, 119.690);
+    tl.to("#cap-g-65", { opacity: 1, duration: 0.12, ease: "power2.out" }, 119.730);
+    tl.to("#cap-g-65", { opacity: 0, duration: 0.12, ease: "power2.in" }, 121.980);
+    tl.set("#cap-g-65", { opacity: 0, visibility: "hidden" }, 122.100);
+    tl.set("#cap-g-66", { visibility: "visible", opacity: 0 }, 122.060);
+    tl.to("#cap-g-66", { opacity: 1, duration: 0.12, ease: "power2.out" }, 122.100);
+    tl.to("#cap-g-66", { opacity: 0, duration: 0.12, ease: "power2.in" }, 124.180);
+    tl.set("#cap-g-66", { opacity: 0, visibility: "hidden" }, 124.300);
+    tl.set("#cap-g-67", { visibility: "visible", opacity: 0 }, 124.180);
+    tl.to("#cap-g-67", { opacity: 1, duration: 0.12, ease: "power2.out" }, 124.220);
+    tl.to("#cap-g-67", { opacity: 0, duration: 0.12, ease: "power2.in" }, 125.930);
+    tl.set("#cap-g-67", { opacity: 0, visibility: "hidden" }, 126.050);
+    tl.set("#cap-g-68", { visibility: "visible", opacity: 0 }, 125.930);
+    tl.to("#cap-g-68", { opacity: 1, duration: 0.12, ease: "power2.out" }, 125.970);
+    tl.to("#cap-g-68", { opacity: 0, duration: 0.12, ease: "power2.in" }, 128.410);
+    tl.set("#cap-g-68", { opacity: 0, visibility: "hidden" }, 128.530);
+    tl.set("#cap-g-69", { visibility: "visible", opacity: 0 }, 128.410);
+    tl.to("#cap-g-69", { opacity: 1, duration: 0.12, ease: "power2.out" }, 128.450);
+    tl.to("#cap-g-69", { opacity: 0, duration: 0.12, ease: "power2.in" }, 129.950);
+    tl.set("#cap-g-69", { opacity: 0, visibility: "hidden" }, 130.070);
+    tl.set("#cap-g-70", { visibility: "visible", opacity: 0 }, 130.040);
+    tl.to("#cap-g-70", { opacity: 1, duration: 0.12, ease: "power2.out" }, 130.080);
+    tl.to("#cap-g-70", { opacity: 0, duration: 0.12, ease: "power2.in" }, 131.510);
+    tl.set("#cap-g-70", { opacity: 0, visibility: "hidden" }, 131.630);
+    tl.set("#cap-g-71", { visibility: "visible", opacity: 0 }, 131.580);
+    tl.to("#cap-g-71", { opacity: 1, duration: 0.12, ease: "power2.out" }, 131.620);
+    tl.to("#cap-g-71", { opacity: 0, duration: 0.12, ease: "power2.in" }, 133.570);
+    tl.set("#cap-g-71", { opacity: 0, visibility: "hidden" }, 133.690);
+    tl.set("#cap-g-72", { visibility: "visible", opacity: 0 }, 133.570);
+    tl.to("#cap-g-72", { opacity: 1, duration: 0.12, ease: "power2.out" }, 133.610);
+    tl.to("#cap-g-72", { opacity: 0, duration: 0.12, ease: "power2.in" }, 134.420);
+    tl.set("#cap-g-72", { opacity: 0, visibility: "hidden" }, 134.540);
+    tl.set("#cap-g-73", { visibility: "visible", opacity: 0 }, 134.460);
+    tl.to("#cap-g-73", { opacity: 1, duration: 0.12, ease: "power2.out" }, 134.500);
+    tl.to("#cap-g-73", { opacity: 0, duration: 0.12, ease: "power2.in" }, 135.910);
+    tl.set("#cap-g-73", { opacity: 0, visibility: "hidden" }, 136.030);
+    tl.set("#cap-g-74", { visibility: "visible", opacity: 0 }, 135.910);
+    tl.to("#cap-g-74", { opacity: 1, duration: 0.12, ease: "power2.out" }, 135.950);
+    tl.to("#cap-g-74", { opacity: 0, duration: 0.12, ease: "power2.in" }, 137.370);
+    tl.set("#cap-g-74", { opacity: 0, visibility: "hidden" }, 137.490);
+    tl.set("#cap-g-75", { visibility: "visible", opacity: 0 }, 137.370);
+    tl.to("#cap-g-75", { opacity: 1, duration: 0.12, ease: "power2.out" }, 137.410);
+    tl.to("#cap-g-75", { opacity: 0, duration: 0.12, ease: "power2.in" }, 138.630);
+    tl.set("#cap-g-75", { opacity: 0, visibility: "hidden" }, 138.750);
+    tl.set("#cap-g-76", { visibility: "visible", opacity: 0 }, 138.630);
+    tl.to("#cap-g-76", { opacity: 1, duration: 0.12, ease: "power2.out" }, 138.670);
+    tl.to("#cap-g-76", { opacity: 0, duration: 0.12, ease: "power2.in" }, 141.160);
+    tl.set("#cap-g-76", { opacity: 0, visibility: "hidden" }, 141.280);
+    tl.set("#cap-g-77", { visibility: "visible", opacity: 0 }, 141.160);
+    tl.to("#cap-g-77", { opacity: 1, duration: 0.12, ease: "power2.out" }, 141.200);
+    tl.to("#cap-g-77", { opacity: 0, duration: 0.12, ease: "power2.in" }, 142.300);
+    tl.set("#cap-g-77", { opacity: 0, visibility: "hidden" }, 142.420);
+    tl.set("#cap-g-78", { visibility: "visible", opacity: 0 }, 142.340);
+    tl.to("#cap-g-78", { opacity: 1, duration: 0.12, ease: "power2.out" }, 142.380);
+    tl.to("#cap-g-78", { opacity: 0, duration: 0.12, ease: "power2.in" }, 145.280);
+    tl.set("#cap-g-78", { opacity: 0, visibility: "hidden" }, 145.400);
+    tl.set("#cap-g-79", { visibility: "visible", opacity: 0 }, 145.280);
+    tl.to("#cap-g-79", { opacity: 1, duration: 0.12, ease: "power2.out" }, 145.320);
+    tl.to("#cap-g-79", { opacity: 0, duration: 0.12, ease: "power2.in" }, 147.860);
+    tl.set("#cap-g-79", { opacity: 0, visibility: "hidden" }, 147.980);
+    tl.set("#cap-g-80", { visibility: "visible", opacity: 0 }, 147.900);
+    tl.to("#cap-g-80", { opacity: 1, duration: 0.12, ease: "power2.out" }, 147.940);
+    tl.to("#cap-g-80", { opacity: 0, duration: 0.12, ease: "power2.in" }, 150.340);
+    tl.set("#cap-g-80", { opacity: 0, visibility: "hidden" }, 150.460);
+    tl.set("#cap-g-81", { visibility: "visible", opacity: 0 }, 150.380);
+    tl.to("#cap-g-81", { opacity: 1, duration: 0.12, ease: "power2.out" }, 150.420);
+    tl.to("#cap-g-81", { opacity: 0, duration: 0.12, ease: "power2.in" }, 151.540);
+    tl.set("#cap-g-81", { opacity: 0, visibility: "hidden" }, 151.660);
+    tl.set("#cap-g-82", { visibility: "visible", opacity: 0 }, 151.540);
+    tl.to("#cap-g-82", { opacity: 1, duration: 0.12, ease: "power2.out" }, 151.580);
+    tl.to("#cap-g-82", { opacity: 0, duration: 0.12, ease: "power2.in" }, 153.070);
+    tl.set("#cap-g-82", { opacity: 0, visibility: "hidden" }, 153.190);
+    tl.set("#cap-g-83", { visibility: "visible", opacity: 0 }, 153.070);
+    tl.to("#cap-g-83", { opacity: 1, duration: 0.12, ease: "power2.out" }, 153.110);
+    tl.to("#cap-g-83", { opacity: 0, duration: 0.12, ease: "power2.in" }, 154.870);
+    tl.set("#cap-g-83", { opacity: 0, visibility: "hidden" }, 154.990);
+    tl.set("#cap-g-84", { visibility: "visible", opacity: 0 }, 154.980);
+    tl.to("#cap-g-84", { opacity: 1, duration: 0.12, ease: "power2.out" }, 155.020);
+    tl.to("#cap-g-84", { opacity: 0, duration: 0.12, ease: "power2.in" }, 156.780);
+    tl.set("#cap-g-84", { opacity: 0, visibility: "hidden" }, 156.900);
+    tl.set("#cap-g-85", { visibility: "visible", opacity: 0 }, 156.820);
+    tl.to("#cap-g-85", { opacity: 1, duration: 0.12, ease: "power2.out" }, 156.860);
+    tl.to("#cap-g-85", { opacity: 0, duration: 0.12, ease: "power2.in" }, 158.700);
+    tl.set("#cap-g-85", { opacity: 0, visibility: "hidden" }, 158.820);
+    tl.set("#cap-g-86", { visibility: "visible", opacity: 0 }, 158.700);
+    tl.to("#cap-g-86", { opacity: 1, duration: 0.12, ease: "power2.out" }, 158.740);
+    tl.to("#cap-g-86", { opacity: 0, duration: 0.12, ease: "power2.in" }, 160.450);
+    tl.set("#cap-g-86", { opacity: 0, visibility: "hidden" }, 160.570);
+    tl.set("#cap-g-87", { visibility: "visible", opacity: 0 }, 160.700);
+    tl.to("#cap-g-87", { opacity: 1, duration: 0.12, ease: "power2.out" }, 160.740);
+    tl.to("#cap-g-87", { opacity: 0, duration: 0.12, ease: "power2.in" }, 162.170);
+    tl.set("#cap-g-87", { opacity: 0, visibility: "hidden" }, 162.290);
+    tl.set("#cap-g-88", { visibility: "visible", opacity: 0 }, 162.170);
+    tl.to("#cap-g-88", { opacity: 1, duration: 0.12, ease: "power2.out" }, 162.210);
+    tl.to("#cap-g-88", { opacity: 0, duration: 0.12, ease: "power2.in" }, 164.900);
+    tl.set("#cap-g-88", { opacity: 0, visibility: "hidden" }, 165.020);
+    tl.set("#cap-g-89", { visibility: "visible", opacity: 0 }, 164.900);
+    tl.to("#cap-g-89", { opacity: 1, duration: 0.12, ease: "power2.out" }, 164.940);
+    tl.to("#cap-g-89", { opacity: 0, duration: 0.12, ease: "power2.in" }, 166.810);
+    tl.set("#cap-g-89", { opacity: 0, visibility: "hidden" }, 166.930);
+    tl.set("#cap-g-90", { visibility: "visible", opacity: 0 }, 166.810);
+    tl.to("#cap-g-90", { opacity: 1, duration: 0.12, ease: "power2.out" }, 166.850);
+    tl.to("#cap-g-90", { opacity: 0, duration: 0.12, ease: "power2.in" }, 168.480);
+    tl.set("#cap-g-90", { opacity: 0, visibility: "hidden" }, 168.600);
+    tl.set("#cap-g-91", { visibility: "visible", opacity: 0 }, 168.480);
+    tl.to("#cap-g-91", { opacity: 1, duration: 0.12, ease: "power2.out" }, 168.520);
+    tl.to("#cap-g-91", { opacity: 0, duration: 0.12, ease: "power2.in" }, 170.680);
+    tl.set("#cap-g-91", { opacity: 0, visibility: "hidden" }, 170.800);
+    tl.set("#cap-g-92", { visibility: "visible", opacity: 0 }, 170.680);
+    tl.to("#cap-g-92", { opacity: 1, duration: 0.12, ease: "power2.out" }, 170.720);
+    tl.to("#cap-g-92", { opacity: 0, duration: 0.12, ease: "power2.in" }, 172.590);
+    tl.set("#cap-g-92", { opacity: 0, visibility: "hidden" }, 172.710);
+    tl.set("#cap-g-93", { visibility: "visible", opacity: 0 }, 172.590);
+    tl.to("#cap-g-93", { opacity: 1, duration: 0.12, ease: "power2.out" }, 172.630);
+    tl.to("#cap-g-93", { opacity: 0, duration: 0.12, ease: "power2.in" }, 174.620);
+    tl.set("#cap-g-93", { opacity: 0, visibility: "hidden" }, 174.740);
+    tl.set("#cap-g-94", { visibility: "visible", opacity: 0 }, 174.620);
+    tl.to("#cap-g-94", { opacity: 1, duration: 0.12, ease: "power2.out" }, 174.660);
+    tl.to("#cap-g-94", { opacity: 0, duration: 0.12, ease: "power2.in" }, 176.280);
+    tl.set("#cap-g-94", { opacity: 0, visibility: "hidden" }, 176.400);
+    tl.set("#cap-g-95", { visibility: "visible", opacity: 0 }, 176.380);
+    tl.to("#cap-g-95", { opacity: 1, duration: 0.12, ease: "power2.out" }, 176.420);
+    tl.to("#cap-g-95", { opacity: 0, duration: 0.12, ease: "power2.in" }, 178.260);
+    tl.set("#cap-g-95", { opacity: 0, visibility: "hidden" }, 178.380);
+    tl.set("#cap-g-96", { visibility: "visible", opacity: 0 }, 178.260);
+    tl.to("#cap-g-96", { opacity: 1, duration: 0.12, ease: "power2.out" }, 178.300);
+    tl.to("#cap-g-96", { opacity: 0, duration: 0.12, ease: "power2.in" }, 180.670);
+    tl.set("#cap-g-96", { opacity: 0, visibility: "hidden" }, 180.790);
+    tl.set("#cap-g-97", { visibility: "visible", opacity: 0 }, 180.780);
+    tl.to("#cap-g-97", { opacity: 1, duration: 0.12, ease: "power2.out" }, 180.820);
+    tl.to("#cap-g-97", { opacity: 0, duration: 0.12, ease: "power2.in" }, 182.360);
+    tl.set("#cap-g-97", { opacity: 0, visibility: "hidden" }, 182.480);
+    tl.set("#cap-g-98", { visibility: "visible", opacity: 0 }, 182.400);
+    tl.to("#cap-g-98", { opacity: 1, duration: 0.12, ease: "power2.out" }, 182.440);
+    tl.to("#cap-g-98", { opacity: 0, duration: 0.12, ease: "power2.in" }, 184.230);
+    tl.set("#cap-g-98", { opacity: 0, visibility: "hidden" }, 184.350);
+    tl.set("#cap-g-99", { visibility: "visible", opacity: 0 }, 184.230);
+    tl.to("#cap-g-99", { opacity: 1, duration: 0.12, ease: "power2.out" }, 184.270);
+    tl.to("#cap-g-99", { opacity: 0, duration: 0.12, ease: "power2.in" }, 185.910);
+    tl.set("#cap-g-99", { opacity: 0, visibility: "hidden" }, 186.030);
+    tl.set("#cap-g-100", { visibility: "visible", opacity: 0 }, 186.020);
+    tl.to("#cap-g-100", { opacity: 1, duration: 0.12, ease: "power2.out" }, 186.060);
+    tl.to("#cap-g-100", { opacity: 0, duration: 0.12, ease: "power2.in" }, 188.180);
+    tl.set("#cap-g-100", { opacity: 0, visibility: "hidden" }, 188.300);
+    tl.set("#cap-g-101", { visibility: "visible", opacity: 0 }, 188.220);
+    tl.to("#cap-g-101", { opacity: 1, duration: 0.12, ease: "power2.out" }, 188.260);
+    tl.to("#cap-g-101", { opacity: 0, duration: 0.12, ease: "power2.in" }, 189.310);
+    tl.set("#cap-g-101", { opacity: 0, visibility: "hidden" }, 189.430);
+    tl.set("#cap-g-102", { visibility: "visible", opacity: 0 }, 189.310);
+    tl.to("#cap-g-102", { opacity: 1, duration: 0.12, ease: "power2.out" }, 189.350);
+    tl.to("#cap-g-102", { opacity: 0, duration: 0.12, ease: "power2.in" }, 191.770);
+    tl.set("#cap-g-102", { opacity: 0, visibility: "hidden" }, 191.890);
+    tl.set("#cap-g-103", { visibility: "visible", opacity: 0 }, 191.860);
+    tl.to("#cap-g-103", { opacity: 1, duration: 0.12, ease: "power2.out" }, 191.900);
+    tl.to("#cap-g-103", { opacity: 0, duration: 0.12, ease: "power2.in" }, 193.790);
+    tl.set("#cap-g-103", { opacity: 0, visibility: "hidden" }, 193.910);
+    tl.set("#cap-g-104", { visibility: "visible", opacity: 0 }, 193.900);
+    tl.to("#cap-g-104", { opacity: 1, duration: 0.12, ease: "power2.out" }, 193.940);
+    tl.to("#cap-g-104", { opacity: 0, duration: 0.12, ease: "power2.in" }, 195.290);
+    tl.set("#cap-g-104", { opacity: 0, visibility: "hidden" }, 195.410);
+    tl.set("#cap-g-105", { visibility: "visible", opacity: 0 }, 195.290);
+    tl.to("#cap-g-105", { opacity: 1, duration: 0.12, ease: "power2.out" }, 195.330);
+    tl.to("#cap-g-105", { opacity: 0, duration: 0.12, ease: "power2.in" }, 197.050);
+    tl.set("#cap-g-105", { opacity: 0, visibility: "hidden" }, 197.170);
+    tl.set("#cap-g-106", { visibility: "visible", opacity: 0 }, 197.050);
+    tl.to("#cap-g-106", { opacity: 1, duration: 0.12, ease: "power2.out" }, 197.090);
+    tl.to("#cap-g-106", { opacity: 0, duration: 0.12, ease: "power2.in" }, 198.830);
+    tl.set("#cap-g-106", { opacity: 0, visibility: "hidden" }, 198.950);
+    tl.set("#cap-g-107", { visibility: "visible", opacity: 0 }, 198.830);
+    tl.to("#cap-g-107", { opacity: 1, duration: 0.12, ease: "power2.out" }, 198.870);
+    tl.to("#cap-g-107", { opacity: 0, duration: 0.12, ease: "power2.in" }, 200.340);
+    tl.set("#cap-g-107", { opacity: 0, visibility: "hidden" }, 200.460);
+    tl.set("#cap-g-108", { visibility: "visible", opacity: 0 }, 200.380);
+    tl.to("#cap-g-108", { opacity: 1, duration: 0.12, ease: "power2.out" }, 200.420);
+    tl.to("#cap-g-108", { opacity: 0, duration: 0.12, ease: "power2.in" }, 201.750);
+    tl.set("#cap-g-108", { opacity: 0, visibility: "hidden" }, 201.870);
+    tl.set("#cap-g-109", { visibility: "visible", opacity: 0 }, 201.750);
+    tl.to("#cap-g-109", { opacity: 1, duration: 0.12, ease: "power2.out" }, 201.790);
+    tl.to("#cap-g-109", { opacity: 0, duration: 0.12, ease: "power2.in" }, 204.030);
+    tl.set("#cap-g-109", { opacity: 0, visibility: "hidden" }, 204.150);
+    tl.set("#cap-g-110", { visibility: "visible", opacity: 0 }, 204.030);
+    tl.to("#cap-g-110", { opacity: 1, duration: 0.12, ease: "power2.out" }, 204.070);
+    tl.to("#cap-g-110", { opacity: 0, duration: 0.12, ease: "power2.in" }, 205.940);
+    tl.set("#cap-g-110", { opacity: 0, visibility: "hidden" }, 206.060);
+    tl.set("#cap-g-111", { visibility: "visible", opacity: 0 }, 205.940);
+    tl.to("#cap-g-111", { opacity: 1, duration: 0.12, ease: "power2.out" }, 205.980);
+    tl.to("#cap-g-111", { opacity: 0, duration: 0.12, ease: "power2.in" }, 207.660);
+    tl.set("#cap-g-111", { opacity: 0, visibility: "hidden" }, 207.780);
+    tl.set("#cap-g-112", { visibility: "visible", opacity: 0 }, 207.700);
+    tl.to("#cap-g-112", { opacity: 1, duration: 0.12, ease: "power2.out" }, 207.740);
+    tl.to("#cap-g-112", { opacity: 0, duration: 0.12, ease: "power2.in" }, 209.860);
+    tl.set("#cap-g-112", { opacity: 0, visibility: "hidden" }, 209.980);
+    tl.set("#cap-g-113", { visibility: "visible", opacity: 0 }, 209.860);
+    tl.to("#cap-g-113", { opacity: 1, duration: 0.12, ease: "power2.out" }, 209.900);
+    tl.to("#cap-g-113", { opacity: 0, duration: 0.12, ease: "power2.in" }, 211.320);
+    tl.set("#cap-g-113", { opacity: 0, visibility: "hidden" }, 211.440);
+    tl.set("#cap-g-114", { visibility: "visible", opacity: 0 }, 211.590);
+    tl.to("#cap-g-114", { opacity: 1, duration: 0.12, ease: "power2.out" }, 211.630);
+    tl.to("#cap-g-114", { opacity: 0, duration: 0.12, ease: "power2.in" }, 213.250);
+    tl.set("#cap-g-114", { opacity: 0, visibility: "hidden" }, 213.370);
+    tl.set("#cap-g-115", { visibility: "visible", opacity: 0 }, 213.340);
+    tl.to("#cap-g-115", { opacity: 1, duration: 0.12, ease: "power2.out" }, 213.380);
+    tl.to("#cap-g-115", { opacity: 0, duration: 0.12, ease: "power2.in" }, 216.460);
+    tl.set("#cap-g-115", { opacity: 0, visibility: "hidden" }, 216.580);
+    tl.set("#cap-g-116", { visibility: "visible", opacity: 0 }, 216.460);
+    tl.to("#cap-g-116", { opacity: 1, duration: 0.12, ease: "power2.out" }, 216.500);
+    tl.to("#cap-g-116", { opacity: 0, duration: 0.12, ease: "power2.in" }, 217.790);
+    tl.set("#cap-g-116", { opacity: 0, visibility: "hidden" }, 217.910);
+    tl.set("#cap-g-117", { visibility: "visible", opacity: 0 }, 217.900);
+    tl.to("#cap-g-117", { opacity: 1, duration: 0.12, ease: "power2.out" }, 217.940);
+    tl.to("#cap-g-117", { opacity: 0, duration: 0.12, ease: "power2.in" }, 220.490);
+    tl.set("#cap-g-117", { opacity: 0, visibility: "hidden" }, 220.610);
+    tl.set("#cap-g-118", { visibility: "visible", opacity: 0 }, 220.490);
+    tl.to("#cap-g-118", { opacity: 1, duration: 0.12, ease: "power2.out" }, 220.530);
+    tl.to("#cap-g-118", { opacity: 0, duration: 0.12, ease: "power2.in" }, 222.140);
+    tl.set("#cap-g-118", { opacity: 0, visibility: "hidden" }, 222.260);
+    tl.set("#cap-g-119", { visibility: "visible", opacity: 0 }, 222.140);
+    tl.to("#cap-g-119", { opacity: 1, duration: 0.12, ease: "power2.out" }, 222.180);
+    tl.to("#cap-g-119", { opacity: 0, duration: 0.12, ease: "power2.in" }, 224.820);
+    tl.set("#cap-g-119", { opacity: 0, visibility: "hidden" }, 224.940);
+    tl.set("#cap-g-120", { visibility: "visible", opacity: 0 }, 224.860);
+    tl.to("#cap-g-120", { opacity: 1, duration: 0.12, ease: "power2.out" }, 224.900);
+    tl.to("#cap-g-120", { opacity: 0, duration: 0.12, ease: "power2.in" }, 226.520);
+    tl.set("#cap-g-120", { opacity: 0, visibility: "hidden" }, 226.640);
+    tl.set("#cap-g-121", { visibility: "visible", opacity: 0 }, 226.580);
+    tl.to("#cap-g-121", { opacity: 1, duration: 0.12, ease: "power2.out" }, 226.620);
+    tl.to("#cap-g-121", { opacity: 0, duration: 0.12, ease: "power2.in" }, 228.620);
+    tl.set("#cap-g-121", { opacity: 0, visibility: "hidden" }, 228.740);
+    tl.set("#cap-g-122", { visibility: "visible", opacity: 0 }, 228.620);
+    tl.to("#cap-g-122", { opacity: 1, duration: 0.12, ease: "power2.out" }, 228.660);
+    tl.to("#cap-g-122", { opacity: 0, duration: 0.12, ease: "power2.in" }, 230.220);
+    tl.set("#cap-g-122", { opacity: 0, visibility: "hidden" }, 230.340);
+    tl.set("#cap-g-123", { visibility: "visible", opacity: 0 }, 230.260);
+    tl.to("#cap-g-123", { opacity: 1, duration: 0.12, ease: "power2.out" }, 230.300);
+    tl.to("#cap-g-123", { opacity: 0, duration: 0.12, ease: "power2.in" }, 231.700);
+    tl.set("#cap-g-123", { opacity: 0, visibility: "hidden" }, 231.820);
+    tl.set("#cap-g-124", { visibility: "visible", opacity: 0 }, 231.740);
+    tl.to("#cap-g-124", { opacity: 1, duration: 0.12, ease: "power2.out" }, 231.780);
+    tl.to("#cap-g-124", { opacity: 0, duration: 0.12, ease: "power2.in" }, 233.280);
+    tl.set("#cap-g-124", { opacity: 0, visibility: "hidden" }, 233.400);
+    tl.set("#cap-g-125", { visibility: "visible", opacity: 0 }, 233.280);
+    tl.to("#cap-g-125", { opacity: 1, duration: 0.12, ease: "power2.out" }, 233.320);
+    tl.to("#cap-g-125", { opacity: 0, duration: 0.12, ease: "power2.in" }, 234.500);
+    tl.set("#cap-g-125", { opacity: 0, visibility: "hidden" }, 234.620);
+    tl.set("#cap-g-126", { visibility: "visible", opacity: 0 }, 234.540);
+    tl.to("#cap-g-126", { opacity: 1, duration: 0.12, ease: "power2.out" }, 234.580);
+    tl.to("#cap-g-126", { opacity: 0, duration: 0.12, ease: "power2.in" }, 235.760);
+    tl.set("#cap-g-126", { opacity: 0, visibility: "hidden" }, 235.880);
+    tl.set("#cap-g-127", { visibility: "visible", opacity: 0 }, 235.760);
+    tl.to("#cap-g-127", { opacity: 1, duration: 0.12, ease: "power2.out" }, 235.800);
+    tl.to("#cap-g-127", { opacity: 0, duration: 0.12, ease: "power2.in" }, 237.630);
+    tl.set("#cap-g-127", { opacity: 0, visibility: "hidden" }, 237.750);
+    tl.set("#cap-g-128", { visibility: "visible", opacity: 0 }, 237.630);
+    tl.to("#cap-g-128", { opacity: 1, duration: 0.12, ease: "power2.out" }, 237.670);
+    tl.to("#cap-g-128", { opacity: 0, duration: 0.12, ease: "power2.in" }, 240.970);
+    tl.set("#cap-g-128", { opacity: 0, visibility: "hidden" }, 241.090);
+    tl.set("#cap-g-129", { visibility: "visible", opacity: 0 }, 240.970);
+    tl.to("#cap-g-129", { opacity: 1, duration: 0.12, ease: "power2.out" }, 241.010);
+    tl.to("#cap-g-129", { opacity: 0, duration: 0.12, ease: "power2.in" }, 243.080);
+    tl.set("#cap-g-129", { opacity: 0, visibility: "hidden" }, 243.200);
+    tl.set("#cap-g-130", { visibility: "visible", opacity: 0 }, 243.090);
+    tl.to("#cap-g-130", { opacity: 1, duration: 0.12, ease: "power2.out" }, 243.130);
+    tl.to("#cap-g-130", { opacity: 0, duration: 0.12, ease: "power2.in" }, 244.140);
+    tl.set("#cap-g-130", { opacity: 0, visibility: "hidden" }, 244.260);
+    tl.set("#cap-g-131", { visibility: "visible", opacity: 0 }, 244.180);
+    tl.to("#cap-g-131", { opacity: 1, duration: 0.12, ease: "power2.out" }, 244.220);
+    tl.to("#cap-g-131", { opacity: 0, duration: 0.12, ease: "power2.in" }, 246.120);
+    tl.set("#cap-g-131", { opacity: 0, visibility: "hidden" }, 246.240);
+    tl.set("#cap-g-132", { visibility: "visible", opacity: 0 }, 246.120);
+    tl.to("#cap-g-132", { opacity: 1, duration: 0.12, ease: "power2.out" }, 246.160);
+    tl.to("#cap-g-132", { opacity: 0, duration: 0.12, ease: "power2.in" }, 247.860);
+    tl.set("#cap-g-132", { opacity: 0, visibility: "hidden" }, 247.980);
+    tl.set("#cap-g-133", { visibility: "visible", opacity: 0 }, 247.900);
+    tl.to("#cap-g-133", { opacity: 1, duration: 0.12, ease: "power2.out" }, 247.940);
+    tl.to("#cap-g-133", { opacity: 0, duration: 0.12, ease: "power2.in" }, 249.530);
+    tl.set("#cap-g-133", { opacity: 0, visibility: "hidden" }, 249.650);
+    tl.set("#cap-g-134", { visibility: "visible", opacity: 0 }, 249.530);
+    tl.to("#cap-g-134", { opacity: 1, duration: 0.12, ease: "power2.out" }, 249.570);
+    tl.to("#cap-g-134", { opacity: 0, duration: 0.12, ease: "power2.in" }, 252.020);
+    tl.set("#cap-g-134", { opacity: 0, visibility: "hidden" }, 252.140);
+    tl.set("#cap-g-135", { visibility: "visible", opacity: 0 }, 252.060);
+    tl.to("#cap-g-135", { opacity: 1, duration: 0.12, ease: "power2.out" }, 252.100);
+    tl.to("#cap-g-135", { opacity: 0, duration: 0.12, ease: "power2.in" }, 254.000);
+    tl.set("#cap-g-135", { opacity: 0, visibility: "hidden" }, 254.120);
+    tl.set("#cap-g-136", { visibility: "visible", opacity: 0 }, 254.000);
+    tl.to("#cap-g-136", { opacity: 1, duration: 0.12, ease: "power2.out" }, 254.040);
+    tl.to("#cap-g-136", { opacity: 0, duration: 0.12, ease: "power2.in" }, 256.130);
+    tl.set("#cap-g-136", { opacity: 0, visibility: "hidden" }, 256.250);
+    tl.set("#cap-g-137", { visibility: "visible", opacity: 0 }, 256.240);
+    tl.to("#cap-g-137", { opacity: 1, duration: 0.12, ease: "power2.out" }, 256.280);
+    tl.to("#cap-g-137", { opacity: 0, duration: 0.12, ease: "power2.in" }, 257.620);
+    tl.set("#cap-g-137", { opacity: 0, visibility: "hidden" }, 257.740);
+    tl.set("#cap-g-138", { visibility: "visible", opacity: 0 }, 257.660);
+    tl.to("#cap-g-138", { opacity: 1, duration: 0.12, ease: "power2.out" }, 257.700);
+    tl.to("#cap-g-138", { opacity: 0, duration: 0.12, ease: "power2.in" }, 259.230);
+    tl.set("#cap-g-138", { opacity: 0, visibility: "hidden" }, 259.350);
+    tl.set("#cap-g-139", { visibility: "visible", opacity: 0 }, 259.230);
+    tl.to("#cap-g-139", { opacity: 1, duration: 0.12, ease: "power2.out" }, 259.270);
+    tl.to("#cap-g-139", { opacity: 0, duration: 0.12, ease: "power2.in" }, 261.720);
+    tl.set("#cap-g-139", { opacity: 0, visibility: "hidden" }, 261.840);
+    tl.set("#cap-g-140", { visibility: "visible", opacity: 0 }, 261.760);
+    tl.to("#cap-g-140", { opacity: 1, duration: 0.12, ease: "power2.out" }, 261.800);
+    tl.to("#cap-g-140", { opacity: 0, duration: 0.12, ease: "power2.in" }, 263.300);
+    tl.set("#cap-g-140", { opacity: 0, visibility: "hidden" }, 263.420);
+    tl.set("#cap-g-141", { visibility: "visible", opacity: 0 }, 263.300);
+    tl.to("#cap-g-141", { opacity: 1, duration: 0.12, ease: "power2.out" }, 263.340);
+    tl.to("#cap-g-141", { opacity: 0, duration: 0.12, ease: "power2.in" }, 265.390);
+    tl.set("#cap-g-141", { opacity: 0, visibility: "hidden" }, 265.510);
+    tl.set("#cap-g-142", { visibility: "visible", opacity: 0 }, 265.390);
+    tl.to("#cap-g-142", { opacity: 1, duration: 0.12, ease: "power2.out" }, 265.430);
+    tl.to("#cap-g-142", { opacity: 0, duration: 0.12, ease: "power2.in" }, 267.060);
+    tl.set("#cap-g-142", { opacity: 0, visibility: "hidden" }, 267.180);
+    tl.set("#cap-g-143", { visibility: "visible", opacity: 0 }, 267.100);
+    tl.to("#cap-g-143", { opacity: 1, duration: 0.12, ease: "power2.out" }, 267.140);
+    tl.to("#cap-g-143", { opacity: 0, duration: 0.12, ease: "power2.in" }, 268.950);
+    tl.set("#cap-g-143", { opacity: 0, visibility: "hidden" }, 269.070);
+    tl.set("#cap-g-144", { visibility: "visible", opacity: 0 }, 268.950);
+    tl.to("#cap-g-144", { opacity: 1, duration: 0.12, ease: "power2.out" }, 268.990);
+    tl.to("#cap-g-144", { opacity: 0, duration: 0.12, ease: "power2.in" }, 271.510);
+    tl.set("#cap-g-144", { opacity: 0, visibility: "hidden" }, 271.630);
+    tl.set("#cap-g-145", { visibility: "visible", opacity: 0 }, 271.510);
+    tl.to("#cap-g-145", { opacity: 1, duration: 0.12, ease: "power2.out" }, 271.550);
+    tl.to("#cap-g-145", { opacity: 0, duration: 0.12, ease: "power2.in" }, 272.970);
+    tl.set("#cap-g-145", { opacity: 0, visibility: "hidden" }, 273.090);
+    tl.set("#cap-g-146", { visibility: "visible", opacity: 0 }, 272.970);
+    tl.to("#cap-g-146", { opacity: 1, duration: 0.12, ease: "power2.out" }, 273.010);
+    tl.to("#cap-g-146", { opacity: 0, duration: 0.12, ease: "power2.in" }, 274.900);
+    tl.set("#cap-g-146", { opacity: 0, visibility: "hidden" }, 275.020);
+    tl.set("#cap-g-147", { visibility: "visible", opacity: 0 }, 274.940);
+    tl.to("#cap-g-147", { opacity: 1, duration: 0.12, ease: "power2.out" }, 274.980);
+    tl.to("#cap-g-147", { opacity: 0, duration: 0.12, ease: "power2.in" }, 276.810);
+    tl.set("#cap-g-147", { opacity: 0, visibility: "hidden" }, 276.930);
+    tl.set("#cap-g-148", { visibility: "visible", opacity: 0 }, 276.810);
+    tl.to("#cap-g-148", { opacity: 1, duration: 0.12, ease: "power2.out" }, 276.850);
+    tl.to("#cap-g-148", { opacity: 0, duration: 0.12, ease: "power2.in" }, 278.470);
+    tl.set("#cap-g-148", { opacity: 0, visibility: "hidden" }, 278.590);
+    tl.set("#cap-g-149", { visibility: "visible", opacity: 0 }, 278.580);
+    tl.to("#cap-g-149", { opacity: 1, duration: 0.12, ease: "power2.out" }, 278.620);
+    tl.to("#cap-g-149", { opacity: 0, duration: 0.12, ease: "power2.in" }, 280.980);
+    tl.set("#cap-g-149", { opacity: 0, visibility: "hidden" }, 281.100);
+    tl.set("#cap-g-150", { visibility: "visible", opacity: 0 }, 281.020);
+    tl.to("#cap-g-150", { opacity: 1, duration: 0.12, ease: "power2.out" }, 281.060);
+    tl.to("#cap-g-150", { opacity: 0, duration: 0.12, ease: "power2.in" }, 283.190);
+    tl.set("#cap-g-150", { opacity: 0, visibility: "hidden" }, 283.310);
+    tl.set("#cap-g-151", { visibility: "visible", opacity: 0 }, 283.190);
+    tl.to("#cap-g-151", { opacity: 1, duration: 0.12, ease: "power2.out" }, 283.230);
+    tl.to("#cap-g-151", { opacity: 0, duration: 0.12, ease: "power2.in" }, 285.320);
+    tl.set("#cap-g-151", { opacity: 0, visibility: "hidden" }, 285.440);
+    tl.set("#cap-g-152", { visibility: "visible", opacity: 0 }, 285.320);
+    tl.to("#cap-g-152", { opacity: 1, duration: 0.12, ease: "power2.out" }, 285.360);
+    tl.to("#cap-g-152", { opacity: 0, duration: 0.12, ease: "power2.in" }, 287.270);
+    tl.set("#cap-g-152", { opacity: 0, visibility: "hidden" }, 287.390);
+    tl.set("#cap-g-153", { visibility: "visible", opacity: 0 }, 287.270);
+    tl.to("#cap-g-153", { opacity: 1, duration: 0.12, ease: "power2.out" }, 287.310);
+    tl.to("#cap-g-153", { opacity: 0, duration: 0.12, ease: "power2.in" }, 289.200);
+    tl.set("#cap-g-153", { opacity: 0, visibility: "hidden" }, 289.320);
+    tl.set("#cap-g-154", { visibility: "visible", opacity: 0 }, 289.200);
+    tl.to("#cap-g-154", { opacity: 1, duration: 0.12, ease: "power2.out" }, 289.240);
+    tl.to("#cap-g-154", { opacity: 0, duration: 0.12, ease: "power2.in" }, 291.840);
+    tl.set("#cap-g-154", { opacity: 0, visibility: "hidden" }, 291.960);
+    tl.set("#cap-g-155", { visibility: "visible", opacity: 0 }, 291.940);
+    tl.to("#cap-g-155", { opacity: 1, duration: 0.12, ease: "power2.out" }, 291.980);
+    tl.to("#cap-g-155", { opacity: 0, duration: 0.12, ease: "power2.in" }, 294.250);
+    tl.set("#cap-g-155", { opacity: 0, visibility: "hidden" }, 294.370);
+    tl.set("#cap-g-156", { visibility: "visible", opacity: 0 }, 294.360);
+    tl.to("#cap-g-156", { opacity: 1, duration: 0.12, ease: "power2.out" }, 294.400);
+    tl.to("#cap-g-156", { opacity: 0, duration: 0.12, ease: "power2.in" }, 296.730);
+    tl.set("#cap-g-156", { opacity: 0, visibility: "hidden" }, 296.850);
+    tl.set("#cap-g-157", { visibility: "visible", opacity: 0 }, 296.820);
+    tl.to("#cap-g-157", { opacity: 1, duration: 0.12, ease: "power2.out" }, 296.860);
+    tl.to("#cap-g-157", { opacity: 0, duration: 0.12, ease: "power2.in" }, 298.750);
+    tl.set("#cap-g-157", { opacity: 0, visibility: "hidden" }, 298.870);
+    tl.set("#cap-g-158", { visibility: "visible", opacity: 0 }, 298.760);
+    tl.to("#cap-g-158", { opacity: 1, duration: 0.12, ease: "power2.out" }, 298.800);
+    tl.to("#cap-g-158", { opacity: 0, duration: 0.12, ease: "power2.in" }, 300.760);
+    tl.set("#cap-g-158", { opacity: 0, visibility: "hidden" }, 300.880);
+    tl.set("#cap-g-159", { visibility: "visible", opacity: 0 }, 300.760);
+    tl.to("#cap-g-159", { opacity: 1, duration: 0.12, ease: "power2.out" }, 300.800);
+    tl.to("#cap-g-159", { opacity: 0, duration: 0.12, ease: "power2.in" }, 301.500);
+    tl.set("#cap-g-159", { opacity: 0, visibility: "hidden" }, 301.620);
+    tl.set("#cap-g-160", { visibility: "visible", opacity: 0 }, 301.540);
+    tl.to("#cap-g-160", { opacity: 1, duration: 0.12, ease: "power2.out" }, 301.580);
+    tl.to("#cap-g-160", { opacity: 0, duration: 0.12, ease: "power2.in" }, 302.980);
+    tl.set("#cap-g-160", { opacity: 0, visibility: "hidden" }, 303.100);
+    tl.set("#cap-g-161", { visibility: "visible", opacity: 0 }, 302.980);
+    tl.to("#cap-g-161", { opacity: 1, duration: 0.12, ease: "power2.out" }, 303.020);
+    tl.to("#cap-g-161", { opacity: 0, duration: 0.12, ease: "power2.in" }, 305.070);
+    tl.set("#cap-g-161", { opacity: 0, visibility: "hidden" }, 305.190);
+    tl.set("#cap-g-162", { visibility: "visible", opacity: 0 }, 305.070);
+    tl.to("#cap-g-162", { opacity: 1, duration: 0.12, ease: "power2.out" }, 305.110);
+    tl.to("#cap-g-162", { opacity: 0, duration: 0.12, ease: "power2.in" }, 306.800);
+    tl.set("#cap-g-162", { opacity: 0, visibility: "hidden" }, 306.920);
+    tl.set("#cap-g-163", { visibility: "visible", opacity: 0 }, 306.800);
+    tl.to("#cap-g-163", { opacity: 1, duration: 0.12, ease: "power2.out" }, 306.840);
+    tl.to("#cap-g-163", { opacity: 0, duration: 0.12, ease: "power2.in" }, 307.959);
+    tl.set("#cap-g-163", { opacity: 0, visibility: "hidden" }, 308.079);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

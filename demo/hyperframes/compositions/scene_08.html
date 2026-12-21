@@ -1,0 +1,195 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: "m5x7";
+  src: url("assets/fonts/m5x7.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ece6d8;
+      color: #1a241f;
+      font-family: "Inter", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 110px 140px 110px;
+      gap: 28px;
+    }
+    .close-card {
+      width: 100%;
+      max-width: 1480px;
+      background: #faf7f0;
+      border: 3px solid #b9ad94;
+      border-radius: 26px;
+      padding: 46px 56px;
+      box-shadow: 0 22px 48px rgba(26, 36, 31, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+    }
+    .close-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0f5634;
+      background: rgba(29, 138, 86, 0.14);
+      border: 1.5px solid #1d8a56;
+      padding: 6px 18px;
+      border-radius: 999px;
+    }
+    .close-title {
+      font-family: "m5x7", monospace;
+      font-size: 112px;
+      line-height: 0.85;
+      color: #1a241f;
+      letter-spacing: 0.04em;
+    }
+    .close-tagline {
+      font-size: 26px;
+      font-weight: 600;
+      color: #44544c;
+      max-width: 980px;
+    }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      width: 100%;
+      margin-top: 6px;
+    }
+    .impact-pill {
+      background: #f2ece0;
+      border: 1.5px solid #dad1be;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a241f;
+    }
+    .impact-pill span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #44544c;
+    }
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .stack-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: #1d8a56;
+      color: #faf7f0;
+    }
+    .model-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(184, 124, 24, 0.14);
+      border: 1.5px solid #b87c18;
+      color: #7a4b06;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .model-pill small {
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #44544c;
+    }
+    .row-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #617068;
+      align-self: center;
+      margin-right: 4px;
+    }
+    .links-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      color: #44544c;
+    }
+    .link-box {
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: 1.5px solid #b9ad94;
+      background: #ffffff;
+      color: #1a241f;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_08" data-width="1920" data-height="1080">
+    <div id="close-card" class="close-card">
+      <div id="close-eyebrow" class="close-eyebrow">GEMINI 4 SPRINTS · GAMING TRACK</div>
+      <div id="close-title" class="close-title">BADGE &amp; BLUFF</div>
+      <div id="close-tag" class="close-tagline">A Pokémon Town Where NPCs Gossip, Bluff, and Adapt.</div>
+
+      <div id="close-impact" class="impact-grid">
+        <div class="impact-pill">Own Perspective<span>Characters only know what they see</span></div>
+        <div class="impact-pill">Evolving Trust<span>False sources lose credibility</span></div>
+        <div class="impact-pill">Fair Game Rules<span>No character can be tricked</span></div>
+        <div class="impact-pill">Adaptive Battles<span>Reacts to your fighting style</span></div>
+      </div>
+
+      <div id="close-stack" class="stack-row">
+        <span class="row-label">Tech Stack</span>
+        <span class="stack-pill">Next.js 15</span>
+        <span class="stack-pill">Phaser 4.3</span>
+        <span class="stack-pill">Tailwind v4</span>
+        <span class="stack-pill">Zustand</span>
+        <span class="stack-pill">Docker</span>
+        <span class="stack-pill">Google Cloud Run</span>
+      </div>
+
+      <div id="close-models" class="stack-row">
+        <span class="row-label">Gemini 4 Models</span>
+        <span class="model-pill">gemini-helium<small>NPC Chat &amp; Gossip</small></span>
+        <span class="model-pill">gemini-4-neon<small>Gym Strategy &amp; Riddles</small></span>
+        <span class="model-pill">gemini-transcribe-1<small>Voice Dictation</small></span>
+      </div>
+
+      <div id="close-links" class="links-row">
+        <span class="link-box">GitHub: github.com/ameya-kawade/gemini-4-sprint-pokemon</span>
+        <span class="link-box">Live: gemini-4-sprint-game-818634335905.asia-south1.run.app</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#close-card", { opacity: 0, y: 28, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 0.15);
+    tl.fromTo("#close-impact", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.1);
+    tl.fromTo("#close-stack", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.8);
+    tl.fromTo("#close-models", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.0);
+    tl.fromTo("#close-links", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 6.2);
+    tl.to("#close-card", { y: -8, duration: 18.96, ease: "sine.inOut" }, 1.2);
+    window.__timelines["scene_08"] = tl;
+  </script>
+</template>

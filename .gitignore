@@ -14,3 +14,12 @@ out/
 # Caches
 tsconfig.tsbuildinfo
 graphify-out/cache/
+
+# Demo video
+demo/node_modules/
+demo/raw/
+demo/out/
+demo/.venv/
+demo/hyperframes/assets/clips/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/

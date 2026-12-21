@@ -6,6 +6,12 @@ Walk a pixel-art town of six epistemically isolated NPCs, bluff Rival Kai about 
 
 ![Verdant Town Overworld and Town Intelligence Sidebar](docs/screenshots/town-overworld.png)
 
+## 🎬 Demo Video
+
+[![Watch the Badge & Bluff Hackathon Demo on YouTube](https://img.youtube.com/vi/WfW3mKV_KMA/maxresdefault.jpg)](https://youtu.be/WfW3mKV_KMA)
+
+▶️ **[Watch the full demo on YouTube](https://youtu.be/WfW3mKV_KMA)** · 🌐 **[Play live on Google Cloud Run](https://gemini-4-sprint-game-818634335905.asia-south1.run.app/)**
+
 ---
 
 ## Table of Contents

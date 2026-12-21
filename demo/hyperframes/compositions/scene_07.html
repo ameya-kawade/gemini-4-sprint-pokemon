@@ -1,0 +1,236 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: "m5x7";
+  src: url("assets/fonts/m5x7.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ece6d8;
+      color: #1a241f;
+      font-family: "Inter", sans-serif;
+      padding: 58px 86px 136px 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .arch-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid #b9ad94;
+      padding-bottom: 14px;
+    }
+    .arch-title {
+      font-family: "m5x7", monospace;
+      font-size: 62px;
+      line-height: 0.9;
+      color: #1a241f;
+      letter-spacing: 0.03em;
+    }
+    .arch-kicker {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f5634;
+      background: rgba(29, 138, 86, 0.14);
+      border: 1.5px solid #1d8a56;
+      border-radius: 10px;
+      padding: 6px 16px;
+    }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+    }
+    .arch-card {
+      background: #faf7f0;
+      border: 2px solid #b9ad94;
+      border-radius: 18px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 26px rgba(26, 36, 31, 0.12);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-title {
+      font-family: "m5x7", monospace;
+      font-size: 40px;
+      line-height: 0.95;
+      color: #1a241f;
+    }
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .tag-green { background: rgba(29, 138, 86, 0.14); color: #0f5634; }
+    .tag-brass { background: rgba(184, 124, 24, 0.16); color: #7a4b06; }
+    .tag-red { background: rgba(201, 59, 43, 0.14); color: #8f2116; }
+    .tag-teal { background: rgba(39, 120, 130, 0.14); color: #17525a; }
+    .model-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #f2ece0;
+      border: 1.5px solid #dad1be;
+      border-radius: 10px;
+      font-size: 17px;
+      color: #1a241f;
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .pipe-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .pipe-node {
+      flex: 1;
+      text-align: center;
+      padding: 14px 8px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid #b9ad94;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a241f;
+    }
+    .pipe-node span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #44544c;
+    }
+    .pipe-arrow {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1d8a56;
+    }
+    .formula-box {
+      background: #ffffff;
+      border: 2px solid #b87c18;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a241f;
+      text-align: center;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: #f2ece0;
+      border: 1.5px solid #b9ad94;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a241f;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_07" data-width="1920" data-height="1080">
+    <div id="arch-hdr" class="arch-header">
+      <div class="arch-title">HOW BADGE &amp; BLUFF WORKS</div>
+      <div class="arch-kicker">GEMINI 4 · FAIR RULES · GOOGLE CLOUD RUN</div>
+    </div>
+
+    <div class="arch-grid">
+      <div id="arch-c1" class="arch-card">
+        <div class="card-head">
+          <div class="card-title">1. RIGHT GEMINI MODEL FOR EACH JOB</div>
+          <span class="tag tag-green">FAST + SMART + VOICE</span>
+        </div>
+        <div class="model-row"><span class="mono">Everyday Chat &amp; Gossip</span><span>Fast Gemini responses for lively town talk</span></div>
+        <div class="model-row"><span class="mono">Gym Plans &amp; Riddles</span><span>Deeper reasoning for Astra &amp; Sage Orin</span></div>
+        <div class="model-row"><span class="mono">Voice Input</span><span>Speak directly to any character in town</span></div>
+        <div class="model-row"><span class="mono">Built-In Backup</span><span>Stays smooth and playable even offline</span></div>
+      </div>
+
+      <div id="arch-c2" class="arch-card">
+        <div class="card-head">
+          <div class="card-title">2. FAIR RULES &amp; PRIVATE SECRETS</div>
+          <span class="tag tag-red">AUTOMATIC CHECKS</span>
+        </div>
+        <div class="pipe-steps">
+          <div class="pipe-node">Private View<span>Only sees own world</span></div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-node">Understands Intent<span>Chat vs. Action</span></div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-node">Rule Check<span>Protects gold &amp; badges</span></div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-node">Safe Update<span>Live audit feed</span></div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Only Prof. Cedar sees your squad</span>
+          <span class="pill">Fair 50% shop buybacks</span>
+          <span class="pill">Cannot skip Gym rules</span>
+        </div>
+      </div>
+
+      <div id="arch-c3" class="arch-card">
+        <div class="card-head">
+          <div class="card-title">3. EVOLVING TRUST &amp; ADAPTIVE BATTLES</div>
+          <span class="tag tag-brass">PLAN A &rarr; PLAN B</span>
+        </div>
+        <div class="formula-box">Rumors + Shop Trends + Practice Habits &rarr; Live Battle Strategy</div>
+        <div class="pill-row">
+          <span class="pill">Astra trusts Milo over Kai</span>
+          <span class="pill">False tips lower source trust</span>
+          <span class="pill">Adapts to your fighting style</span>
+          <span class="pill">Mid-battle Plan B pivot</span>
+        </div>
+      </div>
+
+      <div id="arch-c4" class="arch-card">
+        <div class="card-head">
+          <div class="card-title">4. LIVE ON GOOGLE CLOUD RUN</div>
+          <span class="tag tag-teal">PRODUCTION READY</span>
+        </div>
+        <div class="model-row"><span class="mono">Lightweight Container</span><span>Fast Next.js 15 + Phaser 4.3 web app</span></div>
+        <div class="model-row"><span class="mono">Always Ready</span><span>Automatic health checks &amp; scaling</span></div>
+        <div class="model-row"><span class="mono">Play in Browser</span><span>No installs needed — jump right in</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#arch-hdr", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+    tl.fromTo("#arch-c1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.4);
+    tl.fromTo("#arch-c2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.2);
+    tl.fromTo("#arch-c3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 7.4);
+    tl.fromTo("#arch-c4", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 10.6);
+    // Subtle continuous life so no 3s static hold
+    tl.to("#arch-c1", { scale: 1.015, duration: 2.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.2);
+    tl.to("#arch-c2", { scale: 1.015, duration: 2.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 7.0);
+    tl.to("#arch-c3", { scale: 1.015, duration: 2.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 12.2);
+    tl.to("#arch-c4", { scale: 1.015, duration: 2.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 16.5);
+    tl.to("#root", { opacity: 0.98, duration: 35.649, ease: "none" }, 0);
+    window.__timelines["scene_07"] = tl;
+  </script>
+</template>

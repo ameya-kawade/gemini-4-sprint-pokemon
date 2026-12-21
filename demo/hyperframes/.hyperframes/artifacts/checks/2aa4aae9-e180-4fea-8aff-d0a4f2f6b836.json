@@ -1,0 +1,1444 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 16,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 439 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_01-stage\" for scale, x, y between 2.44s and 3.44s.",
+        "selector": "#scene_01-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_01-stage\" for scale, x, y between 9.14s and 10.14s.",
+        "selector": "#scene_01-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_01-stage\" for scale, x, y between 15.85s and 16.85s.",
+        "selector": "#scene_01-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_02-stage\" for scale, x, y between 2.47s and 3.37s.",
+        "selector": "#scene_02-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_02-stage\" for scale, x, y between 9.90s and 10.80s.",
+        "selector": "#scene_02-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_03-stage\" for scale, x, y between 3.58s and 4.48s.",
+        "selector": "#scene_03-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_03-stage\" for scale, x, y between 13.52s and 14.42s.",
+        "selector": "#scene_03-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_04-stage\" for scale, x, y between 3.45s and 4.35s.",
+        "selector": "#scene_04-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_04-stage\" for scale, x, y between 12.46s and 13.36s.",
+        "selector": "#scene_04-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_05-stage\" for scale, x, y between 3.23s and 4.13s.",
+        "selector": "#scene_05-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_05-stage\" for scale, x, y between 10.75s and 11.65s.",
+        "selector": "#scene_05-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_05-stage\" for scale, x, y between 19.36s and 20.26s.",
+        "selector": "#scene_05-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_06-stage\" for scale, x, y between 4.65s and 5.55s.",
+        "selector": "#scene_06-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_06-stage\" for scale, x, y between 12.91s and 13.81s.",
+        "selector": "#scene_06-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#scene_06-stage\" for scale, x, y between 20.14s and 21.04s.",
+        "selector": "#scene_06-stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ameyakawade/Projects/gemini_sprint_4/demo/hyperframes/compositions/scene_06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      }
+    ],
+    "filesScanned": 10
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 6,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 9.479,
+        "selector": "#scene_01-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -31.11,
+          "top": -17.63,
+          "right": 1939.96,
+          "bottom": 1091.1,
+          "width": 1971.07,
+          "height": 1108.73
+        },
+        "containerSelector": "#scene_01 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 31.11,
+          "right": 19.96,
+          "top": 17.63,
+          "bottom": 11.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_01.html",
+        "bbox": {
+          "x": -31.11,
+          "y": -17.63,
+          "width": 1971.07,
+          "height": 1108.73
+        },
+        "firstSeen": 9.479,
+        "lastSeen": 9.479,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.479
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 28.438,
+        "selector": "#scene_02-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -18.91,
+          "top": -16.54,
+          "right": 1938.91,
+          "bottom": 1084.73,
+          "width": 1957.82,
+          "height": 1101.28
+        },
+        "containerSelector": "#scene_02 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 18.91,
+          "right": 18.91,
+          "top": 16.54,
+          "bottom": 4.73
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_02.html",
+        "bbox": {
+          "x": -18.91,
+          "y": -16.54,
+          "width": 1957.82,
+          "height": 1101.28
+        },
+        "firstSeen": 28.438,
+        "lastSeen": 28.438,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.438
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 47.397,
+        "selector": "#scene_03-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -20.35,
+          "top": -17.82,
+          "right": 1940.35,
+          "bottom": 1085.08,
+          "width": 1960.7,
+          "height": 1102.9
+        },
+        "containerSelector": "#scene_03 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 20.35,
+          "right": 20.35,
+          "top": 17.82,
+          "bottom": 5.08
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_03.html",
+        "bbox": {
+          "x": -20.35,
+          "y": -17.82,
+          "width": 1960.7,
+          "height": 1102.9
+        },
+        "firstSeen": 47.397,
+        "lastSeen": 47.397,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.397
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 66.355,
+        "selector": "#scene_04-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -19.3,
+          "top": -16.88,
+          "right": 1939.3,
+          "bottom": 1084.82,
+          "width": 1958.59,
+          "height": 1101.71
+        },
+        "containerSelector": "#scene_04 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 19.3,
+          "right": 19.3,
+          "top": 16.88,
+          "bottom": 4.82
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_04.html",
+        "bbox": {
+          "x": -19.3,
+          "y": -16.88,
+          "width": 1958.59,
+          "height": 1101.71
+        },
+        "firstSeen": 66.355,
+        "lastSeen": 66.355,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          66.355
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 85.314,
+        "selector": "#scene_05-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -13.44,
+          "top": -11.77,
+          "right": 1933.44,
+          "bottom": 1083.35,
+          "width": 1946.88,
+          "height": 1095.12
+        },
+        "containerSelector": "#scene_05 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 13.44,
+          "right": 13.44,
+          "top": 11.77,
+          "bottom": 3.35
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_05.html",
+        "bbox": {
+          "x": -13.44,
+          "y": -11.77,
+          "width": 1946.88,
+          "height": 1095.12
+        },
+        "firstSeen": 85.314,
+        "lastSeen": 85.314,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          85.314
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 104.273,
+        "selector": "#scene_06-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2.21,
+          "top": -1.95,
+          "right": 1922.21,
+          "bottom": 1080.54,
+          "width": 1924.42,
+          "height": 1082.48
+        },
+        "containerSelector": "#scene_06 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 2.21,
+          "right": 2.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_06.html",
+        "bbox": {
+          "x": -2.21,
+          "y": -1.95,
+          "width": 1924.42,
+          "height": 1082.48
+        },
+        "firstSeen": 104.273,
+        "lastSeen": 123.231,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          104.273,
+          123.231
+        ]
+      }
+    ],
+    "duration": 170.628,
+    "samples": [
+      9.479,
+      28.438,
+      47.397,
+      66.355,
+      85.314,
+      104.273,
+      123.231,
+      142.19,
+      161.149,
+      170.595
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 21,
+      "faces": 1
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.07:1; WCAG AA requires 4.5:1.",
+        "text": "Next.js 15",
+        "fg": "rgb(250,247,240)",
+        "bg": "rgb(29,138,86)",
+        "ratio": 4.07,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(11,11,10)",
+        "large": false,
+        "selector": "#close-stack > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_08.html",
+        "bbox": {
+          "x": 575.984375,
+          "y": 622.651123046875,
+          "width": 96,
+          "height": 21
+        },
+        "time": 161.149,
+        "times": [
+          161.149
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.07:1; WCAG AA requires 4.5:1.",
+        "text": "Phaser 4.3",
+        "fg": "rgb(250,247,240)",
+        "bg": "rgb(29,138,86)",
+        "ratio": 4.07,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(11,11,10)",
+        "large": false,
+        "selector": "#close-stack > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_08.html",
+        "bbox": {
+          "x": 719.984375,
+          "y": 622.651123046875,
+          "width": 96,
+          "height": 21
+        },
+        "time": 161.149,
+        "times": [
+          161.149
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.07:1; WCAG AA requires 4.5:1.",
+        "text": "Tailwind v4",
+        "fg": "rgb(250,247,240)",
+        "bg": "rgb(29,138,86)",
+        "ratio": 4.07,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(11,11,10)",
+        "large": false,
+        "selector": "#close-stack > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_08.html",
+        "bbox": {
+          "x": 863.984375,
+          "y": 622.651123046875,
+          "width": 105.609375,
+          "height": 21
+        },
+        "time": 161.149,
+        "times": [
+          161.149
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.07:1; WCAG AA requires 4.5:1.",
+        "text": "Zustand",
+        "fg": "rgb(250,247,240)",
+        "bg": "rgb(29,138,86)",
+        "ratio": 4.07,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(11,11,10)",
+        "large": false,
+        "selector": "#close-stack > span:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_08.html",
+        "bbox": {
+          "x": 1017.59375,
+          "y": 622.651123046875,
+          "width": 67.203125,
+          "height": 21
+        },
+        "time": 161.149,
+        "times": [
+          161.149
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.07:1; WCAG AA requires 4.5:1.",
+        "text": "Gemini 4",
+        "fg": "rgb(250,247,240)",
+        "bg": "rgb(29,138,86)",
+        "ratio": 4.07,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(11,11,10)",
+        "large": false,
+        "selector": "#close-stack > span:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_08.html",
+        "bbox": {
+          "x": 1132.796875,
+          "y": 622.651123046875,
+          "width": 76.8125,
+          "height": 21
+        },
+        "time": 161.149,
+        "times": [
+          161.149
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.07:1; WCAG AA requires 4.5:1.",
+        "text": "Cloud Run",
+        "fg": "rgb(250,247,240)",
+        "bg": "rgb(29,138,86)",
+        "ratio": 4.07,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(11,11,10)",
+        "large": false,
+        "selector": "#close-stack > span:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_08.html",
+        "bbox": {
+          "x": 1257.609375,
+          "y": 622.651123046875,
+          "width": 86.40625,
+          "height": 21
+        },
+        "time": 161.149,
+        "times": [
+          161.149
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      9.479,
+      47.397,
+      85.314,
+      123.231,
+      161.149
+    ],
+    "checked": 32,
+    "passed": 26
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Traditional vs. Living Town · Phaser 4.3\" renders at 16 px for 19.65 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Traditional vs. Living Town · Phaser 4.3",
+        "selector": "#scene_01-callout > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_01.html",
+        "bbox": {
+          "x": 383.27,
+          "y": 906.91,
+          "width": 301.75,
+          "height": 20
+        },
+        "time": 0.57,
+        "times": [
+          0.57
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 19.655,
+        "elements": [
+          {
+            "selector": "#scene_01-callout > span:nth-of-type(3)",
+            "text": "Traditional vs. Living Town · Phaser 4.3",
+            "fontPx": 16,
+            "time": 0.57,
+            "seconds": 19.655
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"16 Gen 3 Species · Exclusive Lab Context\" renders at 16 px for 15.95 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "16 Gen 3 Species · Exclusive Lab Context",
+        "selector": "#scene_02-callout > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_02.html",
+        "bbox": {
+          "x": 451.95,
+          "y": 907.57,
+          "width": 315.8,
+          "height": 20
+        },
+        "time": 20.794,
+        "times": [
+          20.794
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 15.952,
+        "elements": [
+          {
+            "selector": "#scene_02-callout > span:nth-of-type(3)",
+            "text": "16 Gen 3 Species · Exclusive Lab Context",
+            "fontPx": 16,
+            "time": 20.794,
+            "seconds": 15.952
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"gemini-transcribe-1 · Intent Gate · [BLOCKED]\" renders at 16 px for 19.37 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "gemini-transcribe-1 · Intent Gate · [BLOCKED]",
+        "selector": "#scene_03-callout > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_03.html",
+        "bbox": {
+          "x": 557.94,
+          "y": 907.12,
+          "width": 351.47,
+          "height": 20
+        },
+        "time": 37.316,
+        "times": [
+          37.316
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 19.37,
+        "elements": [
+          {
+            "selector": "#scene_03-callout > span:nth-of-type(3)",
+            "text": "gemini-transcribe-1 · Intent Gate · [BLOCKED]",
+            "fontPx": 16,
+            "time": 37.316,
+            "seconds": 19.37
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"13-Type Bluffs · Spars · Gemini 4 Neon Riddles\" renders at 16 px for 18.52 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "13-Type Bluffs · Spars · Gemini 4 Neon Riddles",
+        "selector": "#scene_04-callout > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_04.html",
+        "bbox": {
+          "x": 456.61,
+          "y": 906.94,
+          "width": 356.56,
+          "height": 20
+        },
+        "time": 57.256,
+        "times": [
+          57.256
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 18.516,
+        "elements": [
+          {
+            "selector": "#scene_04-callout > span:nth-of-type(3)",
+            "text": "13-Type Bluffs · Spars · Gemini 4 Neon Riddles",
+            "fontPx": 16,
+            "time": 57.256,
+            "seconds": 18.516
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"+40% Surge · 50% Buyback · Plan A / Plan B\" renders at 16 px for 26.49 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "+40% Surge · 50% Buyback · Plan A / Plan B",
+        "selector": "#scene_05-callout > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_05.html",
+        "bbox": {
+          "x": 508.75,
+          "y": 907.33,
+          "width": 343.42,
+          "height": 20
+        },
+        "time": 76.341,
+        "times": [
+          76.341
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 26.492,
+        "elements": [
+          {
+            "selector": "#scene_05-callout > span:nth-of-type(3)",
+            "text": "+40% Surge · 50% Buyback · Plan A / Plan B",
+            "fontPx": 16,
+            "time": 76.341,
+            "seconds": 26.492
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"14-Type Combat · Softmax Bars · Verdant Badge\" renders at 16 px for 25.35 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "14-Type Combat · Softmax Bars · Verdant Badge",
+        "selector": "#scene_06-callout > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_06.html",
+        "bbox": {
+          "x": 473.23,
+          "y": 912.37,
+          "width": 370.4,
+          "height": 20
+        },
+        "time": 103.117,
+        "times": [
+          103.117
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 25.353,
+        "elements": [
+          {
+            "selector": "#scene_06-callout > span:nth-of-type(3)",
+            "text": "14-Type Combat · Softmax Bars · Verdant Badge",
+            "fontPx": 16,
+            "time": 103.117,
+            "seconds": 25.353
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 35 text elements stay under it for 0.5 s or more, the smallest \"npcContextBuilder\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "npcContextBuilder",
+        "selector": "div.pipe-steps > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_07.html",
+        "bbox": {
+          "x": 1029,
+          "y": 277.13,
+          "width": 115.73,
+          "height": 16
+        },
+        "time": 135.021,
+        "times": [
+          129.039,
+          129.324,
+          129.324,
+          129.324,
+          129.324,
+          129.324,
+          129.324,
+          129.324,
+          129.324,
+          129.324,
+          135.021,
+          135.021,
+          135.021,
+          135.021,
+          135.021,
+          135.021,
+          135.021,
+          135.021,
+          135.021,
+          135.021,
+          135.021,
+          135.021,
+          140.433,
+          140.433,
+          140.433,
+          140.433,
+          140.433,
+          140.433,
+          144.706,
+          144.706,
+          144.706,
+          144.706,
+          144.706,
+          144.706,
+          144.706
+        ],
+        "fontPx": 13,
+        "floorPx": 28,
+        "seconds": 18.516,
+        "elements": [
+          {
+            "selector": "div.pipe-steps > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "npcContextBuilder",
+            "fontPx": 13,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "div.pipe-steps > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Chat / Clarify / Act",
+            "fontPx": 13,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "div.pipe-steps > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Clamp [-15,+15]",
+            "fontPx": 13,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "div.pipe-steps > div:nth-of-type(7) > span:nth-of-type(1)",
+            "text": "Pure State Diff",
+            "fontPx": 13,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "span.tag.tag-green",
+            "text": "3 TIERS + FALLBACK",
+            "fontPx": 14,
+            "time": 129.324,
+            "seconds": 24.213
+          },
+          {
+            "selector": "span.tag.tag-red",
+            "text": "ZERO HALLUCINATIONS",
+            "fontPx": 14,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "span.tag.tag-brass",
+            "text": "PLAN A → PLAN B",
+            "fontPx": 14,
+            "time": 140.433,
+            "seconds": 13.104
+          },
+          {
+            "selector": "span.tag.tag-teal",
+            "text": "ALPINE DOCKER",
+            "fontPx": 14,
+            "time": 144.706,
+            "seconds": 8.831
+          },
+          {
+            "selector": "div.pipe-steps > div:nth-of-type(1)",
+            "text": "Context",
+            "fontPx": 15,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "div.pipe-steps > div:nth-of-type(3)",
+            "text": "Intent Gate",
+            "fontPx": 15,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "div.pipe-steps > div:nth-of-type(5)",
+            "text": "Guardrails",
+            "fontPx": 15,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "div.pipe-steps > div:nth-of-type(7)",
+            "text": "Executor",
+            "fontPx": 15,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "#arch-c2 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "secretLabSquad: Cedar-only",
+            "fontPx": 15,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "#arch-c2 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "50% Anti-Arbitrage Buyback",
+            "fontPx": 15,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "#arch-c2 > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Live [BLOCKED] Audit Log",
+            "fontPx": 15,
+            "time": 135.021,
+            "seconds": 18.516
+          },
+          {
+            "selector": "#arch-c3 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "tau = 0.55 (Kai) → 0.22 (Astra)",
+            "fontPx": 15,
+            "time": 140.433,
+            "seconds": 13.104
+          },
+          {
+            "selector": "#arch-c3 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "6 EMA Battle Archetypes",
+            "fontPx": 15,
+            "time": 140.433,
+            "seconds": 13.104
+          },
+          {
+            "selector": "#arch-c3 > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Mid-Battle Bluff Pivot",
+            "fontPx": 15,
+            "time": 140.433,
+            "seconds": 13.104
+          },
+          {
+            "selector": "#arch-c3 > div:nth-of-type(3) > span:nth-of-type(4)",
+            "text": "7-Edge Distortion Graph",
+            "fontPx": 15,
+            "time": 140.433,
+            "seconds": 13.104
+          },
+          {
+            "selector": "#arch-c1 > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "gemini-helium",
+            "fontPx": 16,
+            "time": 129.324,
+            "seconds": 24.213
+          },
+          {
+            "selector": "#arch-c1 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "gemini-4-neon",
+            "fontPx": 16,
+            "time": 129.324,
+            "seconds": 24.213
+          },
+          {
+            "selector": "#arch-c1 > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "gemini-transcribe-1",
+            "fontPx": 16,
+            "time": 129.324,
+            "seconds": 24.213
+          },
+          {
+            "selector": "#arch-c1 > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Groq + Offline Mock",
+            "fontPx": 16,
+            "time": 129.324,
+            "seconds": 24.213
+          },
+          {
+            "selector": "#arch-c4 > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Dockerfile",
+            "fontPx": 16,
+            "time": 144.706,
+            "seconds": 8.831
+          },
+          {
+            "selector": "#arch-c4 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "GET /api/health",
+            "fontPx": 16,
+            "time": 144.706,
+            "seconds": 8.831
+          },
+          {
+            "selector": "#arch-c4 > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "cloudbuild.yaml",
+            "fontPx": 16,
+            "time": 144.706,
+            "seconds": 8.831
+          },
+          {
+            "selector": "#arch-c1 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Fast Gossip (MINIMAL) · Dialogue (LOW)",
+            "fontPx": 17,
+            "time": 129.324,
+            "seconds": 24.213
+          },
+          {
+            "selector": "#arch-c1 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Dual-Plan Strategy & 4-Part Riddles",
+            "fontPx": 17,
+            "time": 129.324,
+            "seconds": 24.213
+          },
+          {
+            "selector": "#arch-c1 > div:nth-of-type(4) > span:nth-of-type(2)",
+            "text": "Multimodal Voice Dictation (v1beta)",
+            "fontPx": 17,
+            "time": 129.324,
+            "seconds": 24.213
+          },
+          {
+            "selector": "#arch-c1 > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "gpt-oss-20b · whisper-large-v3-turbo",
+            "fontPx": 17,
+            "time": 129.324,
+            "seconds": 24.213
+          },
+          {
+            "selector": "div.formula-box",
+            "text": "P(a_i) = exp((U(a_i) - max U) / tau) / sum_k exp((U(a_k) - max U) / tau)",
+            "fontPx": 17,
+            "time": 140.433,
+            "seconds": 13.104
+          },
+          {
+            "selector": "#arch-c4 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "3-stage node:22-alpine Next.js standalone",
+            "fontPx": 17,
+            "time": 144.706,
+            "seconds": 8.831
+          },
+          {
+            "selector": "#arch-c4 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Live provider readiness & container probe",
+            "fontPx": 17,
+            "time": 144.706,
+            "seconds": 8.831
+          },
+          {
+            "selector": "#arch-c4 > div:nth-of-type(4) > span:nth-of-type(2)",
+            "text": "Artifact Registry + Cloud Run + Secret Manager",
+            "fontPx": 17,
+            "time": 144.706,
+            "seconds": 8.831
+          },
+          {
+            "selector": "div.arch-kicker",
+            "text": "GEMINI 4 · DETERMINISTIC SAFETY · CLOUD RUN",
+            "fontPx": 20,
+            "time": 129.039,
+            "seconds": 24.498
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 18 text elements stay under it for 0.5 s or more, the smallest \"Scoped multi-agent boundaries\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Scoped multi-agent boundaries",
+        "selector": "#close-impact > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene_08.html",
+        "bbox": {
+          "x": 345.88,
+          "y": 564.52,
+          "width": 196.25,
+          "height": 16
+        },
+        "time": 154.676,
+        "times": [
+          153.822,
+          153.822,
+          154.676,
+          154.676,
+          154.676,
+          154.676,
+          154.676,
+          154.676,
+          154.676,
+          154.676,
+          158.094,
+          158.094,
+          158.094,
+          158.094,
+          158.094,
+          158.094,
+          160.088,
+          160.088
+        ],
+        "fontPx": 13,
+        "floorPx": 28,
+        "seconds": 15.952,
+        "elements": [
+          {
+            "selector": "#close-impact > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Scoped multi-agent boundaries",
+            "fontPx": 13,
+            "time": 154.676,
+            "seconds": 15.952
+          },
+          {
+            "selector": "#close-impact > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Full-sentence tool routing",
+            "fontPx": 13,
+            "time": 154.676,
+            "seconds": 15.952
+          },
+          {
+            "selector": "#close-impact > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Deterministic rule safety",
+            "fontPx": 13,
+            "time": 154.676,
+            "seconds": 15.952
+          },
+          {
+            "selector": "#close-impact > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "Interpretable live decisions",
+            "fontPx": 13,
+            "time": 154.676,
+            "seconds": 15.952
+          },
+          {
+            "selector": "#close-eyebrow",
+            "text": "GEMINI 4 SPRINTS · GAMING TRACK",
+            "fontPx": 15.94,
+            "time": 153.822,
+            "seconds": 16.806
+          },
+          {
+            "selector": "#close-impact > div:nth-of-type(1)",
+            "text": "Zero-Leak Context",
+            "fontPx": 16,
+            "time": 154.676,
+            "seconds": 15.952
+          },
+          {
+            "selector": "#close-impact > div:nth-of-type(2)",
+            "text": "Intent Gating",
+            "fontPx": 16,
+            "time": 154.676,
+            "seconds": 15.952
+          },
+          {
+            "selector": "#close-impact > div:nth-of-type(3)",
+            "text": "Guardrail Engine",
+            "fontPx": 16,
+            "time": 154.676,
+            "seconds": 15.952
+          },
+          {
+            "selector": "#close-impact > div:nth-of-type(4)",
+            "text": "Softmax AI",
+            "fontPx": 16,
+            "time": 154.676,
+            "seconds": 15.952
+          },
+          {
+            "selector": "#close-stack > span:nth-of-type(1)",
+            "text": "Next.js 15",
+            "fontPx": 16,
+            "time": 158.094,
+            "seconds": 12.534
+          },
+          {
+            "selector": "#close-stack > span:nth-of-type(2)",
+            "text": "Phaser 4.3",
+            "fontPx": 16,
+            "time": 158.094,
+            "seconds": 12.534
+          },
+          {
+            "selector": "#close-stack > span:nth-of-type(3)",
+            "text": "Tailwind v4",
+            "fontPx": 16,
+            "time": 158.094,
+            "seconds": 12.534
+          },
+          {
+            "selector": "#close-stack > span:nth-of-type(4)",
+            "text": "Zustand",
+            "fontPx": 16,
+            "time": 158.094,
+            "seconds": 12.534
+          },
+          {
+            "selector": "#close-stack > span:nth-of-type(5)",
+            "text": "Gemini 4",
+            "fontPx": 16,
+            "time": 158.094,
+            "seconds": 12.534
+          },
+          {
+            "selector": "#close-stack > span:nth-of-type(6)",
+            "text": "Cloud Run",
+            "fontPx": 16,
+            "time": 158.094,
+            "seconds": 12.534
+          },
+          {
+            "selector": "#close-links > span:nth-of-type(1)",
+            "text": "GitHub: github.com/<your-org>/badge-and-bluff",
+            "fontPx": 16,
+            "time": 160.088,
+            "seconds": 10.54
+          },
+          {
+            "selector": "#close-links > span:nth-of-type(2)",
+            "text": "Live Demo: https://badge-and-bluff-<hash>.a.run.app",
+            "fontPx": 16,
+            "time": 160.088,
+            "seconds": 10.54
+          },
+          {
+            "selector": "#close-tag",
+            "text": "A Pokémon Town Where NPCs Gossip, Bluff, and Adapt.",
+            "fontPx": 25.9,
+            "time": 153.822,
+            "seconds": 16.806
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.2849999999999966,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

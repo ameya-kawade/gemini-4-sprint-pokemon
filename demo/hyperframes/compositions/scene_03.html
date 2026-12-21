@@ -1,0 +1,105 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: "m5x7";
+  src: url("assets/fonts/m5x7.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ece6d8;
+      font-family: "Inter", sans-serif;
+    }
+    #scene_03-stage {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: center center;
+    }
+    #scene_03-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: contain;
+    }
+    #scene_03-callout-wrap {
+      position: absolute;
+      left: 64px;
+      bottom: 132px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    #scene_03-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: #faf7f0;
+      border: 2px solid #b9ad94;
+      box-shadow: 0 12px 28px rgba(26, 36, 31, 0.24);
+    }
+    .badge-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #1d8a56;
+      flex-shrink: 0;
+    }
+    .badge-title {
+      font-family: "m5x7", monospace;
+      font-size: 38px;
+      line-height: 0.9;
+      letter-spacing: 0.03em;
+      color: #1a241f;
+    }
+    .badge-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #44544c;
+      border-left: 1.5px solid #dad1be;
+      padding-left: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_03" data-width="1920" data-height="1080">
+    <div id="scene_03-stage">
+      <video
+        id="scene_03-video"
+        class="clip"
+        src="assets/clips/scene_03.mp4"
+        data-start="0"
+        data-duration="36.097"
+        data-track-index="0"
+        muted
+        playsinline
+      ></video>
+    </div>
+    <div id="scene_03-callout-wrap" data-layout-allow-overlap="true">
+      <div id="scene_03-callout">
+        <span class="badge-dot"></span>
+        <span class="badge-title">Voice, Natural Chat &amp; Safety</span>
+        <span class="badge-sub">Voice Input · Natural Chat · Live Rule Checks</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#scene_03-stage", { scale: 1.0, x: 0, y: 0 }, { scale: 1.04, x: 0, y: -12, duration: 36.097, ease: "none" }, 0);
+    tl.to("#scene_03-stage", { scale: 1.22, x: 120, y: -60, duration: 0.90, ease: "power2.inOut", overwrite: "auto" }, 6.50);
+      tl.to("#scene_03-stage", { scale: 1.28, x: -240, y: 50, duration: 0.90, ease: "power2.inOut", overwrite: "auto" }, 24.55);
+    tl.fromTo("#scene_03-callout", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.25);
+    tl.to("#scene_03-callout", { opacity: 0, y: 12, duration: 0.28, ease: "power2.in" }, 35.747);
+    tl.to("#scene_03-stage", { opacity: 0.94, duration: 0.25 }, 35.747);
+    window.__timelines["scene_03"] = tl;
+  </script>
+</template>
