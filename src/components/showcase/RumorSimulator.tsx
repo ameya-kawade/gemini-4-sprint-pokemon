@@ -4,7 +4,13 @@ import { memo, useCallback, useRef, useState } from "react";
 import NpcSprite from "@/components/showcase/NpcSprite";
 
 type SignalMode = "bluff" | "scouting";
-type BluffElement = "Fire" | "Water" | "Grass" | "Electric";
+type BluffElement =
+  | "Fire"
+  | "Water"
+  | "Grass"
+  | "Electric"
+  | "Ghost"
+  | "Dragon";
 type ScoutingArchetype = "POTION_STALLER" | "HYPER_AGGRO" | "TACTICAL_PIVOT";
 
 interface SpriteRef {
@@ -162,23 +168,23 @@ const BLUFF_OUTCOMES: Record<BluffElement, SimulationOutcome> = {
     sourceBadge: "DIALOGUE_BLUFF",
     sourceNote: "Spreads Electric threat note through Town Square.",
     mayaDelta: "+40%",
-    mayaItem: "Grass Charm",
+    mayaItem: "Water Charm",
     mayaPriceFrom: "150G",
     mayaPriceTo: "210G",
-    mayaReason: "Counter-charm spiked on Electric rumor.",
+    mayaReason: "Counter-charm spiked on Ground counter.",
     mayaTone: "brass",
     cedarVerdict: "BLUFF DETECTED",
     cedarTone: "cinnabar",
     cedarNote: "Lab holds no Electric ace. Town remains uninformed.",
     planAName: "Ground Wall",
-    planARole: "Blunts Electric burst with immunities.",
+    planARole: "Nullifies Electric with Ground immunity.",
     planALead: {
-      name: "Venusaur",
-      src: "/assets/pokemon/grass/venusaur/front.png",
-    },
-    planAAce: {
       name: "Rhydon",
       src: "/assets/pokemon/rock/rhydon/front.png",
+    },
+    planAAce: {
+      name: "Venusaur",
+      src: "/assets/pokemon/grass/venusaur/front.png",
     },
     planATemp: "0.21",
     planAFocus: "PHYSICAL_WALL",
@@ -189,6 +195,80 @@ const BLUFF_OUTCOMES: Record<BluffElement, SimulationOutcome> = {
     },
     planBTemp: "0.34",
     switchTrigger: "Pivot if player baits Electric rumor with a Water/Ice opener.",
+  },
+  Ghost: {
+    id: "Ghost",
+    label: "Ghost",
+    playerPrompt: "\"My strategy is to sweep with Gengar and Ghost moves.\"",
+    sourceName: "Rival Kai",
+    sourceSprite: "/assets/sprites/npc-kai.png",
+    sourceBadge: "DIALOGUE_BLUFF",
+    sourceNote: "Catches Gengar name & Ghost claim; spreads it quietly.",
+    mayaDelta: "+40%",
+    mayaItem: "Grass Charm",
+    mayaPriceFrom: "150G",
+    mayaPriceTo: "210G",
+    mayaReason: "Counter-charm spiked on Ghost rumor.",
+    mayaTone: "brass",
+    cedarVerdict: "BLUFF DETECTED",
+    cedarTone: "cinnabar",
+    cedarNote: "Lab roster check stays strictly private; zero town leak.",
+    planAName: "Mirror Haunt",
+    planARole: "Answers rumored Ghost lead with Ghost speed.",
+    planALead: {
+      name: "Gengar",
+      src: "/assets/pokemon/ghost/gengar/front.png",
+    },
+    planAAce: {
+      name: "Venusaur",
+      src: "/assets/pokemon/grass/venusaur/front.png",
+    },
+    planATemp: "0.22",
+    planAFocus: "SPEED_CONTROL",
+    planBName: "Bulky Anchor",
+    planBPivot: {
+      name: "Lapras",
+      src: "/assets/pokemon/ice/lapras/front.png",
+    },
+    planBTemp: "0.34",
+    switchTrigger: "Switch if player actually opens Psychic, Ground, or Fire.",
+  },
+  Dragon: {
+    id: "Dragon",
+    label: "Dragon",
+    playerPrompt: "\"I am bringing Dragonite to crush Verdant Gym.\"",
+    sourceName: "Rival Kai",
+    sourceSprite: "/assets/sprites/npc-kai.png",
+    sourceBadge: "DIALOGUE_BLUFF",
+    sourceNote: "Maps Dragonite to Dragon type & queues a bluff seed.",
+    mayaDelta: "+40%",
+    mayaItem: "Water Charm",
+    mayaPriceFrom: "150G",
+    mayaPriceTo: "210G",
+    mayaReason: "Counter-charm spiked on Ice counter.",
+    mayaTone: "brass",
+    cedarVerdict: "BLUFF DETECTED",
+    cedarTone: "cinnabar",
+    cedarNote: "Cross-checks Lab record privately without warning Astra.",
+    planAName: "Frost Check",
+    planARole: "Punishes rumored Dragon lead with Ice Beam.",
+    planALead: {
+      name: "Lapras",
+      src: "/assets/pokemon/ice/lapras/front.png",
+    },
+    planAAce: {
+      name: "Dragonite",
+      src: "/assets/pokemon/dragon/dragonite/front.png",
+    },
+    planATemp: "0.21",
+    planAFocus: "OFFENSE_BREAK",
+    planBName: "Neutral Pivot",
+    planBPivot: {
+      name: "Rhydon",
+      src: "/assets/pokemon/rock/rhydon/front.png",
+    },
+    planBTemp: "0.33",
+    switchTrigger: "Pivot if Electric or Fighting forces Lapras off the floor.",
   },
 };
 
@@ -311,6 +391,8 @@ const BLUFF_OPTIONS: readonly { id: BluffElement; label: string }[] = [
   { id: "Water", label: "Water" },
   { id: "Grass", label: "Grass" },
   { id: "Electric", label: "Electric" },
+  { id: "Ghost", label: "Ghost" },
+  { id: "Dragon", label: "Dragon" },
 ];
 
 const SCOUTING_OPTIONS: readonly { id: ScoutingArchetype; label: string }[] = [
@@ -739,8 +821,9 @@ export default function RumorSimulator() {
 
       {/* Footer Note */}
       <div className="border-t border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-4 py-2 text-[11px] text-[var(--color-ink-dim)]">
-        Simulated preview of the live town loop. Real game computes prices,
-        audits, and strategies dynamically.
+        Showing 6 of 13 bluffable Pokémon types (Fire, Water, Grass, Electric,
+        Flying, Fighting, Ice, Poison, Psychic, Ghost, Dragon, Ground, Rock).
+        Live game computes prices, audits, and strategies dynamically.
       </div>
     </div>
   );
