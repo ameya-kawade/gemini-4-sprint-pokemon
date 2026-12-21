@@ -12,13 +12,20 @@ set -euo pipefail
 #   SERVICE=badge-and-bluff
 #   REPO=cloud-run-source-deploy
 #   SECRET_NAME=GEMINI_API_KEY
-#   ALLOW_UNAUTHENTICATED=true
+#   MIN_INSTANCES=0
+#   MAX_INSTANCES=2
+#   CPU=1
+#   MEMORY=1Gi
 
 PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
 REGION="${REGION:-us-central1}"
 SERVICE="${SERVICE:-badge-and-bluff}"
 REPO="${REPO:-cloud-run-source-deploy}"
 SECRET_NAME="${SECRET_NAME:-GEMINI_API_KEY}"
+MIN_INSTANCES="${MIN_INSTANCES:-0}"
+MAX_INSTANCES="${MAX_INSTANCES:-2}"
+CPU="${CPU:-1}"
+MEMORY="${MEMORY:-1Gi}"
 
 if [[ -z "${PROJECT_ID}" ]]; then
   echo "Error: PROJECT_ID is not set. Run: export PROJECT_ID=your-gcp-project-id" >&2
@@ -44,6 +51,30 @@ if ! gcloud artifacts repositories describe "${REPO}" \
     --project="${PROJECT_ID}"
 fi
 
+echo "==> Configuring Artifact Registry cleanup policy (keep 2 recent versions to stay within 500 MB free tier)..."
+CLEANUP_POLICY_FILE="$(mktemp)"
+trap 'rm -f "${CLEANUP_POLICY_FILE}"' EXIT
+cat > "${CLEANUP_POLICY_FILE}" <<'EOF'
+[
+  {
+    "name": "delete-old-images",
+    "action": { "type": "Delete" },
+    "condition": { "tagState": "any", "olderThan": "1d" }
+  },
+  {
+    "name": "keep-recent-images",
+    "action": { "type": "Keep" },
+    "mostRecentVersions": { "keepCount": 2 }
+  }
+]
+EOF
+gcloud artifacts repositories set-cleanup-policies "${REPO}" \
+  --location="${REGION}" \
+  --project="${PROJECT_ID}" \
+  --policy="${CLEANUP_POLICY_FILE}" \
+  --no-dry-run \
+  --quiet || echo "WARNING: Could not apply Artifact Registry cleanup policy; prune old images manually to stay under 500 MB."
+
 if ! gcloud secrets describe "${SECRET_NAME}" --project="${PROJECT_ID}" >/dev/null 2>&1; then
   echo ""
   echo "WARNING: Secret '${SECRET_NAME}' does not exist in Secret Manager."
@@ -65,7 +96,7 @@ if [[ "${DEPLOY_WITH_SECRET}" == "true" ]]; then
   gcloud builds submit \
     --project="${PROJECT_ID}" \
     --config=cloudbuild.yaml \
-    --substitutions="_REGION=${REGION},_SERVICE=${SERVICE},_REPO=${REPO},_IMAGE_TAG=${IMAGE_TAG},_GEMINI_SECRET=${SECRET_NAME}"
+    --substitutions="_REGION=${REGION},_SERVICE=${SERVICE},_REPO=${REPO},_IMAGE_TAG=${IMAGE_TAG},_GEMINI_SECRET=${SECRET_NAME},_MIN_INSTANCES=${MIN_INSTANCES},_MAX_INSTANCES=${MAX_INSTANCES},_CPU=${CPU},_MEMORY=${MEMORY}"
 else
   gcloud run deploy "${SERVICE}" \
     --source=. \
@@ -74,10 +105,11 @@ else
     --platform=managed \
     --no-invoker-iam-check \
     --port=8080 \
-    --cpu=1 \
-    --memory=512Mi \
-    --min-instances=0 \
-    --max-instances=4 \
+    --cpu="${CPU}" \
+    --memory="${MEMORY}" \
+    --cpu-throttling \
+    --min-instances="${MIN_INSTANCES}" \
+    --max-instances="${MAX_INSTANCES}" \
     --concurrency=80 \
     --timeout=60 \
     --set-env-vars="NODE_ENV=production,NEXT_TELEMETRY_DISABLED=1,GEMINI_TURN_MODEL=gemini-helium,GEMINI_GOSSIP_MODEL=gemini-helium,GEMINI_TRANSCRIBE_MODEL=gemini-transcribe-1,GEMINI_STRATEGY_MODEL=gemini-4-neon,GEMINI_RIDDLE_MODEL=gemini-4-neon"

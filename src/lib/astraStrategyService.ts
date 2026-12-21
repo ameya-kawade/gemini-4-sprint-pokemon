@@ -11,6 +11,11 @@ import {
   getGeminiApiKey,
   getGeminiClient,
 } from "@/lib/geminiClient";
+import {
+  generateGroqJson,
+  getGroqApiKey,
+  getGroqChatCandidateModels,
+} from "@/lib/groqClient";
 import type {
   AstraCounterItemFocus,
   AstraDualStrategyPlan,
@@ -158,8 +163,9 @@ export async function generateAstraDualStrategyWithGemini(
   latencyMs: number;
 }> {
   const fallback = buildDeterministicAstraStrategyPlan(world);
+  const groqKey = getGroqApiKey();
   const apiKey = getGeminiApiKey();
-  if (!apiKey) {
+  if (!groqKey && !apiKey) {
     return {
       plan: fallback,
       modelUsed: fallback.modelUsed,
@@ -167,7 +173,7 @@ export async function generateAstraDualStrategyWithGemini(
     };
   }
 
-  const ai = getGeminiClient(apiKey);
+  const ai = apiKey ? getGeminiClient(apiKey) : null;
   const astraState = world.npcs["npc-astra"];
   const lastRumor = astraState?.lastUsedRumor;
   const trustedInformant = lastRumor?.sourceNpc ?? null;
@@ -202,25 +208,69 @@ export async function generateAstraDualStrategyWithGemini(
     "3. Keep all names 2–4 words and summaries <= 130 chars.",
   ].join("\n");
 
+  const strategyCandidates: string[] = [
+    ...(groqKey ? ["__groq__"] : []),
+    ...(ai ? getStrategyCandidateModels() : []),
+  ];
   let lastErr: unknown;
-  for (const modelName of getStrategyCandidateModels()) {
+  for (const candidateModel of strategyCandidates) {
     try {
-      const startedAt = performance.now();
-      const response = await ai.models.generateContent({
-        model: modelName,
-        contents: prompt,
-        config: {
-          responseMimeType: "application/json",
-          responseSchema: ASTRA_STRATEGY_SCHEMA,
-          thinkingConfig: getFastThinkingConfig(modelName),
-        },
-      });
-      const latencyMs = Math.round(performance.now() - startedAt);
-      if (!response.text) {
-        throw new Error(`Empty strategy response from ${modelName}`);
+      let rawText: string;
+      let modelName: string;
+      let latencyMs: number;
+      if (candidateModel === "__groq__" && groqKey) {
+        const res = await generateGroqJson({
+          apiKey: groqKey,
+          userPrompt: prompt,
+          jsonSchemaHint: JSON.stringify({
+            switchTriggerSummary: "string (<= 115 chars)",
+            counterStrategy: {
+              name: "string (2-4 words)",
+              summary: "string (<= 130 chars)",
+              leadSlug: [...PLAYABLE_POKEMON_SLUGS],
+              aceSlug: [...PLAYABLE_POKEMON_SLUGS],
+              counterItemFocus: [...ITEM_FOCUS_ENUM],
+              temperature: "number 0.1-1.0",
+              aggressionBoost: "number 0-0.5",
+            },
+            versatileStrategy: {
+              name: "string (2-4 words)",
+              summary: "string (<= 130 chars)",
+              safePivotSlug: [...PLAYABLE_POKEMON_SLUGS],
+              temperature: "number 0.1-1.0",
+              damageMinimizationBoost: "number 0-0.5",
+              neutralCoverageBoost: "number 0-0.5",
+            },
+          }),
+          candidateModels: getGroqChatCandidateModels(
+            process.env.GROQ_STRATEGY_MODEL
+          ),
+          maxTokens: 768,
+          temperature: 0.4,
+        });
+        rawText = res.text;
+        modelName = res.modelUsed;
+        latencyMs = res.latencyMs;
+      } else {
+        modelName = candidateModel;
+        const startedAt = performance.now();
+        const response = await ai!.models.generateContent({
+          model: modelName,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: ASTRA_STRATEGY_SCHEMA,
+            thinkingConfig: getFastThinkingConfig(modelName),
+          },
+        });
+        latencyMs = Math.round(performance.now() - startedAt);
+        if (!response.text) {
+          throw new Error(`Empty strategy response from ${modelName}`);
+        }
+        rawText = response.text;
       }
 
-      const raw = JSON.parse(response.text) as {
+      const raw = JSON.parse(rawText) as {
         switchTriggerSummary?: string;
         counterStrategy?: {
           name?: string;

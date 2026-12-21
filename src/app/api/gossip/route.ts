@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { generateAstraDualStrategyWithGemini } from "@/lib/astraStrategyService";
 import {
   generateGeminiGossipQuotes,
-  getGeminiApiKey,
+  hasLlmApiKey,
 } from "@/lib/geminiClient";
 import { runMockGossipWave } from "@/lib/mockGossipService";
 import type { GossipWaveResult, NpcId, WorldState } from "@/types/game";
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     ).some((v) => v > 0);
 
     if (
-      getGeminiApiKey() &&
+      hasLlmApiKey() &&
       (deterministic.handoffs.length > 0 || hasMartSales)
     ) {
       const miloSeed = [...body.world.pendingRumorSeeds]

@@ -9,6 +9,8 @@ export const CONTROLS_SEEN_STORAGE_KEY = "badge-and-bluff:controls-seen:v1";
 interface ControlsModalProps {
   open: boolean;
   isFirstVisit?: boolean;
+  manageModalLock?: boolean;
+  onBack?: () => void;
   onClose: () => void;
 }
 
@@ -36,6 +38,8 @@ function KeyCap({ label }: { label: string }) {
 export default function ControlsModal({
   open,
   isFirstVisit = false,
+  manageModalLock = true,
+  onBack,
   onClose,
 }: ControlsModalProps) {
   const startButtonRef = useRef<HTMLButtonElement>(null);
@@ -43,11 +47,15 @@ export default function ControlsModal({
   useEffect(() => {
     if (!open) return;
 
-    EventBus.emit("ui-modal-open", { reason: "controls-guide" });
+    if (manageModalLock) {
+      EventBus.emit("ui-modal-open", { reason: "controls-guide" });
+    }
 
     // Re-lock input if Phaser finishes booting after this modal mounts
     const onSceneReady = () => {
-      EventBus.emit("ui-modal-open", { reason: "controls-guide" });
+      if (manageModalLock) {
+        EventBus.emit("ui-modal-open", { reason: "controls-guide" });
+      }
     };
     EventBus.on("scene-ready", onSceneReady);
 
@@ -67,9 +75,11 @@ export default function ControlsModal({
       window.clearTimeout(focusTimer);
       window.removeEventListener("keydown", onKeyDown);
       EventBus.off("scene-ready", onSceneReady);
-      EventBus.emit("ui-modal-close", { reason: "controls-guide" });
+      if (manageModalLock) {
+        EventBus.emit("ui-modal-close", { reason: "controls-guide" });
+      }
     };
-  }, [open, onClose]);
+  }, [open, manageModalLock, onClose]);
 
   if (!open) {
     return null;
@@ -96,6 +106,11 @@ export default function ControlsModal({
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-5 py-4">
           <div>
+            {isFirstVisit ? (
+              <span className="mb-1 inline-block rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
+                Step 2 of 2
+              </span>
+            ) : null}
             <h2
               id="controls-modal-title"
               className="font-pixel pixel-32 tracking-wide text-[var(--color-ink)]"
@@ -187,19 +202,37 @@ export default function ControlsModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-5 py-3">
           <span className="text-[11px] text-[var(--color-ink-dim)]">
             Reopen anytime via Controls below the map.
           </span>
-          <button
-            ref={startButtonRef}
-            type="button"
-            onClick={handleConfirm}
-            className="gba-btn inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border-[#16653e] bg-[#1d8050] px-4 py-2 text-xs font-semibold text-[#faf7f0] hover:border-[#125232] hover:bg-[#176b42] sm:text-sm"
-          >
-            <span>{isFirstVisit ? "Start Playing" : "Got It"}</span>
-            <span aria-hidden="true">&rarr;</span>
-          </button>
+          <div className="flex items-center gap-2">
+            {onBack ? (
+              <button
+                type="button"
+                onClick={() => {
+                  EventBus.emit("audio-play", {
+                    key: AUDIO_KEYS.BACK,
+                    volume: 0.6,
+                  });
+                  onBack();
+                }}
+                className="gba-btn inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-xl border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-ink-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>How to Play</span>
+              </button>
+            ) : null}
+            <button
+              ref={startButtonRef}
+              type="button"
+              onClick={handleConfirm}
+              className="gba-btn inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border-[#16653e] bg-[#1d8050] px-4 py-2 text-xs font-semibold text-[#faf7f0] hover:border-[#125232] hover:bg-[#176b42] sm:text-sm"
+            >
+              <span>{isFirstVisit ? "Start Playing" : "Got It"}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

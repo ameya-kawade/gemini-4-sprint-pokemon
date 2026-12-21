@@ -450,10 +450,6 @@ export const useGameStore = create<GameStoreState>()(
         }));
 
         EventBus.emit("audio-play", { key: AUDIO_KEYS.CONFIRM, volume: 0.7 });
-        EventBus.emit("trigger-emote", {
-          characterId: "npc-cedar",
-          emote: "heart",
-        });
       },
 
       buyShopItem: (itemId) => {
@@ -1463,6 +1459,7 @@ export const useGameStore = create<GameStoreState>()(
           return;
         }
 
+        const lastNpcMessage = get().activeDialogue?.text;
         const now = formatClock();
         set((state) => ({
           isBusy: true,
@@ -1503,6 +1500,7 @@ export const useGameStore = create<GameStoreState>()(
                 world: currentWorld,
                 npcId,
                 playerMessage: trimmed,
+                lastNpcMessage,
               }),
             });
             if (!response.ok) {
@@ -1510,7 +1508,13 @@ export const useGameStore = create<GameStoreState>()(
             }
             result = (await response.json()) as TurnResult;
           } catch {
-            result = await submitMockTurn(currentWorld, npcId, trimmed);
+            result = await submitMockTurn(
+              currentWorld,
+              npcId,
+              trimmed,
+              350,
+              lastNpcMessage
+            );
           }
 
           const isBlocked = result.guardrailEntry.status === "BLOCKED";

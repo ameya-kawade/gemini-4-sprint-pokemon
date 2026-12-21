@@ -1,6 +1,7 @@
 import type {
   ActionId,
   ActionParams,
+  CoreElementType,
   DistortionBias,
   ElementType,
   ItemId,
@@ -9,7 +10,7 @@ import type {
 } from "@/types/game";
 
 export interface CreatureMeta {
-  element: ElementType;
+  element: CoreElementType;
   name: string;
   species: string;
   iconPath: string;
@@ -20,14 +21,31 @@ export interface CreatureMeta {
   textClass: string;
 }
 
-export const CREATURE_ORDER: readonly ElementType[] = [
+export const CREATURE_ORDER: readonly CoreElementType[] = [
   "Fire",
   "Water",
   "Grass",
   "Electric",
 ] as const;
 
-export const CREATURES: Record<ElementType, CreatureMeta> = {
+/** All 13 Pokémon types present across the 16 playable Pokémon in the game. */
+export const ALL_ELEMENT_TYPES: readonly ElementType[] = [
+  "Fire",
+  "Water",
+  "Grass",
+  "Electric",
+  "Flying",
+  "Fighting",
+  "Ice",
+  "Poison",
+  "Psychic",
+  "Ghost",
+  "Dragon",
+  "Ground",
+  "Rock",
+] as const;
+
+export const CREATURES: Record<CoreElementType, CreatureMeta> = {
   Fire: {
     element: "Fire",
     name: "Fire",
@@ -130,7 +148,16 @@ export const COUNTER_ELEMENT_MAP: Record<ElementType, ElementType> = {
   Fire: "Water",
   Water: "Grass",
   Grass: "Fire",
-  Electric: "Grass",
+  Electric: "Ground",
+  Flying: "Electric",
+  Fighting: "Psychic",
+  Ice: "Fire",
+  Poison: "Ground",
+  Psychic: "Ghost",
+  Ghost: "Ghost",
+  Dragon: "Ice",
+  Ground: "Water",
+  Rock: "Water",
 };
 
 export const ELEMENT_TO_CHARM_ID: Record<ElementType, ItemId> = {
@@ -138,6 +165,15 @@ export const ELEMENT_TO_CHARM_ID: Record<ElementType, ItemId> = {
   Water: "water-charm",
   Grass: "grass-charm",
   Electric: "electric-charm",
+  Flying: "fire-charm",
+  Fighting: "water-charm",
+  Ice: "water-charm",
+  Poison: "grass-charm",
+  Psychic: "grass-charm",
+  Ghost: "grass-charm",
+  Dragon: "fire-charm",
+  Ground: "water-charm",
+  Rock: "water-charm",
 };
 
 export interface RumorGraphEdge {

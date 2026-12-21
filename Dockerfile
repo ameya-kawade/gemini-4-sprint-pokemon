@@ -24,6 +24,8 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+# Keep V8 heap comfortably below the 1 GiB Cloud Run container limit.
+ENV NODE_OPTIONS="--max-old-space-size=768"
 # Cloud Run injects PORT (defaults to 8080); Next.js standalone binds to HOSTNAME:PORT
 ENV PORT=8080
 ENV HOSTNAME=0.0.0.0

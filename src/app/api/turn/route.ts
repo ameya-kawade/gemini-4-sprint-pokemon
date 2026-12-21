@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { NPC_BY_ID } from "@/data/npcs";
 import {
   generateGeminiTurnProposal,
-  getGeminiApiKey,
+  hasLlmApiKey,
 } from "@/lib/geminiClient";
 import { validateTurnProposal } from "@/lib/guardrailValidator";
 import { buildMockProposal, formatClock } from "@/lib/mockTurnService";
@@ -13,12 +13,13 @@ interface TurnRequestBody {
   world?: WorldState;
   npcId?: NpcId;
   playerMessage?: string;
+  lastNpcMessage?: string;
 }
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as TurnRequestBody;
-    const { world, npcId, playerMessage } = body;
+    const { world, npcId, playerMessage, lastNpcMessage } = body;
 
     if (
       !world ||
@@ -34,12 +35,22 @@ export async function POST(request: Request) {
     }
 
     const trimmed = playerMessage.trim().slice(0, 400);
+    const sanitizedLastNpcMessage =
+      typeof lastNpcMessage === "string" && lastNpcMessage.trim()
+        ? lastNpcMessage.trim().slice(0, 300)
+        : undefined;
     const timestamp = formatClock();
 
-    if (getGeminiApiKey()) {
+    if (hasLlmApiKey()) {
       try {
         const { proposal, modelUsed, latencyMs } =
-          await generateGeminiTurnProposal(world, npcId, trimmed, timestamp);
+          await generateGeminiTurnProposal(
+            world,
+            npcId,
+            trimmed,
+            timestamp,
+            sanitizedLastNpcMessage
+          );
         const validation = validateTurnProposal(
           world,
           npcId,
@@ -74,7 +85,8 @@ export async function POST(request: Request) {
       world,
       npcId,
       trimmed,
-      timestamp
+      timestamp,
+      sanitizedLastNpcMessage
     );
     const validation = validateTurnProposal(
       world,

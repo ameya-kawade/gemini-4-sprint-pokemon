@@ -375,7 +375,7 @@ export default function DialogueBox() {
             if (pendingCount > 0) {
               return (
                 <span className="rounded border-2 border-[#283440] bg-amber-100 px-2 py-0.5 font-mono text-[9px] font-semibold text-amber-950">
-                  Gemini 4 checking ({readyCount}/{openTotal} ✓)
+                  Checking answers ({readyCount}/{openTotal} ✓)
                 </span>
               );
             }
@@ -428,8 +428,8 @@ export default function DialogueBox() {
               <div className="min-h-[56px] rounded border border-[#d4d2be] bg-[#fffef7] px-2.5 py-2">
                 <p className="firered-text-shadow font-pixel text-[21px] leading-tight text-[#283038]">
                   {activeRiddle.step === "LOADING"
-                    ? "Sage Orin is weaving 4 brand-new Pokémon riddles via Gemini 4…"
-                    : "Awaiting Gemini 4's judgment on your open-ended answers…"}
+                    ? "Sage Orin is weaving 4 brand-new Pokémon riddles…"
+                    : "Sage Orin is weighing your open-ended answers…"}
                 </p>
               </div>
             ) : null}
@@ -621,7 +621,7 @@ export default function DialogueBox() {
                       onClick={() => void startRiddleChallenge()}
                       className="rounded border-2 border-[#283440] bg-[#3b6d78] px-2.5 py-0.5 font-pixel pixel-16 text-[#fffef8] hover:bg-[#4f8f96]"
                     >
-                      New Gemini 4 Riddles
+                      New Riddles
                     </button>
                     <button
                       type="button"

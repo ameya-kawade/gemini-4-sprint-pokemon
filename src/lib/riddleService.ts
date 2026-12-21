@@ -4,6 +4,11 @@ import {
   getGeminiApiKey,
   getGeminiClient,
 } from "@/lib/geminiClient";
+import {
+  generateGroqJson,
+  getGroqApiKey,
+  getGroqChatCandidateModels,
+} from "@/lib/groqClient";
 import type {
   OpenEndedGradeResult,
   RiddleChallenge,
@@ -423,8 +428,9 @@ function buildFallbackChallenge(excludeQuestions: string[]): RiddleChallenge {
 export async function generateRiddleChallenge(
   excludeQuestions: string[] = []
 ): Promise<{ challenge: RiddleChallenge; modelUsed: string; latencyMs: number }> {
+  const groqKey = getGroqApiKey();
   const apiKey = getGeminiApiKey();
-  if (!apiKey) {
+  if (!groqKey && !apiKey) {
     return {
       challenge: buildFallbackChallenge(excludeQuestions),
       modelUsed: "offline-riddle-vault",
@@ -432,7 +438,7 @@ export async function generateRiddleChallenge(
     };
   }
 
-  const ai = getGeminiClient(apiKey);
+  const ai = apiKey ? getGeminiClient(apiKey) : null;
   const pickedCategories = pickDistinct(
     RIDDLE_CATEGORIES,
     OPEN_RIDDLE_COUNT + FIXED_RIDDLE_COUNT
@@ -474,25 +480,68 @@ export async function generateRiddleChallenge(
     .filter(Boolean)
     .join("\n");
 
+  const riddleCandidates: string[] = [
+    ...(groqKey ? ["__groq__"] : []),
+    ...(ai ? getRiddleCandidateModels() : []),
+  ];
   let lastErr: unknown;
-  for (const modelName of getRiddleCandidateModels()) {
+  for (const candidateModel of riddleCandidates) {
     try {
-      const startedAt = performance.now();
-      const response = await ai.models.generateContent({
-        model: modelName,
-        contents: prompt,
-        config: {
-          responseMimeType: "application/json",
-          responseSchema: RIDDLE_GENERATION_SCHEMA,
-          thinkingConfig: getFastThinkingConfig(modelName),
-        },
-      });
-      const latencyMs = Math.round(performance.now() - startedAt);
-      if (!response.text) {
-        throw new Error(`Empty riddle response from ${modelName}`);
+      let rawText: string;
+      let modelName: string;
+      let latencyMs: number;
+      if (candidateModel === "__groq__" && groqKey) {
+        const res = await generateGroqJson({
+          apiKey: groqKey,
+          userPrompt: prompt,
+          jsonSchemaHint: JSON.stringify({
+            openEnded: [
+              {
+                question: "string (<= 175 chars)",
+                referenceAnswer: "string",
+                category: "string",
+                hint: "string (<= 90 chars)",
+              },
+            ],
+            fixedChoice: [
+              {
+                question: "string (<= 175 chars)",
+                correctAnswer: "string",
+                distractors: ["wrong1", "wrong2", "wrong3"],
+                explanation: "string (<= 110 chars)",
+                category: "string",
+              },
+            ],
+          }),
+          candidateModels: getGroqChatCandidateModels(
+            process.env.GROQ_RIDDLE_MODEL
+          ),
+          maxTokens: 1024,
+          temperature: 0.7,
+        });
+        rawText = res.text;
+        modelName = res.modelUsed;
+        latencyMs = res.latencyMs;
+      } else {
+        modelName = candidateModel;
+        const startedAt = performance.now();
+        const response = await ai!.models.generateContent({
+          model: modelName,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: RIDDLE_GENERATION_SCHEMA,
+            thinkingConfig: getFastThinkingConfig(modelName),
+          },
+        });
+        latencyMs = Math.round(performance.now() - startedAt);
+        if (!response.text) {
+          throw new Error(`Empty riddle response from ${modelName}`);
+        }
+        rawText = response.text;
       }
 
-      const raw = JSON.parse(response.text) as {
+      const raw = JSON.parse(rawText) as {
         openEnded?: Array<{
           question?: string;
           referenceAnswer?: string;
@@ -652,13 +701,14 @@ export async function evaluateOpenEndedRiddle(params: {
   const { question, referenceAnswer, playerAnswer } = params;
   const trimmedAnswer = playerAnswer.trim().slice(0, 200);
 
+  const groqKey = getGroqApiKey();
   const apiKey = getGeminiApiKey();
-  if (!apiKey || !trimmedAnswer) {
+  if ((!groqKey && !apiKey) || !trimmedAnswer) {
     const fb = evaluateFallback(question, referenceAnswer, trimmedAnswer);
     return { result: fb, modelUsed: fb.modelUsed, latencyMs: 0 };
   }
 
-  const ai = getGeminiClient(apiKey);
+  const ai = apiKey ? getGeminiClient(apiKey) : null;
   const prompt = [
     "You are Sage Orin judging an open-ended Pokémon-world riddle answer.",
     `Riddle: "${question}"`,
@@ -671,25 +721,53 @@ export async function evaluateOpenEndedRiddle(params: {
     "- Write a crisp 1-sentence Sage Orin `feedback` line (<= 135 chars). If incorrect, gently reveal the canonical answer.",
   ].join("\n");
 
+  const gradeCandidates: string[] = [
+    ...(groqKey ? ["__groq__"] : []),
+    ...(ai ? getRiddleCandidateModels() : []),
+  ];
   let lastErr: unknown;
-  for (const modelName of getRiddleCandidateModels()) {
+  for (const candidateModel of gradeCandidates) {
     try {
-      const startedAt = performance.now();
-      const response = await ai.models.generateContent({
-        model: modelName,
-        contents: prompt,
-        config: {
-          responseMimeType: "application/json",
-          responseSchema: RIDDLE_GRADE_SCHEMA,
-          thinkingConfig: getFastThinkingConfig(modelName),
-        },
-      });
-      const latencyMs = Math.round(performance.now() - startedAt);
-      if (!response.text) {
-        throw new Error(`Empty riddle grading response from ${modelName}`);
+      let rawText: string;
+      let modelName: string;
+      let latencyMs: number;
+      if (candidateModel === "__groq__" && groqKey) {
+        const res = await generateGroqJson({
+          apiKey: groqKey,
+          userPrompt: prompt,
+          jsonSchemaHint: JSON.stringify({
+            correct: "boolean",
+            feedback: "string (<= 135 chars)",
+          }),
+          candidateModels: getGroqChatCandidateModels(
+            process.env.GROQ_RIDDLE_MODEL
+          ),
+          maxTokens: 256,
+          temperature: 0.2,
+        });
+        rawText = res.text;
+        modelName = res.modelUsed;
+        latencyMs = res.latencyMs;
+      } else {
+        modelName = candidateModel;
+        const startedAt = performance.now();
+        const response = await ai!.models.generateContent({
+          model: modelName,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: RIDDLE_GRADE_SCHEMA,
+            thinkingConfig: getFastThinkingConfig(modelName),
+          },
+        });
+        latencyMs = Math.round(performance.now() - startedAt);
+        if (!response.text) {
+          throw new Error(`Empty riddle grading response from ${modelName}`);
+        }
+        rawText = response.text;
       }
 
-      const parsed = JSON.parse(response.text) as {
+      const parsed = JSON.parse(rawText) as {
         correct?: boolean;
         feedback?: string;
       };

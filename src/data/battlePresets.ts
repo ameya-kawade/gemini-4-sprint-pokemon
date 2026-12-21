@@ -14,6 +14,7 @@ import type {
 import type {
   AstraCounterItemFocus,
   AstraDualStrategyPlan,
+  CoreElementType,
   ElementType,
   NpcId,
   PlayerBattleProfile,
@@ -1029,13 +1030,13 @@ function buildRhydon(uid: string, level = 14): PokemonInstance {
 }
 
 export type PokemonSlug = keyof typeof BATTLE_ASSETS.sprites;
-export type RosterCategory = ElementType | "Special";
+export type RosterCategory = CoreElementType | "Special";
 
 export interface PlayablePokemonMeta {
   slug: PokemonSlug;
   name: string;
   category: RosterCategory;
-  elementTag: ElementType;
+  elementTag: CoreElementType;
   types: readonly string[];
   level: number;
   strongAgainst: string;
@@ -1078,6 +1079,15 @@ const DEFAULT_SLUG_BY_ELEMENT: Record<ElementType, PokemonSlug> = {
   Water: "poliwrath",
   Grass: "bulbasaur",
   Electric: "raichu",
+  Flying: "charizard",
+  Fighting: "poliwrath",
+  Ice: "lapras",
+  Poison: "venusaur",
+  Psychic: "exeggutor",
+  Ghost: "gengar",
+  Dragon: "dragonite",
+  Ground: "rhydon",
+  Rock: "rhydon",
 };
 
 export function resolvePlayerSquadSpecies(world: WorldState): PokemonSlug[] {
@@ -1087,7 +1097,9 @@ export function resolvePlayerSquadSpecies(world: WorldState): PokemonSlug[] {
   if (fromSaved.length > 0) {
     return Array.from(new Set(fromSaved)).slice(0, 3);
   }
-  const fromElements = world.squad.map((el) => DEFAULT_SLUG_BY_ELEMENT[el]);
+  const fromElements = world.squad.map(
+    (el) => DEFAULT_SLUG_BY_ELEMENT[el] ?? "charizard"
+  );
   return fromElements.length > 0 ? fromElements : ["charizard", "poliwrath"];
 }
 
@@ -1101,16 +1113,9 @@ function buildPokemonByElement(
   uid: string,
   level = 14
 ): PokemonInstance {
-  switch (element) {
-    case "Fire":
-      return buildCharizard(uid, level);
-    case "Water":
-      return buildPoliwrath(uid, level);
-    case "Grass":
-      return buildBulbasaur(uid, level);
-    case "Electric":
-      return buildRaichu(uid, level);
-  }
+  const slug = DEFAULT_SLUG_BY_ELEMENT[element] ?? "charizard";
+  const meta = PLAYABLE_POKEMON_BY_SLUG[slug] ?? PLAYABLE_POKEMON_BY_SLUG.charizard;
+  return meta.builder(uid, level);
 }
 
 function getRotationIndex(world: WorldState): number {
@@ -1132,6 +1137,15 @@ const ELEMENT_LEAD_ALTERNATIVES: Record<ElementType, readonly PokemonSlug[]> = {
   Water: ["poliwrath", "lapras", "tentacool"],
   Grass: ["exeggutor", "bulbasaur", "venusaur"],
   Electric: ["raichu", "electabuzz", "zapdos"],
+  Flying: ["charizard", "zapdos", "dragonite"],
+  Fighting: ["poliwrath"],
+  Ice: ["lapras"],
+  Poison: ["gengar", "venusaur", "tentacool"],
+  Psychic: ["exeggutor"],
+  Ghost: ["gengar"],
+  Dragon: ["dragonite"],
+  Ground: ["rhydon"],
+  Rock: ["rhydon"],
 };
 
 const ASTRA_PIVOT_ALTERNATIVES: readonly PokemonSlug[] = [
@@ -1174,7 +1188,7 @@ function toTeamSummary(mon: PokemonInstance): TeamMemberSummary {
 }
 
 export function buildPlayerBattleParty(world: WorldState): PokemonInstance[] {
-  const charmBonusByElement: Record<ElementType, number> = {
+  const charmBonusByElement: Record<CoreElementType, number> = {
     Fire: Math.min(6, (world.inventory["fire-charm"] ?? 0) * 3),
     Water: Math.min(6, (world.inventory["water-charm"] ?? 0) * 3),
     Grass: Math.min(6, (world.inventory["grass-charm"] ?? 0) * 3),
@@ -1183,7 +1197,7 @@ export function buildPlayerBattleParty(world: WorldState): PokemonInstance[] {
 
   const applyCharmBonus = (
     mon: PokemonInstance,
-    el: ElementType
+    el: CoreElementType
   ): PokemonInstance => {
     const bonus = charmBonusByElement[el] ?? 0;
     if (bonus <= 0) return mon;

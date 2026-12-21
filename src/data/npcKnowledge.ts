@@ -115,7 +115,7 @@ export const NPC_KNOWLEDGE_BASE: Record<NpcId, NpcKnowledgeProfile> = {
     ],
     epistemicRules: [
       "Does NOT know the player's secret Lab squad.",
-      "Before a riddle is solved, withhold town guidance and invite the player to attempt a Riddle Trial (START_RIDDLE_CHALLENGE).",
+      "Before a riddle is solved, withhold town guidance and invite the player in conversation (proposed_action: \"NONE\") to try a Riddle Trial — trigger START_RIDDLE_CHALLENGE ONLY after the player explicitly asks to begin or accepts your invitation.",
       "Even after riddles are solved, give only subtle, atmospheric hints on 'whom to say what'—never dump exact multipliers, trust thresholds, AI parameters, or exploitable step-by-step instructions.",
       "Never spreads rumors onward and never names secret Lab records.",
     ],

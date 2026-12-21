@@ -1,15 +1,15 @@
 {
   "next-env.d.ts": {
-    "mtime": 1797786604.4840806,
-    "seen": 1797787049.719012,
+    "mtime": 1797873024.940645,
+    "seen": 1797874245.8785222,
     "ast_hash": "37f3fd4f68513d9bc36e96afede09648",
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1797535162.7812529,
-    "seen": 1797652818.3405561,
-    "ast_hash": "a08b347ca676f54aacccca2573ea6888",
-    "semantic_hash": "a08b347ca676f54aacccca2573ea6888"
+    "mtime": 1797787572.1520112,
+    "seen": 1797859103.419689,
+    "ast_hash": "373b436a18218c0c2214bdc29c996743",
+    "semantic_hash": ""
   },
   "package.json": {
     "mtime": 1797674320.6927469,
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "src/components/GymStubModal.tsx": {
-    "mtime": 1797781460.9576283,
-    "seen": 1797781564.6995158,
-    "ast_hash": "83f89b0108f0cddfadc0ef6c18990e69",
+    "mtime": 1797874161.4743514,
+    "seen": 1797874245.8785338,
+    "ast_hash": "a584779a19ad9eb7852b49f8890afb16",
     "semantic_hash": ""
   },
   "src/components/InspectorPanel.tsx": {
@@ -66,15 +66,15 @@
     "semantic_hash": ""
   },
   "src/components/PhaserTown.tsx": {
-    "mtime": 1797781460.9923398,
-    "seen": 1797781564.699518,
-    "ast_hash": "ddd8ef46ea9fedcdcc0f17f20337eb2c",
+    "mtime": 1797860322.6839457,
+    "seen": 1797861405.463748,
+    "ast_hash": "af17c05f96e53b1b66f0bda876a9e30b",
     "semantic_hash": ""
   },
   "src/components/SquadSwapModal.tsx": {
-    "mtime": 1797782820.1855993,
-    "seen": 1797782876.234842,
-    "ast_hash": "1c0a26cb26e2df86fe5060a8c5ed8618",
+    "mtime": 1797860056.5845816,
+    "seen": 1797861405.4637492,
+    "ast_hash": "c070b980a8fc1d9fa841ab375d055b1c",
     "semantic_hash": ""
   },
   "src/components/SupplyMartModal.tsx": {
@@ -84,15 +84,15 @@
     "semantic_hash": ""
   },
   "src/components/TopHudBar.tsx": {
-    "mtime": 1797786111.7289271,
-    "seen": 1797786208.0051289,
-    "ast_hash": "4a486b13becaa9ecada63093b3129c10",
+    "mtime": 1797860210.0610962,
+    "seen": 1797861405.46375,
+    "ast_hash": "ab2bcd951aa1d0e6525bc2dda0c661bf",
     "semantic_hash": ""
   },
   "src/data/catalog.ts": {
-    "mtime": 1797782836.7733371,
-    "seen": 1797782876.234853,
-    "ast_hash": "4e944e35612cd10adfa4ec8e798c8801",
+    "mtime": 1797874103.378908,
+    "seen": 1797874245.878548,
+    "ast_hash": "02803e9cd5998e32f897282d53e68f57",
     "semantic_hash": ""
   },
   "src/data/npcs.ts": {
@@ -114,10 +114,10 @@
     "semantic_hash": ""
   },
   "src/game/config.ts": {
-    "mtime": 1797534303.5141628,
-    "seen": 1797652818.340565,
-    "ast_hash": "ee5dad381b765ba76b671763a94829a1",
-    "semantic_hash": "ee5dad381b765ba76b671763a94829a1"
+    "mtime": 1797860313.3510952,
+    "seen": 1797861405.463763,
+    "ast_hash": "abc2afa9547f465812a6db6d4f50d267",
+    "semantic_hash": ""
   },
   "src/game/scenes/PreloadScene.ts": {
     "mtime": 1797534394.4689965,
@@ -126,9 +126,9 @@
     "semantic_hash": "d02c181b098033c71129b8b7e0a5bc83"
   },
   "src/game/scenes/TownScene.ts": {
-    "mtime": 1797784717.7495294,
-    "seen": 1797784747.976365,
-    "ast_hash": "b9471e8112b201eb5499de1ab70d267e",
+    "mtime": 1797859198.198377,
+    "seen": 1797859677.125241,
+    "ast_hash": "2387b3c0b7a83ba588979b783aa6a1db",
     "semantic_hash": ""
   },
   "src/game/townMusic.ts": {
@@ -150,21 +150,21 @@
     "semantic_hash": ""
   },
   "src/lib/mockTurnService.ts": {
-    "mtime": 1797782837.0255885,
-    "seen": 1797782876.2348642,
-    "ast_hash": "4f2b243b4b8b4afcdb7d1f32a7bb915a",
+    "mtime": 1797873361.9110758,
+    "seen": 1797874245.87856,
+    "ast_hash": "61ab82b6f622daa64fa94df4caa1a64b",
     "semantic_hash": ""
   },
   "src/store/useGameStore.ts": {
-    "mtime": 1797786083.6422558,
-    "seen": 1797786208.005155,
-    "ast_hash": "c751e1e4736e337070095d38d7dd322a",
+    "mtime": 1797861146.503199,
+    "seen": 1797861405.463775,
+    "ast_hash": "d5ca83a8813a612d87a49b195daca9d0",
     "semantic_hash": ""
   },
   "src/types/game.ts": {
-    "mtime": 1797776711.3144748,
-    "seen": 1797776887.769003,
-    "ast_hash": "e7209c3fb7baff1028ce4da1bd696ed1",
+    "mtime": 1797874103.3322716,
+    "seen": 1797874245.8785641,
+    "ast_hash": "dd76e907df92817940753ffcc85953d3",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -834,9 +834,9 @@
     "semantic_hash": ""
   },
   "src/data/battlePresets.ts": {
-    "mtime": 1797776416.2309146,
-    "seen": 1797776498.7419589,
-    "ast_hash": "536c4d944ad8ea7ee4b016b98c74c5d9",
+    "mtime": 1797874103.416937,
+    "seen": 1797874245.878547,
+    "ast_hash": "35ba743c57357c3d12c2db2cbed55a0a",
     "semantic_hash": ""
   },
   "src/lib/battle/battleAudio.ts": {
@@ -1254,33 +1254,33 @@
     "semantic_hash": ""
   },
   "src/app/api/gossip/route.ts": {
-    "mtime": 1797776333.0789576,
-    "seen": 1797776498.7419462,
-    "ast_hash": "4bca5eb6c72b8fdbd284cabecc7d46ea",
+    "mtime": 1797872595.7658942,
+    "seen": 1797872652.7717571,
+    "ast_hash": "fe5a23481d1d85ba4c8d6a666b2f51f3",
     "semantic_hash": ""
   },
   "src/app/api/turn/route.ts": {
-    "mtime": 1797704201.594867,
-    "seen": 1797704419.407357,
-    "ast_hash": "10b21e6d625f0bd7aa9f48683f492888",
+    "mtime": 1797872595.73129,
+    "seen": 1797872652.7717602,
+    "ast_hash": "e267273dab15a50d81de79166f6ffa70",
     "semantic_hash": ""
   },
   "src/data/npcActions.ts": {
-    "mtime": 1797782836.8762887,
-    "seen": 1797782876.234854,
-    "ast_hash": "6f8c5db14d92eafa992f69a889cabf29",
+    "mtime": 1797861146.426906,
+    "seen": 1797861405.4637609,
+    "ast_hash": "660c766ec88f81337386c68d83f846f2",
     "semantic_hash": ""
   },
   "src/data/npcKnowledge.ts": {
-    "mtime": 1797782836.8408642,
-    "seen": 1797782876.234854,
-    "ast_hash": "c17a1fc073bd5c4c31e87f1306845b56",
+    "mtime": 1797861146.380195,
+    "seen": 1797861405.4637609,
+    "ast_hash": "9edf43d660a43738a82b37d724376872",
     "semantic_hash": ""
   },
   "src/lib/geminiClient.ts": {
-    "mtime": 1797782836.9784622,
-    "seen": 1797782876.234862,
-    "ast_hash": "cdac3a0fc3f365bcc34e949563b634e5",
+    "mtime": 1797874122.1818645,
+    "seen": 1797874245.878557,
+    "ast_hash": "65b88e554e601d304b0af316e539678c",
     "semantic_hash": ""
   },
   "src/lib/npcContextBuilder.ts": {
@@ -1296,9 +1296,9 @@
     "semantic_hash": ""
   },
   "src/lib/battle/playerStyleAnalyzer.ts": {
-    "mtime": 1797772433.4115825,
-    "seen": 1797772775.8593972,
-    "ast_hash": "e6e0d0d2a13561244d2c53ffe15b15c8",
+    "mtime": 1797874122.0929224,
+    "seen": 1797874245.878556,
+    "ast_hash": "10b55594e513d17ff7aaee9d1ba8d24e",
     "semantic_hash": ""
   },
   "src/lib/battle/softmaxNpcController.ts": {
@@ -1392,9 +1392,9 @@
     "semantic_hash": ""
   },
   "src/app/api/transcribe/route.ts": {
-    "mtime": 1797706652.9619021,
-    "seen": 1797706765.030316,
-    "ast_hash": "04d03b6f4e3c6f9b17cdbcac9c8945d6",
+    "mtime": 1797872595.8059676,
+    "seen": 1797872652.771759,
+    "ast_hash": "5f8e633b982cf32ef7eab4cf28ccf5e0",
     "semantic_hash": ""
   },
   "src/lib/voiceRecorder.ts": {
@@ -1404,9 +1404,9 @@
     "semantic_hash": ""
   },
   "public/assets/maps/town.json": {
-    "mtime": 1797535749.8454466,
-    "seen": 1797751590.187406,
-    "ast_hash": "719b8c44db946b5ab476156e304ef275",
+    "mtime": 1797858872.1533442,
+    "seen": 1797859103.419691,
+    "ast_hash": "84a13cfc8e00df77ea44c076f68abd49",
     "semantic_hash": ""
   },
   "public/assets/battle/icons/icon-x-attack.png": {
@@ -2454,9 +2454,9 @@
     "semantic_hash": ""
   },
   "public/assets/tilesets/town-extruded.png": {
-    "mtime": 1797533386.4530222,
-    "seen": 1797751590.18759,
-    "ast_hash": "3775d4ba158c64aadebf0904a7b46ec8",
+    "mtime": 1797858872.1524997,
+    "seen": 1797859103.419907,
+    "ast_hash": "f70bf20ffd0b0ed91c2b4e69ba001707",
     "semantic_hash": ""
   },
   "public/assets/audio/ui-back.ogg": {
@@ -2526,9 +2526,9 @@
     "semantic_hash": ""
   },
   "src/lib/riddleService.ts": {
-    "mtime": 1797774289.936226,
-    "seen": 1797774459.6778471,
-    "ast_hash": "4161a6e5758fb593722cd9b30763b539",
+    "mtime": 1797872609.4470782,
+    "seen": 1797872652.771795,
+    "ast_hash": "3c363029c985fcbdc774895373c4c12b",
     "semantic_hash": ""
   },
   "public/assets/battle/trainers/milo-front.png": {
@@ -2556,9 +2556,9 @@
     "semantic_hash": ""
   },
   "src/lib/astraStrategyService.ts": {
-    "mtime": 1797776332.9704237,
-    "seen": 1797776498.741965,
-    "ast_hash": "e294df1b8db3eb77588e4c3185779197",
+    "mtime": 1797872609.4010367,
+    "seen": 1797872652.771785,
+    "ast_hash": "588fba707806131b267200ca1d7d5c52",
     "semantic_hash": ""
   },
   "src/components/inspector/GuardrailsView.tsx": {
@@ -2592,9 +2592,9 @@
     "semantic_hash": ""
   },
   "src/components/inspector/inspectorFormatters.ts": {
-    "mtime": 1797781280.4598377,
-    "seen": 1797781564.699527,
-    "ast_hash": "8e6d510866be706699bd12e51008f525",
+    "mtime": 1797874103.4601321,
+    "seen": 1797874245.8785448,
+    "ast_hash": "fb37516e1076e69d9d4f263d991375c7",
     "semantic_hash": ""
   },
   "src/app/icon.svg": {
@@ -2610,9 +2610,9 @@
     "semantic_hash": ""
   },
   "src/app/play/page.tsx": {
-    "mtime": 1797786111.6699293,
-    "seen": 1797786208.0051231,
-    "ast_hash": "abc724a55c821c2de6022220b2dcce2f",
+    "mtime": 1797860214.8267417,
+    "seen": 1797861405.463744,
+    "ast_hash": "77bd115eaecd56f5028555b48b728ed1",
     "semantic_hash": ""
   },
   "src/components/showcase/RumorSimulator.tsx": {
@@ -2634,15 +2634,15 @@
     "semantic_hash": ""
   },
   "src/components/ControlsModal.tsx": {
-    "mtime": 1797784527.5143433,
-    "seen": 1797784589.702556,
-    "ast_hash": "6bfe37ba5bc0149f62765adc00ee4ef9",
+    "mtime": 1797859634.0251956,
+    "seen": 1797859677.1252182,
+    "ast_hash": "7288bb3cb75c1e654f77b9ad79818a7d",
     "semantic_hash": ""
   },
   "cloudbuild.yaml": {
-    "mtime": 1797785504.1236315,
-    "seen": 1797785711.915988,
-    "ast_hash": "efa315705ad2d436867f740e2fce5482",
+    "mtime": 1797787572.0321832,
+    "seen": 1797859103.4196868,
+    "ast_hash": "58f73f0cc34a3817dbe61c7d04a67e8f",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
@@ -2652,15 +2652,15 @@
     "semantic_hash": ""
   },
   "scripts/deploy-cloud-run.sh": {
-    "mtime": 1797785504.1579292,
-    "seen": 1797785711.915992,
-    "ast_hash": "9c3bd65d8933fb350f8ff0f381164ae9",
+    "mtime": 1797787572.0993783,
+    "seen": 1797859103.419691,
+    "ast_hash": "3499d7d68abfd0cb7a3397113b7d57ab",
     "semantic_hash": ""
   },
   "src/app/api/health/route.ts": {
-    "mtime": 1797785437.7903707,
-    "seen": 1797785711.9159942,
-    "ast_hash": "be3557a0eaaafd884d7574f7f06b8bce",
+    "mtime": 1797872595.8406181,
+    "seen": 1797872652.771758,
+    "ast_hash": "ee2ee89fdc076125ab0656b6fa5f265d",
     "semantic_hash": ""
   },
   ".agents/skills/cloud-run-basics/SKILL.md": {
@@ -2718,9 +2718,9 @@
     "semantic_hash": ""
   },
   "docs/CLOUD_RUN_DEPLOY.md": {
-    "mtime": 1797785504.1912556,
-    "seen": 1797785711.916116,
-    "ast_hash": "2221b96265b8baffa82dd8da255ffaa1",
+    "mtime": 1797787572.181522,
+    "seen": 1797859103.419816,
+    "ast_hash": "323293ef3fed09b7de696340a78eeb7f",
     "semantic_hash": ""
   },
   "src/components/GossipWaveOverlay.tsx": {
@@ -2751,6 +2751,36 @@
     "mtime": 1797786775.3109088,
     "seen": 1797787049.719133,
     "ast_hash": "bc9bb4996ab19d505b72f6a9f9da34fc",
+    "semantic_hash": ""
+  },
+  "src/game/worldCollision.ts": {
+    "mtime": 1797858896.6767933,
+    "seen": 1797859103.41972,
+    "ast_hash": "82366f8b03ad15d932c84ac97eb529ae",
+    "semantic_hash": ""
+  },
+  "docs/kaggle-thumbnail.png": {
+    "mtime": 1797790321.9434652,
+    "seen": 1797859103.419817,
+    "ast_hash": "9811f40b2eb99d9c81979dc3b797c530",
+    "semantic_hash": ""
+  },
+  "src/components/HowToPlayModal.tsx": {
+    "mtime": 1797859619.5843775,
+    "seen": 1797859677.125221,
+    "ast_hash": "3e919c43433107b2af6042dce73ace62",
+    "semantic_hash": ""
+  },
+  "src/lib/mockIntentAnalyzer.ts": {
+    "mtime": 1797874122.1418445,
+    "seen": 1797874245.8785589,
+    "ast_hash": "456c8f91d687f7652fbcdaf7adc6ad7d",
+    "semantic_hash": ""
+  },
+  "src/lib/groqClient.ts": {
+    "mtime": 1797873361.8206277,
+    "seen": 1797874245.878557,
+    "ast_hash": "54a93f564cffee5cf13857add55b4d7c",
     "semantic_hash": ""
   },
   "package-lock.json": {

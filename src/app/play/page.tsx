@@ -9,6 +9,7 @@ import DialogueBox from "@/components/DialogueBox";
 import GossipWaveOverlay from "@/components/GossipWaveOverlay";
 import GymBattleModal from "@/components/GymBattleModal";
 import GymStubModal from "@/components/GymStubModal";
+import HowToPlayModal from "@/components/HowToPlayModal";
 import InspectorPanel from "@/components/InspectorPanel";
 import NpcReactionToast from "@/components/NpcReactionToast";
 import SquadSwapModal from "@/components/SquadSwapModal";
@@ -36,29 +37,84 @@ const PhaserTown = dynamic(() => import("@/components/PhaserTown"), {
 export default function PlayPage() {
   const mode = useGameStore((s) => s.mode);
   const [creditsOpen, setCreditsOpen] = useState(false);
-  const [controlsOpen, setControlsOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [guideModal, setGuideModal] = useState<
+    "how-to-play" | "controls" | null
+  >(null);
   const [isFirstVisit, setIsFirstVisit] = useState(false);
+  const isGuideModalOpen = guideModal !== null;
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+    };
+  }, []);
+
+  const handleToggleFullscreen = useCallback(() => {
+    const next = !isFullscreen;
+    setIsFullscreen(next);
+    if (next) {
+      void document.documentElement.requestFullscreen?.().catch(() => {
+        // Keep CSS full-viewport layout even if native fullscreen is blocked
+      });
+    } else if (document.fullscreenElement) {
+      void document.exitFullscreen?.().catch(() => {
+        // Ignore exit errors
+      });
+    }
+  }, [isFullscreen]);
 
   useEffect(() => {
     try {
       const seen = window.localStorage.getItem(CONTROLS_SEEN_STORAGE_KEY);
       if (!seen) {
         setIsFirstVisit(true);
-        setControlsOpen(true);
+        setGuideModal("how-to-play");
       }
     } catch {
       // Ignore storage access errors in restricted browsing modes
     }
   }, []);
 
-  const handleCloseControls = useCallback(() => {
-    setControlsOpen(false);
+  // Own a single Phaser input/audio lock across both intro modals to avoid flicker between steps
+  useEffect(() => {
+    if (!isGuideModalOpen) return;
+
+    EventBus.emit("ui-modal-open", { reason: "controls-guide" });
+
+    const onSceneReady = () => {
+      EventBus.emit("ui-modal-open", { reason: "controls-guide" });
+    };
+    EventBus.on("scene-ready", onSceneReady);
+
+    return () => {
+      EventBus.off("scene-ready", onSceneReady);
+      EventBus.emit("ui-modal-close", { reason: "controls-guide" });
+    };
+  }, [isGuideModalOpen]);
+
+  const handleCloseGuide = useCallback(() => {
+    setGuideModal(null);
     setIsFirstVisit(false);
     try {
       window.localStorage.setItem(CONTROLS_SEEN_STORAGE_KEY, "1");
     } catch {
       // Ignore storage access errors in restricted browsing modes
     }
+  }, []);
+
+  const handleNextToControls = useCallback(() => {
+    setGuideModal("controls");
+  }, []);
+
+  const handleBackToHowToPlay = useCallback(() => {
+    setGuideModal("how-to-play");
   }, []);
 
   useEffect(() => {
@@ -108,7 +164,7 @@ export default function PlayPage() {
       ) {
         return;
       }
-      if (controlsOpen) {
+      if (isGuideModalOpen) {
         return;
       }
       const state = useGameStore.getState();
@@ -122,10 +178,10 @@ export default function PlayPage() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [controlsOpen]);
+  }, [isGuideModalOpen]);
 
   useEffect(() => {
-    if (controlsOpen || mode === "OVERWORLD" || mode === "BATTLE") {
+    if (isGuideModalOpen || mode === "OVERWORLD" || mode === "BATTLE") {
       return;
     }
     const onKeyDown = (event: KeyboardEvent) => {
@@ -136,23 +192,38 @@ export default function PlayPage() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [controlsOpen, mode]);
+  }, [isGuideModalOpen, mode]);
 
   return (
     <main
       id="main-content"
-      className="mx-auto flex min-h-screen w-full max-w-[1440px] flex-col gap-4 p-3 lg:flex-row lg:items-stretch lg:p-5"
+      className={
+        isFullscreen
+          ? "fixed inset-0 z-40 flex h-screen w-screen flex-col gap-2 overflow-hidden bg-[var(--color-canvas)] p-2 sm:p-3"
+          : "mx-auto flex min-h-screen w-full max-w-[1440px] flex-col gap-4 p-3 lg:flex-row lg:items-stretch lg:p-5"
+      }
     >
-      {/* Left Pane (~65%): HUD + Playable Town Viewport + Controls Footer */}
+      {/* Left Pane (~65% normal, 100% in full screen): HUD + Playable Town Viewport + Controls Footer */}
       <section
         id="main-viewport"
         aria-label="Town Overworld"
-        className="flex w-full flex-col gap-3 lg:w-[65%]"
+        className={
+          isFullscreen
+            ? "flex min-h-0 w-full flex-1 flex-col gap-2"
+            : "flex w-full flex-col gap-3 lg:w-[65%]"
+        }
       >
-        <TopHudBar />
+        <TopHudBar
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={handleToggleFullscreen}
+        />
 
-        <div className="relative w-full">
-          <PhaserTown />
+        <div
+          className={
+            isFullscreen ? "relative min-h-0 w-full flex-1" : "relative w-full"
+          }
+        >
+          <PhaserTown isFullscreen={isFullscreen} />
           <GossipWaveOverlay />
           <NpcReactionToast />
           <DialogueBox />
@@ -199,7 +270,17 @@ export default function PlayPage() {
               type="button"
               onClick={() => {
                 setIsFirstVisit(false);
-                setControlsOpen(true);
+                setGuideModal("how-to-play");
+              }}
+              className="rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-muted)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
+            >
+              Guide
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsFirstVisit(false);
+                setGuideModal("controls");
               }}
               className="rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-muted)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
             >
@@ -262,14 +343,26 @@ export default function PlayPage() {
       </section>
 
       {/* Right Pane (~35%): Field Journal / Live AI Inspector */}
-      <section aria-label="Town Intelligence Inspector" className="flex w-full lg:w-[35%]">
-        <InspectorPanel />
-      </section>
+      {isFullscreen ? null : (
+        <section aria-label="Town Intelligence Inspector" className="flex w-full lg:w-[35%]">
+          <InspectorPanel />
+        </section>
+      )}
+
+      <HowToPlayModal
+        open={guideModal === "how-to-play"}
+        isFirstVisit={isFirstVisit}
+        manageModalLock={false}
+        onNext={handleNextToControls}
+        onClose={handleCloseGuide}
+      />
 
       <ControlsModal
-        open={controlsOpen}
+        open={guideModal === "controls"}
         isFirstVisit={isFirstVisit}
-        onClose={handleCloseControls}
+        manageModalLock={false}
+        onBack={handleBackToHowToPlay}
+        onClose={handleCloseGuide}
       />
     </main>
   );

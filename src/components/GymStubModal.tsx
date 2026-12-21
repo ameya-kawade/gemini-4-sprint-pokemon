@@ -5,7 +5,7 @@ import {
   buildDeterministicAstraStrategyPlan,
   resolvePlayerSquadSpecies,
 } from "@/data/battlePresets";
-import { CREATURES, formatMartSalesSummary } from "@/data/catalog";
+import { formatMartSalesSummary } from "@/data/catalog";
 import { useGameStore } from "@/store/useGameStore";
 
 export default function GymStubModal() {
@@ -26,9 +26,11 @@ export default function GymStubModal() {
     return null;
   }
 
-  const astraLead = CREATURES[gymCounterLead];
   const astraPlan =
     world.astraStrategyPlan ?? buildDeterministicAstraStrategyPlan(world);
+  const astraLeadMeta =
+    PLAYABLE_POKEMON_BY_SLUG[astraPlan.counterStrategy.leadSlug] ??
+    PLAYABLE_POKEMON_BY_SLUG.charizard;
   const martSalesSummary = formatMartSalesSummary(world.martSalesLedger);
 
   return (
@@ -79,18 +81,18 @@ export default function GymStubModal() {
             </span>
             <div className="flex items-center gap-3">
               <img
-                src={astraLead.iconPath}
-                alt={astraLead.species}
+                src={astraLeadMeta.frontSprite}
+                alt={astraLeadMeta.name}
                 width={56}
                 height={56}
                 className="pixelated h-14 w-14 shrink-0 rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-1"
               />
               <div className="flex flex-col">
                 <span className="text-base font-semibold text-[var(--color-ink)]">
-                  {astraLead.species}
+                  {astraLeadMeta.name}
                 </span>
                 <span className="text-xs text-[var(--color-ink-muted)]">
-                  {astraLead.name} Lead
+                  {gymCounterLead} Lead
                 </span>
               </div>
             </div>

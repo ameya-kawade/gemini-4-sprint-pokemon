@@ -8,7 +8,11 @@ import { PreloadScene } from "@/game/scenes/PreloadScene";
 import { TownScene } from "@/game/scenes/TownScene";
 import { useGameStore } from "@/store/useGameStore";
 
-export default function PhaserTown() {
+interface PhaserTownProps {
+  isFullscreen?: boolean;
+}
+
+export default function PhaserTown({ isFullscreen = false }: PhaserTownProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const gameRef = useRef<Phaser.Game | null>(null);
 
@@ -56,6 +60,21 @@ export default function PhaserTown() {
     };
   }, []);
 
+  useEffect(() => {
+    const game = gameRef.current;
+    if (!game?.scale) {
+      return;
+    }
+    const rafId = window.requestAnimationFrame(() => {
+      game.scale.refresh();
+      const maxZoom = game.scale.getMaxZoom();
+      if (maxZoom !== game.scale.zoom) {
+        game.scale.setMaxZoom();
+      }
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isFullscreen]);
+
   return (
     <div
       ref={containerRef}
@@ -65,7 +84,9 @@ export default function PhaserTown() {
           document.activeElement.blur();
         }
       }}
-      className="pixelated relative flex h-[480px] w-full items-center justify-center overflow-hidden rounded-xl border-2 border-[var(--color-border-strong)] bg-[#203028] shadow-[0_14px_30px_-14px_rgba(38,32,20,0.32)] sm:h-[540px]"
+      className={`pixelated relative flex w-full items-center justify-center overflow-hidden rounded-xl border-2 border-[var(--color-border-strong)] bg-[#203028] shadow-[0_14px_30px_-14px_rgba(38,32,20,0.32)] [&_canvas]:!m-0 ${
+        isFullscreen ? "h-full min-h-[320px]" : "h-[480px] sm:h-[540px]"
+      }`}
     />
   );
 }

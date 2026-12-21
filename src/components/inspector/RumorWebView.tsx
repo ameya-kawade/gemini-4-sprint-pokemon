@@ -745,9 +745,9 @@ export default function RumorWebView({ world }: RumorWebViewProps) {
 
           {lastGossipDiff.length > 0 ? (
             <div className="divide-y divide-[var(--color-border-subtle)] rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface)] text-[11px]">
-              {lastGossipDiff.map((row) => (
+              {lastGossipDiff.map((row, index) => (
                 <div
-                  key={row.field}
+                  key={`${row.field}-${index}`}
                   title={row.reason}
                   className="flex flex-wrap items-center justify-between gap-2 px-3 py-2"
                 >
@@ -772,13 +772,13 @@ export default function RumorWebView({ world }: RumorWebViewProps) {
 
           {lastHandoffs.length > 0 ? (
             <div className="flex flex-wrap gap-1.5">
-              {lastHandoffs.map((hop: RumorHandoff) => {
+              {lastHandoffs.map((hop: RumorHandoff, index: number) => {
                 const meta = classifyHandoffForGraph(hop);
                 const fromName = NPC_BY_ID[hop.from].name.split(" ").pop();
                 const toName = NPC_BY_ID[hop.to].name.split(" ").pop();
                 return (
                   <span
-                    key={hop.id}
+                    key={`${hop.id}-${index}`}
                     title={hop.effectSummary}
                     className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-medium ${
                       meta.accepted

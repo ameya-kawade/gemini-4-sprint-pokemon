@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { NPC_BY_ID } from "@/data/npcs";
 import {
-  getGeminiApiKey,
+  hasLlmApiKey,
   normalizeAudioMimeType,
   transcribePlayerVoiceWithGemini,
 } from "@/lib/geminiClient";
@@ -17,11 +17,11 @@ const MAX_AUDIO_BASE64_CHARS = 5_500_000; // ~4 MB decoded
 
 export async function POST(request: Request) {
   try {
-    if (!getGeminiApiKey()) {
+    if (!hasLlmApiKey()) {
       return NextResponse.json(
         {
           error:
-            "Configure GEMINI_API_KEY in .env.local to use Gemini multimodal voice dictation.",
+            "Configure GROQ_API_KEY (or groq_api) / GEMINI_API_KEY in .env.local to use voice dictation.",
         },
         { status: 503 }
       );

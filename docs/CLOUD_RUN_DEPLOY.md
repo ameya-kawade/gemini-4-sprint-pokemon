@@ -65,16 +65,28 @@ gcloud run deploy badge-and-bluff \
   --region=us-central1 \
   --no-invoker-iam-check \
   --port=8080 \
-  --memory=512Mi \
+  --memory=1Gi \
   --cpu=1 \
+  --cpu-throttling \
   --min-instances=0 \
-  --max-instances=4 \
+  --max-instances=2 \
   --set-secrets=GEMINI_API_KEY=GEMINI_API_KEY:latest \
   --set-env-vars="NODE_ENV=production,NEXT_TELEMETRY_DISABLED=1,GEMINI_TURN_MODEL=gemini-helium,GEMINI_GOSSIP_MODEL=gemini-helium,GEMINI_TRANSCRIBE_MODEL=gemini-transcribe-1,GEMINI_STRATEGY_MODEL=gemini-4-neon,GEMINI_RIDDLE_MODEL=gemini-4-neon"
 ```
 
 ### Option C: Continuous deployment via Cloud Build trigger
 Connect your GitHub repository in Google Cloud Build and point a trigger on `main` to `cloudbuild.yaml`.
+
+## Free Tier Configuration & Cost Safety
+
+The default deployment settings are tuned to stay inside GCP's Always Free tier (per billing account, monthly):
+
+- **Cloud Build:** `cloudbuild.yaml` omits `machineType` so builds run on the default `e2-standard-2` pool (2,500 free build-minutes/month; larger machines like `E2_HIGHCPU_8` bill from minute 0).
+- **Cloud Run compute:** `us-central1`, `cpu=1`, `memory=1Gi`, `min-instances=0`, `max-instances=2`, and `--cpu-throttling` (request-based billing). With 180,000 vCPU-s and 360,000 GiB-s free per month, `1 vCPU` + `1Gi` gives ~50 hours of active request compute/month with extra headroom to avoid OOMs (V8 heap capped at 768 MB in `Dockerfile`).
+- **Egress caching:** `next.config.ts` serves `/assets/*` with `Cache-Control: public, max-age=86400, stale-while-revalidate=604800` in production so repeat loads stay well under the 1 GB/month free North America egress limit.
+- **Artifact Registry:** `scripts/deploy-cloud-run.sh` applies a cleanup policy keeping only the 2 most recent image versions (`delete-old-images` after 1 day) to stay under the 500 MB free storage limit.
+- **Secret Manager:** 1 `GEMINI_API_KEY` secret stays well inside the 6 active versions and 10,000 access ops/month free limits.
+- **Separate billing & guardrails:** An active billing account is still required for Always Free, and Gemini API usage (`GEMINI_API_KEY`) is billed/quota'd separately via Google AI Studio / Gemini API. Set a small GCP budget alert (e.g., $1–$5) since `--max-instances=2` limits scale rather than hard-capping spend.
 
 ## Environment Variables
 

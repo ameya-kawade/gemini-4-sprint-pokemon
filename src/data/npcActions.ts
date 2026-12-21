@@ -280,7 +280,7 @@ export function formatAllowedActionsForPrompt(npcId: NpcId): string {
   return allowed
     .map(
       (a) =>
-        `- ${a.actionId} (fn: ${a.functionName}): ${a.summary} [Rule: ${a.precondition}]`
+        `- ${a.actionId} (fn: ${a.functionName}): ${a.summary} [Trigger: ONLY on explicit player request or clear acceptance of your offer — never on casual mention or questions.] [Rule: ${a.precondition}]`
     )
     .join("\n");
 }

@@ -14,7 +14,15 @@ const TIME_DOT_CLASS: Record<TimeOfDay, string> = {
   Evening: "bg-[#6563b8]",
 };
 
-export default function TopHudBar() {
+interface TopHudBarProps {
+  isFullscreen?: boolean;
+  onToggleFullscreen?: () => void;
+}
+
+export default function TopHudBar({
+  isFullscreen = false,
+  onToggleFullscreen,
+}: TopHudBarProps) {
   const mode = useGameStore((s) => s.mode);
   const isBusy = useGameStore((s) => s.isBusy);
   const isAdvancingTime = useGameStore((s) => s.isAdvancingTime);
@@ -117,6 +125,67 @@ export default function TopHudBar() {
           >
             Battle Arena
           </Link>
+
+          {onToggleFullscreen ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                if (e.detail > 0) e.currentTarget.blur();
+                onToggleFullscreen();
+              }}
+              aria-pressed={isFullscreen}
+              aria-label={
+                isFullscreen
+                  ? "Exit full screen mode"
+                  : "Enter full screen mode without sidebars"
+              }
+              title={
+                isFullscreen
+                  ? "Exit full screen and show sidebars"
+                  : "Play in full screen without sidebars"
+              }
+              className={`gba-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
+                isFullscreen
+                  ? "border-[var(--color-brass)] bg-[var(--color-brass-soft)] text-[var(--color-brass-ink)]"
+                  : "border-[var(--color-border-subtle)] bg-[var(--color-surface-inset)] text-[var(--color-ink-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
+              }`}
+            >
+              {isFullscreen ? (
+                <svg
+                  className="h-3.5 w-3.5 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+                  <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+                  <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+                  <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+                </svg>
+              ) : (
+                <svg
+                  className="h-3.5 w-3.5 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 3h6v6" />
+                  <path d="M9 21H3v-6" />
+                  <path d="M21 3l-7 7" />
+                  <path d="M3 21l7-7" />
+                </svg>
+              )}
+              <span>{isFullscreen ? "Exit Full Screen" : "Full Screen"}</span>
+            </button>
+          ) : null}
 
           <button
             type="button"

@@ -37,6 +37,51 @@ export const ELEMENT_STYLES: Record<ElementType, ElementVisualStyle> = {
     pillClass: "border-[#b87c18]/35 bg-[#b87c18]/12 text-[#7a4b06]",
     hex: "#b87c18",
   },
+  Flying: {
+    dotClass: "bg-[#5b7ec9]",
+    pillClass: "border-[#5b7ec9]/35 bg-[#5b7ec9]/10 text-[#2f4d8f]",
+    hex: "#5b7ec9",
+  },
+  Fighting: {
+    dotClass: "bg-[#b8402e]",
+    pillClass: "border-[#b8402e]/35 bg-[#b8402e]/10 text-[#7d2417]",
+    hex: "#b8402e",
+  },
+  Ice: {
+    dotClass: "bg-[#2ea3b8]",
+    pillClass: "border-[#2ea3b8]/35 bg-[#2ea3b8]/12 text-[#126270]",
+    hex: "#2ea3b8",
+  },
+  Poison: {
+    dotClass: "bg-[#8c47a6]",
+    pillClass: "border-[#8c47a6]/35 bg-[#8c47a6]/10 text-[#5c2570]",
+    hex: "#8c47a6",
+  },
+  Psychic: {
+    dotClass: "bg-[#c94a7b]",
+    pillClass: "border-[#c94a7b]/35 bg-[#c94a7b]/10 text-[#8a234c]",
+    hex: "#c94a7b",
+  },
+  Ghost: {
+    dotClass: "bg-[#5b4d91]",
+    pillClass: "border-[#5b4d91]/35 bg-[#5b4d91]/12 text-[#3a2f66]",
+    hex: "#5b4d91",
+  },
+  Dragon: {
+    dotClass: "bg-[#4f52c4]",
+    pillClass: "border-[#4f52c4]/35 bg-[#4f52c4]/12 text-[#2d2f87]",
+    hex: "#4f52c4",
+  },
+  Ground: {
+    dotClass: "bg-[#a87c3e]",
+    pillClass: "border-[#a87c3e]/35 bg-[#a87c3e]/12 text-[#6e4c1d]",
+    hex: "#a87c3e",
+  },
+  Rock: {
+    dotClass: "bg-[#877859]",
+    pillClass: "border-[#877859]/35 bg-[#877859]/12 text-[#544831]",
+    hex: "#877859",
+  },
 };
 
 const ITEM_NAME_BY_ID: Record<ItemId, string> = Object.fromEntries(

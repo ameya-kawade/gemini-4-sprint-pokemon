@@ -214,7 +214,7 @@ export function runMockGossipWave(world: WorldState): GossipWaveResult {
     if (hasAnyMartSales && nextNpcs["npc-astra"].peerTrust!["npc-maya"] >= MIN_TRUST_FOR_BLUFF) {
       const salesNote = `Maya noted Mart shelf activity: ${salesSummary}.`;
       handoffs.push({
-        id: `hop-maya-astra-sales-${Date.now()}`,
+        id: `hop-maya-astra-sales-${Date.now()}-${handoffs.length}`,
         from: "npc-maya",
         to: "npc-astra",
         distortionBias: "Counter-Strategist",
@@ -422,7 +422,7 @@ export function runMockGossipWave(world: WorldState): GossipWaveResult {
       }
 
       handoffs.push({
-        id: `hop-${chosen.originNpc}-astra-${Date.now()}`,
+        id: `hop-${chosen.originNpc}-astra-${Date.now()}-${handoffs.length}`,
         from: chosen.originNpc,
         to: "npc-astra",
         distortionBias:
@@ -528,7 +528,7 @@ export function runMockGossipWave(world: WorldState): GossipWaveResult {
         },
       };
       handoffs.push({
-        id: `hop-${src}-orin-${Date.now()}`,
+        id: `hop-${src}-orin-${Date.now()}-${handoffs.length}`,
         from: src,
         to: "npc-orin",
         distortionBias: "Reliability-Filter",
@@ -556,7 +556,7 @@ export function runMockGossipWave(world: WorldState): GossipWaveResult {
             : nextNpcs["npc-orin"].lastUsedRumor,
       };
       handoffs.push({
-        id: `hop-${src}-orin-skip-${Date.now()}`,
+        id: `hop-${src}-orin-skip-${Date.now()}-${handoffs.length}`,
         from: src,
         to: "npc-orin",
         distortionBias: "Reliability-Filter",
@@ -606,7 +606,7 @@ export function runMockGossipWave(world: WorldState): GossipWaveResult {
       };
 
       handoffs.push({
-        id: `hop-kai-maya-${Date.now()}`,
+        id: `hop-kai-maya-${Date.now()}-${handoffs.length}`,
         from: "npc-kai",
         to: "npc-maya",
         distortionBias: "Price-Gouger",
@@ -645,7 +645,7 @@ export function runMockGossipWave(world: WorldState): GossipWaveResult {
         ? `[Private Lab Note] Town chatter claims ${kClaimed}, inconsistent with Lab records — sealed and never repeated.`
         : `[Private Lab Note] Town chatter of ${kClaimed} filed privately — Lab never relays rumors.`;
       handoffs.push({
-        id: `hop-maya-cedar-${Date.now()}`,
+        id: `hop-maya-cedar-${Date.now()}-${handoffs.length}`,
         from: "npc-maya",
         to: "npc-cedar",
         distortionBias: "Fact-Checker",
@@ -662,7 +662,7 @@ export function runMockGossipWave(world: WorldState): GossipWaveResult {
     } else {
       const skipMayaQuote = `Maya ignores Kai's ${kClaimed} tip (trust ${mayaTrustInKai}/100 < ${MIN_TRUST_FOR_BLUFF}) — prices unchanged.`;
       handoffs.push({
-        id: `hop-kai-maya-skip-${Date.now()}`,
+        id: `hop-kai-maya-skip-${Date.now()}-${handoffs.length}`,
         from: "npc-kai",
         to: "npc-maya",
         distortionBias: "Price-Gouger",
@@ -688,7 +688,7 @@ export function runMockGossipWave(world: WorldState): GossipWaveResult {
   ) {
     const salesNote = `Maya shared anonymized Mart sales: ${salesSummary}.`;
     handoffs.push({
-      id: `hop-maya-astra-sales-${Date.now()}`,
+      id: `hop-maya-astra-sales-${Date.now()}-${handoffs.length}`,
       from: "npc-maya",
       to: "npc-astra",
       distortionBias: "Counter-Strategist",

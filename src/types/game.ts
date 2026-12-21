@@ -3,7 +3,19 @@ import type { AudioKey, EmoteKind } from "@/game/assetKeys";
 
 export type { NpcId };
 
-export type ElementType = "Fire" | "Water" | "Grass" | "Electric";
+export type CoreElementType = "Fire" | "Water" | "Grass" | "Electric";
+
+export type ElementType =
+  | CoreElementType
+  | "Flying"
+  | "Fighting"
+  | "Ice"
+  | "Poison"
+  | "Psychic"
+  | "Ghost"
+  | "Dragon"
+  | "Ground"
+  | "Rock";
 
 export type TimeOfDay = "Morning" | "Afternoon" | "Evening";
 

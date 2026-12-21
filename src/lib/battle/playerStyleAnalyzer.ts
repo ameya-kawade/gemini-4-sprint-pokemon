@@ -320,16 +320,31 @@ export function inferElementFromBattleProfile(
 ): ElementType {
   switch (profile.dominantMoveType.toUpperCase()) {
     case "FIRE":
-    case "FLYING":
       return "Fire";
     case "WATER":
-    case "FIGHTING":
       return "Water";
     case "GRASS":
-    case "POISON":
       return "Grass";
     case "ELECTRIC":
       return "Electric";
+    case "FLYING":
+      return "Flying";
+    case "FIGHTING":
+      return "Fighting";
+    case "ICE":
+      return "Ice";
+    case "POISON":
+      return "Poison";
+    case "PSYCHIC":
+      return "Psychic";
+    case "GHOST":
+      return "Ghost";
+    case "DRAGON":
+      return "Dragon";
+    case "GROUND":
+      return "Ground";
+    case "ROCK":
+      return "Rock";
     default:
       return fallback;
   }

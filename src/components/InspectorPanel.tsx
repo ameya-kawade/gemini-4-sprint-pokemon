@@ -27,7 +27,6 @@ export default function InspectorPanel() {
 
   const world = useGameStore((s) => s.world);
   const lastAiSource = useGameStore((s) => s.lastAiSource);
-  const lastModelUsed = useGameStore((s) => s.lastModelUsed);
 
   const reasoningTrace = world.reasoningTrace;
   const guardrailLog = world.guardrailLog;
@@ -81,7 +80,7 @@ export default function InspectorPanel() {
             aria-hidden="true"
           />
           {lastAiSource === "gemini-4"
-            ? (lastModelUsed ?? "gemini-helium")
+            ? "gemini-helium"
             : lastAiSource === "mock-fallback"
               ? "Offline Fallback"
               : "Gemini Ready"}
